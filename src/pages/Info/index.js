@@ -9,6 +9,8 @@ function Info() {
     "Phantom Warrior",
     "Buff_TaunTauns",
     "Manuel Rambonga",
+    "Jon Bonus",
+    "Daniel McCabe",
   ];
 
   return (
