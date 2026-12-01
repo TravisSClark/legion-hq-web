@@ -32,7 +32,9 @@ function ListChipDropdown({ chips, faction }) {
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
         onClose={handleClose}
-        PaperProps={{ style: { padding: 8, background: "#1F2125" } }}
+        slotProps={{
+          paper: { sx: { padding: "8px", backgroundColor: "#1F2125" } },
+        }}
       >
         {chips.map((chip, i) => (
           <div key={`${faction}_list_${i}`} style={{ margin: 6 }}>
