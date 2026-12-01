@@ -1,6 +1,7 @@
 import { Img } from "react-image";
 import { Skeleton } from "@mui/material";
 import urls from "constants/urls";
+import upgradeTypes from "constants/upgradeTypes";
 
 const sizeStyles = {
   large: { width: 62.5, height: 50 },
@@ -15,11 +16,16 @@ function CardIcon({ size = "large", handleClick, card }) {
       sx={{ ...sizeStyles[size], borderRadius: "25px" }}
     />
   );
+  let altSrc = "";
+  if (card.cardType === "upgrade") altSrc = upgradeTypes[card.cardSubtype].icon;
   return (
     <Img
       decode={false}
       alt={card.cardName}
-      src={`${urls.cdn}/${card.cardType}Icons/${card.imageName}`}
+      src={[
+        `${urls.cdn}/${card.cardType}Icons/${card.imageName}`,
+        altSrc,
+      ].filter(Boolean)}
       style={{
         ...sizeStyles[size],
         objectFit: "cover",

@@ -8,8 +8,14 @@ import {
   DialogContentText,
   Link,
   Typography,
+  Button,
+  Collapse,
 } from "@mui/material";
-import { Info as InfoIcon, Warning as WarningIcon } from "@mui/icons-material";
+import {
+  Info as InfoIcon,
+  Warning as WarningIcon,
+  ExpandMore as ExpandMoreIcon,
+} from "@mui/icons-material";
 
 import DataContext from "context/DataContext";
 import ListContext from "context/ListContext";
@@ -23,6 +29,47 @@ import FactionButton from "./FactionButton";
 import BattleforceSelectorMenu from "./BattleforceSelectorMenu";
 import { ListRulesModal } from "./ListRulesModal";
 import BattleforceChoicesMultiToggle from "./BattleforceChoicesMultiToggle";
+import BattleforceChoicesGroupedToggle from "./BattleforceChoicesGroupedToggle";
+
+// const useStyles = makeStyles({
+//   container: {
+//     display: "flex",
+//     alignItems: "center",
+//     justifyContent: "center",
+//   },
+//   choiceContainer: {
+//     display: "flex",
+//     alignItems: "center",
+//     justifyContent: "center",
+//     paddingTop: 4,
+//   },
+//   battleForceContainer: {
+//     display: "flex",
+//     alignItems: "center",
+//     justifyContent: "center",
+//     padding: 4,
+//   },
+//   columnContainer: {
+//     display: "flex",
+//     flexDirection: "column",
+//     alignItems: "center",
+//     justifyContent: "center",
+//   },
+//   item: { marginRight: 6 },
+//   valError: {
+//     display: "flex",
+//     alignItems: "start",
+//     justifyContent: "start",
+//   },
+//   row: {
+//     display: "flex",
+//     flexDirection: "row",
+//     alignItems: "center",
+//   },
+//   bfRules: {
+//     fontSize: 14,
+//   },
+// });
 
 function ListHeader() {
   const {
@@ -34,6 +81,10 @@ function ListHeader() {
     handleChangeMode,
     handleSetBattleforceChoices,
     validationIssues,
+    isBattleforceChoicesOpen,
+    setIsBattleforceChoicesOpen,
+    isCustomClanChoicesOpen,
+    setIsCustomClanChoicesOpen,
   } = useContext(ListContext);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -222,24 +273,114 @@ function ListHeader() {
         </div>
       </div>
       {currentList.battleForce &&
+        currentList.battleForce === "Custom Clone Battalion" &&
         battleForcesDict[currentList.battleForce].choices && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              paddingTop: 12,
-            }}
-          >
-            <BattleforceChoicesMultiToggle
-              currentChoices={currentList.choices}
-              battleforceChoices={
-                battleForcesDict[currentList.battleForce].choices
+          <>
+            <Button
+              size="small"
+              aria-expanded={isBattleforceChoicesOpen}
+              onClick={() =>
+                setIsBattleforceChoicesOpen(!isBattleforceChoicesOpen)
               }
-              handleSetBattleforceChoices={handleSetBattleforceChoices}
-              maxChoices={2}
-            />
-          </div>
+            >
+              Choices
+              <ExpandMoreIcon
+                fontSize="small"
+                style={{
+                  transform: isBattleforceChoicesOpen
+                    ? "rotate(180deg)"
+                    : "rotate(0deg)",
+                  transition: "transform 150ms",
+                }}
+              />
+            </Button>
+            <Collapse in={isBattleforceChoicesOpen}>
+              <div className={classes.choiceContainer}>
+                <BattleforceChoicesGroupedToggle
+                  currentChoices={currentList.choices}
+                  battleforceChoices={
+                    battleForcesDict[currentList.battleForce].choices
+                  }
+                  handleSetBattleforceChoices={handleSetBattleforceChoices}
+                />
+              </div>
+            </Collapse>
+            {!isBattleforceChoicesOpen && (
+              <Typography
+                variant="caption"
+                component="div"
+                style={{
+                  width: "100%",
+                  maxWidth: "100%",
+                  minWidth: 0,
+                  boxSizing: "border-box",
+                  whiteSpace: "normal",
+                  overflowWrap: "anywhere",
+                  textAlign: "center",
+                }}
+              >
+                {currentList.choices.join(" / ")}
+              </Typography>
+            )}
+          </>
+        )}
+      {currentList.battleForce &&
+        currentList.battleForce === "Custom Clan" &&
+        battleForcesDict[currentList.battleForce].choices && (
+          <>
+            <Button
+              size="small"
+              sx={{
+                textTransform: "none",
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+              }}
+              aria-expanded={isCustomClanChoicesOpen}
+              onClick={() =>
+                setIsCustomClanChoicesOpen(!isCustomClanChoicesOpen)
+              }
+            >
+              Choices
+              <ExpandMoreIcon
+                fontSize="small"
+                style={{
+                  transform: isCustomClanChoicesOpen
+                    ? "rotate(180deg)"
+                    : "rotate(0deg)",
+                  transition: "transform 150ms",
+                }}
+              />
+            </Button>
+            <Collapse in={isCustomClanChoicesOpen}>
+              <div className={classes.choiceContainer}>
+                <BattleforceChoicesMultiToggle
+                  currentChoices={currentList.choices}
+                  battleforceChoices={
+                    battleForcesDict[currentList.battleForce].choices
+                  }
+                  handleSetBattleforceChoices={handleSetBattleforceChoices}
+                  maxChoices={2}
+                />
+              </div>
+            </Collapse>
+            {!isCustomClanChoicesOpen && (
+              <Typography
+                variant="caption"
+                component="div"
+                style={{
+                  width: "100%",
+                  maxWidth: "100%",
+                  minWidth: 0,
+                  boxSizing: "border-box",
+                  whiteSpace: "normal",
+                  overflowWrap: "anywhere",
+                  textAlign: "center",
+                }}
+              >
+                {currentList.choices.join(" / ")}
+              </Typography>
+            )}
+          </>
         )}
     </div>
   );

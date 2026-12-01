@@ -18,6 +18,42 @@ import { getOriginalRankLimits } from "components/listValidator";
 import ListContext from "context/ListContext";
 import BattleforceSelectorMenu from "./BattleforceSelectorMenu";
 
+// const useStyles = makeStyles({
+//   container: {
+//     display: "flex",
+//     alignItems: "center",
+//     justifyContent: "center",
+//   },
+//   battleForceContainer: {
+//     display: "flex",
+//     alignItems: "center",
+//     justifyContent: "center",
+//     padding: 4,
+//   },
+//   columnContainer: {
+//     display: "flex",
+//     flexDirection: "column",
+//     alignItems: "center",
+//     justifyContent: "center",
+//   },
+//   item: { marginRight: 6 },
+//   valError: {
+//     display: "flex",
+//     alignItems: "start",
+//     justifyContent: "start",
+//   },
+//   row: {
+//     display: "flex",
+//     flexDirection: "row",
+//     alignItems: "center",
+//   },
+//   bfRules: {
+//     fontSize: 14,
+//     marginTop: 4,
+//     whiteSpace: "pre-wrap",
+//   },
+// });
+
 function BFRules({ list }) {
   const bfPdf = "https://www.atomicmassgames.com/swlegiondocs/";
 

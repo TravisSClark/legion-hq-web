@@ -1,5 +1,3 @@
-import cards from "constants/cards";
-
 import interactions, { getSpecialSlots } from "components/cardInteractions";
 import {
   findUnitIndexInList,
@@ -7,6 +5,7 @@ import {
   getUpgradeBar,
 } from "./eligibleCardListGetter";
 import battleForcesDict from "constants/battleForcesDict";
+import cards from "constants/cards";
 
 const battleTypes = ["primary", "secondary", "advantage"];
 
@@ -110,7 +109,7 @@ function equipUnitUpgrade(
   newUnit.upgradesEquipped[upgradeIndex] = upgradeId;
 
   if ("additionalUpgradeSlots" in upgradeCard) {
-    addAdditionalUpgradeSlots(newUnit, upgradeCard);
+    addAdditionalUpgradeSlots(list, newUnit, upgradeCard);
   }
 
   newUnit.upgradesEquipped = sortUpgrades(newUnit);
@@ -201,17 +200,20 @@ function updateSpecialUpgradeSlots(list, unit) {
 
 // TODO lots of bad shortcuts here that don't extend well
 // Check for special slots; remove or append them to end of unit bar accordingly
-function addAdditionalUpgradeSlots(unit, upgradeCard) {
+function addAdditionalUpgradeSlots(list, unit, upgradeCard) {
   if (Array.isArray(upgradeCard)) {
     upgradeCard = {
       additionalUpgradeSlots: upgradeCard,
     };
   }
 
+  // Really this should ignore additional heavy weapons if Flexible Response but IDK if I GAF
   if (
     !upgradeCard.additionalUpgradeSlots ||
     upgradeCard.additionalUpgradeSlots.length === 0 ||
-    (upgradeCard.id === "Ih" && cards[unit.unitId].rank !== "corps")
+    (upgradeCard.id === "Ih" &&
+      list.battleForce !== "Imperial Remnant" &&
+      cards[unit.unitId].rank !== "corps")
   )
     return;
 
@@ -220,8 +222,7 @@ function addAdditionalUpgradeSlots(unit, upgradeCard) {
   unit.additionalUpgradeSlots = unit.additionalUpgradeSlots.concat(slots);
 
   // insert before special upgrades; they're always last (granted, that's mostly arbitrary, still looks nicer imo to have them at end of bar)
-  let offset =
-    unit.upgradesEquipped.length - unit.specialUpgradeSlots.length - 1;
+  let offset = unit.upgradesEquipped.length - unit.specialUpgradeSlots.length;
 
   let newSlot = null;
 
@@ -238,18 +239,58 @@ function addAdditionalUpgradeSlots(unit, upgradeCard) {
       unit.additionalUpgradeSlots.length +
       unit.specialUpgradeSlots.length
   )
-    unit.upgradesEquipped.splice(offset, 0, newSlot);
+    unit.upgradesEquipped.splice(
+      offset,
+      0,
+      ...slots.map((_, index) => (index === 0 ? newSlot : null)),
+    );
 }
 
-function removeAdditionalUpgradeSlot(unit) {
-  let offset =
-    unit.upgradesEquipped.length -
-    unit.specialUpgradeSlots.length -
-    unit.additionalUpgradeSlots.length;
+function removeAdditionalUpgradeSlot(unit, slot) {
+  const slotIndex = unit.additionalUpgradeSlots.indexOf(slot);
+  if (slotIndex === -1) return;
 
-  unit.upgradesEquipped.splice(offset, unit.additionalUpgradeSlots.length);
+  const upgradeIndex = cards[unit.unitId].upgradeBar.length + slotIndex;
+  unit.upgradesEquipped.splice(upgradeIndex, 1);
+  unit.additionalUpgradeSlots.splice(slotIndex, 1);
+}
 
-  unit.additionalUpgradeSlots = [];
+function getSlotsNotIn(currentSlots, desiredSlots) {
+  const remainingDesiredSlots = [...desiredSlots];
+  return currentSlots.filter((slot) => {
+    const desiredIndex = remainingDesiredSlots.indexOf(slot);
+    if (desiredIndex === -1) return true;
+    remainingDesiredSlots.splice(desiredIndex, 1);
+    return false;
+  });
+}
+
+function getBattleforceChoiceUpgradeSlots(list, unitId) {
+  const choices = battleForcesDict[list.battleForce]?.choices;
+
+  return (list.choices || []).reduce((slots, choiceName) => {
+    const choice = choices?.find((item) => item.name === choiceName);
+    const unitSlots = choice?.addAdditionalUpgradeSlots?.find(
+      ([id]) => id === unitId,
+    );
+    return unitSlots ? slots.concat(unitSlots[1]) : slots;
+  }, []);
+}
+
+function syncBattleforceChoiceUpgradeSlots(list, unit) {
+  const currentSlots = unit.battleforceChoiceUpgradeSlots || [];
+  const desiredSlots = getBattleforceChoiceUpgradeSlots(list, unit.unitId);
+  const slotsToRemove = getSlotsNotIn(currentSlots, desiredSlots);
+  const slotsToAdd = getSlotsNotIn(desiredSlots, currentSlots);
+
+  slotsToRemove.forEach((slot) => removeAdditionalUpgradeSlot(unit, slot));
+  slotsToAdd.forEach((slot) => addAdditionalUpgradeSlots(list, unit, [slot]));
+  unit.battleforceChoiceUpgradeSlots = desiredSlots;
+}
+
+function updateBattleforceChoiceUpgradeSlots(list) {
+  list.units.forEach((unit) => syncBattleforceChoiceUpgradeSlots(list, unit));
+  return list;
 }
 
 function addUnit(list, unitId, stackSize = 1, userSettings) {
@@ -277,9 +318,11 @@ function addUnit(list, unitId, stackSize = 1, userSettings) {
     ].rules.addAdditionalUpgradeSlots.find((pair) => pair[0] === unitId);
 
     if (upgrades) {
-      addAdditionalUpgradeSlots(newUnitObject, upgrades[1]);
+      addAdditionalUpgradeSlots(list, newUnitObject, upgrades[1]);
     }
   }
+
+  syncBattleforceChoiceUpgradeSlots(list, newUnitObject);
 
   // TODO will need something *like* this to do buildsAsCorps 'right' if we get interactions that don't slot nicely with existing rules
   // ie, thought this was needed for Imp March + Imp Remnant, it isn't *yet* since Scouts+Deaths already have the Training slot and can therefore
@@ -413,6 +456,7 @@ function sortUnitsByRank(list) {
     "special",
     "support",
     "heavy",
+    "flier",
   ];
   list.units.sort(
     (a, b) =>
@@ -567,10 +611,9 @@ function unequipUpgradeFromUnit(unit, upgradeIndex) {
 
   unit.upgradesEquipped[upgradeIndex] = null;
 
-  // TODO does not work if additionalUpgradeSlots has a config where >1 upgrade card provides aUS
-  if ("additionalUpgradeSlots" in upgradeCard) {
-    removeAdditionalUpgradeSlot(unit);
-  }
+  (upgradeCard.additionalUpgradeSlots || []).forEach((slot) =>
+    removeAdditionalUpgradeSlot(unit, slot),
+  );
 }
 
 function unequipUnitUpgrade(list, unitIndex, upgradeIndex) {
@@ -613,4 +656,5 @@ export {
   sortUpgrades,
   updateSpecialUpgradeSlots,
   addAdditionalUpgradeSlots,
+  updateBattleforceChoiceUpgradeSlots,
 };

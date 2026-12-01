@@ -8,6 +8,31 @@ import UnitUpgrades from "./UnitUpgrades";
 import UnitContext from "context/UnitContext";
 import ListContext from "context/ListContext";
 
+// const useStyles = makeStyles((theme) => ({
+//   unitRow: {
+//     display: "flex",
+//     flexFlow: "row nowrap",
+//     borderTop: "1px solid rgba(255,255,255,0.12)",
+//   },
+//   unitColumn: { display: "flex", flexFlow: "column nowrap" },
+//   leftCell: { marginRight: 4 },
+//   counterpart: { marginLeft: 20 },
+//   middleCell: {
+//     flex: 1,
+//     marginRight: 2,
+//     display: "flex",
+//     flexFlow: "column nowrap",
+//     overflowX: "auto",
+//     overflowY: "hidden",
+//   },
+//   rightCell: {
+//     display: "flex",
+//     flexFlow: "column nowrap",
+//     alignItems: "center",
+//     borderLeft: "1px solid rgba(255,255,255,0.12)",
+//   },
+// }));
+
 function ListUnit({ counterpartUnit, addCounterpartHandler }) {
   const { unit, unitIndex, unitCard } = useContext(UnitContext);
   const { handleCardZoom } = useContext(ListContext);

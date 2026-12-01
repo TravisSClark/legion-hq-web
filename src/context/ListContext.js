@@ -23,6 +23,7 @@ import {
   countPoints,
   consolidate,
   updateSpecialUpgradeSlots,
+  updateBattleforceChoiceUpgradeSlots,
 } from "components/listOperations";
 import listTemplate from "constants/listTemplate";
 import {
@@ -70,6 +71,10 @@ export function ListProvider({ width, children, slug, listHash }) {
   const [cardPaneFilter, setCardPaneFilter] = useState({ action: "DISPLAY" });
   const [isKillPointMode, setIsKillPointMode] = useState(false);
   const [currentKillPoints, setCurrentKillPoints] = useState(0);
+  const [isBattleforceChoicesOpen, setIsBattleforceChoicesOpen] =
+    useState(true);
+  const [isCustomClanChoicesOpen, setIsCustomClanChoicesOpen] =
+    useState(true);
   const [validationIssues, setValidationIssues] = useState([]);
   const [rankLimits, setRankLimits] = useState();
 
@@ -155,6 +160,7 @@ export function ListProvider({ width, children, slug, listHash }) {
   // but it's still bad from a performance perspective
   const updateThenValidateList = (list) => {
     let revisedList = checkValidCards(list);
+    revisedList = updateBattleforceChoiceUpgradeSlots(revisedList);
     const rankLimits = getRankLimits(revisedList);
 
     // little gross, but fixes issue with 'legacy' lists before specialSlots were added
@@ -532,6 +538,10 @@ export function ListProvider({ width, children, slug, listHash }) {
     handleToggleIsKillPointMode,
     handleAddKillPoints,
     setCardSelectorToNextUpgradeSlot,
+    isBattleforceChoicesOpen,
+    setIsBattleforceChoicesOpen,
+    isCustomClanChoicesOpen,
+    setIsCustomClanChoicesOpen,
   };
   const modalProps = {
     handleOpenModal,

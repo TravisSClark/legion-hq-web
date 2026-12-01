@@ -11,9 +11,35 @@ import urls from "constants/urls";
 import UpgradeBar from "../UpgradeBar";
 import { PointsChip } from "../CardChip";
 
-function ImagePanel({ card, extraCardImage = false }) {
+function ImagePanel({
+  card,
+  extraCardImage = false,
+  originalCardImage = false,
+  first = false,
+}) {
   if (!card) return null;
   const { cardType, imageName } = card;
+  let label = "";
+  if (extraCardImage) {
+    if (cardType === "battle") {
+      label = "Map";
+    } else {
+      label = "Card Back";
+    }
+  } else if (originalCardImage) {
+    label = "Original Card Image";
+  } else {
+    label = "Card Image";
+  }
+  let startUrl = "";
+  let altSrc = "";
+  if (extraCardImage) startUrl = "extra-";
+  else if (originalCardImage) {
+    startUrl = "original-";
+    altSrc = `${urls.cdn}/${cardType}Cards/${imageName}`;
+  } else if (!originalCardImage && cardType === "upgrade") {
+    altSrc = `${urls.cdn}/${cardType}Cards/original-${imageName}`;
+  }
   return (
     <React.Fragment>
       <Accordion
@@ -24,20 +50,14 @@ function ImagePanel({ card, extraCardImage = false }) {
         }}
       >
         <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-          <Typography>
-            {extraCardImage
-              ? card.cardType === "battle"
-                ? "Map"
-                : "Card Back"
-              : "Card Image"}
-          </Typography>
+          <Typography>{label}</Typography>
         </AccordionSummary>
         <AccordionDetails style={{ padding: "0px 24px 24px" }}>
           <div>
             <Img
-              src={`${urls.cdn}/${cardType}Cards/${
-                extraCardImage ? `extra-${imageName}` : imageName
-              }`}
+              src={
+                `${urls.cdn}/${cardType}Cards/${startUrl + imageName}` || altSrc
+              }
               style={{ width: "100%" }}
             />
             {!extraCardImage && (

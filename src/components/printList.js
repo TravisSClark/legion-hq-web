@@ -118,6 +118,7 @@ function generateStandardText(list) {
   let special = "";
   let support = "";
   let heavy = "";
+  let flier = "";
   const unitLine = (unit) => {
     const id = unit.unitId ? unit.unitId : unit.counterpartId;
     const unitCard = cards[id];
@@ -146,6 +147,7 @@ function generateStandardText(list) {
     if (unitCard.rank === "special") special += unitLine(unit);
     if (unitCard.rank === "support") support += unitLine(unit);
     if (unitCard.rank === "heavy") heavy += unitLine(unit);
+    if (unitCard.rank === "flier") flier += unitLine(unit);
   });
   let units = "";
   if (commander) units += `Commanders:\n${commander}`;
@@ -158,7 +160,7 @@ function generateStandardText(list) {
   if (special) units += `Special Forces:\n${special}`;
   if (support) units += `Support:\n${support}`;
   if (heavy) units += `Heavy:\n${heavy}`;
-
+  if (flier) units += `Flier:\n${flier}`;
   let commands = "\nCommands: ";
   list.commandCards.forEach((id) => {
     const commandCard = cards[id];
@@ -187,7 +189,7 @@ function getTtsName(card) {
 }
 
 function generateTTSJSONText(list) {
-  const ttsJSON = { author: "Legion HQ" };
+  let ttsJSON = { author: "Legion HQ" };
 
   const writeCardsToJsonArray = (cardList, jsonArray) => {
     if (!cardList) return;
@@ -211,6 +213,9 @@ function generateTTSJSONText(list) {
 
   if (list.battleForce) {
     ttsJSON.battleForce = list.battleForce;
+    if (list.choices?.length) {
+      ttsJSON.choices = list.choices;
+    }
   }
 
   ttsJSON.commandCards = [];

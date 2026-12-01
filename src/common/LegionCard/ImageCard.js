@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import {
   Grow,
   IconButton,
@@ -15,6 +15,7 @@ import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
 import { PointsChip } from "common/CardChip";
 import KeywordChips from "common/KeywordChips";
 import urls from "constants/urls";
+import DataContext from "context/DataContext";
 import UpgradeBar from "../UpgradeBar";
 
 const styles = {
@@ -47,6 +48,8 @@ function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
     imageName,
     upgradeBar,
   } = card;
+  const { userSettings } = useContext(DataContext);
+
   const [isExpanded, setIsExpanded] = useState(false);
   const [isIn, setIn] = useState(true);
 
@@ -57,6 +60,19 @@ function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
     setIn(false);
     setTimeout(() => setIn(true), 200);
   };
+
+  let imageNameUrl = `${imageName}`;
+  let altSrc = "";
+
+  if (cardType === "upgrade") {
+    if (userSettings.useOriginalImages) {
+      imageNameUrl = `original-${imageName}`;
+      altSrc = `${urls.cdn}/${cardType}Cards/${imageName}`;
+    } else {
+      imageNameUrl = `${imageName}`;
+      altSrc = `${urls.cdn}/${cardType}Cards/original-${imageName}`;
+    }
+  }
 
   return (
     <Grow in={isIn}>
@@ -84,6 +100,11 @@ function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
           <CardMedia
             title={displayName ? displayName : cardName}
             image={`${urls.cdn}/${cardType}Cards/${imageName}`}
+            onError={(event) => {
+              if (!altSrc) return;
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = altSrc;
+            }}
             sx={{
               ...(cardType === "unit" || cardType === "counterpart"
                 ? styles.unitImage

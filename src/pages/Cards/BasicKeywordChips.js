@@ -26,7 +26,12 @@ function KeywordDialog({ keywords, keyword, isOpen, handleClose }) {
         {keyword}
       </DialogTitle>
       <DialogContent>
-        <DialogContentText>{keywords[keyword]}</DialogContentText>
+        <DialogContentText style={{ whiteSpace: "pre-line" }}>
+          {(keyword in keywords
+            ? keywords[keyword]
+            : "No definition found."
+          ).replace(/\. /g, ".\n")}
+        </DialogContentText>
       </DialogContent>
     </Dialog>
   );
