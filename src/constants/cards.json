@@ -28060,6 +28060,7 @@
     "id": "Mu",
     "requirements": [
       {
+        "cardName": "Anakin Skywalker",
         "title": "Mounted Jedi General"
       }
     ]
@@ -28075,6 +28076,7 @@
     "id": "Mv",
     "requirements": [
       {
+        "cardName": "Obi-Wan Kenobi",
         "title": "Mounted Jedi General"
       }
     ]
@@ -28995,9 +28997,16 @@
     "imageName": "Veteran Operators.webp",
     "keywords": ["Marksman"],
     "requirements": [
+      "AND",
       {
         "cardName": "Imperial Special Forces"
-      }
+      },
+      [
+        "NOT",
+        {
+          "title": "Inferno Squad"
+        }
+      ]
     ]
   },
   "Of": {

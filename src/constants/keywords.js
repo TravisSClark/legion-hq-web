@@ -31,39 +31,45 @@ const keywords = {
     "Emplacement troopers:  have notched bases, can reverse, can pivot even while engaged, and cannot climb unless a keyword says otherwise.",
 
   "Flying Vehicle":
-    "Flying Vehicles: Cannot be in Melee and cannot be Engaged. Cannot have the INFILTRATE or PREPARED POSITION keywords. Cannot Contest or hold Objective tokens, and cannot be chosen when resolving the effects of Objective Cards or Secondary Objective Cards. Cannot gain Card or Free Card actions from objective cards unless otherwise specified. Cannot make Standby actions and cannot have Standby tokens. They may make Evade actions: it gains COVER 1 until the start of its next Activation. When making an Attack action, a Flying Vehicle may Dogfight by declaring an opponent’s undeployed Flying Vehicle as a defender. While Dogfighting, treat the defending undeployed Flying Vehicle’s Battlefield Approach as its base when adding weapons with the FIXED: FRONT/SIDES/REAR keyword to the Attack Pool. A unit that is attacked by a Flying Vehicle can benefit from Backup, even if the attacking Flying Vehicle is within 2",
+    "Flying Vehicles: Cannot be in Melee and cannot be Engaged. Cannot have the INFILTRATE or PREPARED POSITION keywords. \
+Cannot Contest or hold Objective tokens, and cannot be chosen when resolving the effects of Objective Cards or Secondary Objective Cards. \
+Cannot gain Card or Free Card actions from objective cards unless otherwise specified. Cannot make Standby actions and cannot have Standby tokens. \
+They may make Evade actions: it gains COVER 1 until the start of its next Activation. When making an Attack action, a Flying Vehicle may \
+Dogfight by declaring an opponent’s undeployed Flying Vehicle as a defender. While Dogfighting, treat the defending undeployed Flying Vehicle’s Battlefield \
+Approach as its base when adding weapons with the FIXED: FRONT/SIDES/REAR keyword to the Attack Pool. A unit that is attacked by a Flying Vehicle \
+can benefit from Backup, even if the attacking Flying Vehicle is within 2",
 
   "Ground Vehicle":
     "Ground vehicles: have notched bases, can reverse, can pivot even while engaged, \
-    cannot climb unless a keyword says otherwise, can end a Move with some part of their \
-    base partially overlapping terrain, may not end a Move or be placed in a position \
-    where the miniature would be physically unstable or fall over or cause the angle of the \
-    miniature’s base to be greater than 45 degrees, \
-    can be in Melee but cannot be Engaged, have resiliency instead of courage, \
-    block LOS and provide heavy cover as if they were a piece of area terrain consisting of the volume of their Silhouette, \
-    and cannot be obscured nor have Cover as a result of being obscured during the Apply Dodge and Cover step.",
+cannot climb unless a keyword says otherwise, can end a Move with some part of their \
+base partially overlapping terrain, may not end a Move or be placed in a position \
+where the miniature would be physically unstable or fall over or cause the angle of the \
+miniature’s base to be greater than 45 degrees, \
+can be in Melee but cannot be Engaged, have resiliency instead of courage, \
+block LOS and provide heavy cover as if they were a piece of area terrain consisting of the volume of their Silhouette, \
+and cannot be obscured nor have Cover as a result of being obscured during the Apply Dodge and Cover step.",
 
   "Heavy Droid Trooper":
     "Heavy droid troopers: do not make 1 less action due to being \
-    Suppressed at the start of the Make Actions step, cannot gain or resolve \
-    Poison tokens, have notched bases, can reverse, can pivot even while engaged, \
-    cannot climb unless a keyword says otherwise, \
-    can attack and withdraw during the same activation, and do not receive cover from barricades.",
+Suppressed at the start of the Make Actions step, cannot gain or resolve \
+Poison tokens, have notched bases, can reverse, can pivot even while engaged, \
+cannot climb unless a keyword says otherwise, \
+can attack and withdraw during the same activation, and do not receive cover from barricades.",
 
   "Heavy Trooper":
     "Heavy troopers: have notched bases, can reverse, can pivot even while engaged, \
-    cannot climb unless a keyword says otherwise, \
-    can attack and withdraw during the same activation, and do not receive cover from barricades.",
+cannot climb unless a keyword says otherwise, \
+can attack and withdraw during the same activation, and do not receive cover from barricades.",
 
   "Repulsor Vehicle":
     "Repulsor vehicles: have notched bases, can pivot even while engaged, \
-    cannot reverse or climb unless a keyword says otherwise, can end a Move with some part of their \
-    base partially overlapping terrain, may not end a Move or be placed in a position \
-    where the miniature would be physically unstable or fall over or cause the angle of the \
-    miniature’s base to be greater than 45 degrees, may Move onto or through or overlap impassable \
-    terrain, can be in Melee but cannot be Engaged, have resiliency instead of courage, \
-    cannot make the Stanby action or gain or spend Standby tokens, do not block LOS or obscure miniatures or provide cover, \
-    and cannot be obscured nor have Cover as a result of being obscured during the Apply Dodge and Cover step.",
+cannot reverse or climb unless a keyword says otherwise, can end a Move with some part of their \
+base partially overlapping terrain, may not end a Move or be placed in a position \
+where the miniature would be physically unstable or fall over or cause the angle of the \
+miniature’s base to be greater than 45 degrees, may Move onto or through or overlap impassable \
+terrain, can be in Melee but cannot be Engaged, have resiliency instead of courage, \
+cannot make the Stanby action or gain or spend Standby tokens, do not block LOS or obscure miniatures or provide cover, \
+and cannot be obscured nor have Cover as a result of being obscured during the Apply Dodge and Cover step.",
 
   "Wookiee Trooper":
     "The first time a Wookiee Trooper unit makes a Climb during its Activation, it retains its Speed instead of its Speed becoming 1.",
@@ -96,11 +102,12 @@ do not satisfy the requirements of the AI keyword. If the unit with \
 the AI keyword cannot make any of its listed actions, it makes \
 1 fewer action during its Make Actions step.",
 
-  Aid: "Each time a unit with the Aid keyword would gain an Aim, \
-Dodge, or Surge tokens, another allied unit of the Affiliation \
-or unit type listed within 2 and in LOS may gain that token \
-instead. If it does, the unit with the Aid keyword gains 1 \
-Suppression token, if able.",
+  Aid: "When this unit, if it is not Suppressed, would gain 1 or more \
+Aim tokens, Dodge tokens, or Surge tokens, choose another \
+allied unit that has the Affiliation or unit type listed within \
+2 and in LOS of this unit. The chosen unit may gain 1 of \
+those tokens instead. If the chosen unit does, this unit gains 1 \
+Suppression token, if able",
 
   "Allies of Convenience":
     "Units with the Allies of Convenience keyword may issue Orders \
@@ -129,10 +136,10 @@ for that Rank if a unit with the specified unit name is included \
 in the same army.",
 
   "Ataru Mastery":
-    "A unit with the Ataru Mastery keyword can make up to 2 \
-Attack actions during its Activation. When it attacks, it gains \
-1 Dodge token after the attack is resolved. When it defends, it \
-gains 1 Aim token after the attack is resolved.",
+    "This unit can make up to 2 Attack actions during its Activation. \
+When this unit attacks, after the attack is resolved, it gains \
+1 Dodge token. When this unit defends, after the attack is \
+resolved, it gains 1 Aim token.",
 
   "Attack Run":
     "At the start of its Activation, a unit with the Attack Run \
@@ -145,13 +152,12 @@ during its Activation instead of 1 if it does not use the Arsenal \
 keyword during that Activation.",
 
   Block:
-    "When a unit with the Block keyword is defending, if it spends 1 \
-or more Dodge tokens during the Apply Dodge and Cover step, \
-it gains SURGE:BLOCK until the end of that attack.",
+    "When this unit is defending, if it spends 1 or more Dodge tokens \
+during the Apply Dodge and Cover step, it gains SURGE:BLOCK until the end of that attack.",
 
   Bolster:
-    "As a Card action, a unit with the Bolster X keyword can choose \
-up to X allied units within 2 to each gain 1 Surge token.",
+    "As a Card action or a Free Card action, this unit chooses up to \
+X allied units within 2. Each chosen unit gains 1 Surge token.",
 
   Bounty:
     "During Setup, a unit with the Bounty keyword chooses an \
@@ -167,9 +173,9 @@ Cache keyword. The unit may spend those tokens, even if \
 any miniatures added to the unit with that card are defeated.",
 
   "Calculate Odds":
-    "As a Card action, a unit with the Calculate Odds keyword can \
-choose an allied Trooper unit within 2 and in LOS to gain 1 \
-Aim token, 1 Dodge token, and 1 Suppression token.",
+    "As a Card action or a Free Card action, this unit chooses an \
+allied Trooper unit within 2 and in LOS. The chosen unit \
+gains 1 Aim token, 1 Dodge token, and 1 Suppression token",
 
   Charge:
     "After a unit that has the Charge keyword makes a Move action \
@@ -223,13 +229,11 @@ of the keyword; it does not issue 2 Orders.",
     "When a unit with the Cover X keyword defends against a Ranged attack, during the Apply Dodge and Cover step, it increases its Cover by X",
 
   Cunning:
-    "When determining priority during the Command Phase, if a \
-player reveals a COMMANDER or OPERATIVE specific Command Card that belongs \
-to a unit with the Cunning keyword and there would be a tie for priority, \
-treat that Command Card as having 1 fewer pip to a minimum of 0. \
-If both players reveal a specific COMMANDER or OPERATIVE Command Card that \
-belongs to a unit with the Cunning keyword, there is still a tie \
-for priority.",
+    "When determining priority, if there is a tie, the player who \
+controls this unit is Favored until the end of the Round. A \
+player that is Favored may reroll the die for determining which \
+player chooses who has priority. If both players are Favored, \
+neither player may reroll that die",
 
   "Danger Sense":
     "When a unit with the Danger Sense X keyword would remove \
@@ -260,20 +264,16 @@ any terrain the defending unit's unit leader is overlapping.",
 gains X Dodge tokens.",
 
   Deflect:
-    "While a unit with the Deflect keyword defends against a Ranged \
-attack or uses the Guardian X keyword, its surge conversion \
-chart gains SURGE:BLOCK. Additionally, during the Convert Defense \
-Surges step before converting SURGE results, the attacker suffers 1 \
-Wound if there is at least 1 SURGE result in the defense roll. When \
-a unit with the Deflect keyword uses the Guardian X keyword, \
-before converting any defense surges using the Soresu Mastery \
-keyword, the attacker suffers 1 Wound if at least 1 of the dice \
-rolled with Guardian X rolled at least 1 SURGE result. \
-If the Deflect keyword causes the attacking unit to be defeated, \
-the attack continues, and the defender can still suffer Wounds. \
-While defending or using the Guardian X keyword against an \
+    "While this unit defends against a Ranged attack, before \
+converting SURGE results, its surge conversion chart gains SURGE:DEFEND, \
+and if there is at least 1 SURGE result in the roll, the attacker suffers \
+1 Wound. When a unit with the Deflect keyword uses the Guardian X \
+keyword, before converting SURGE results, the attacker suffers 1 \
+Wound if at least 1 of the dice rolled with Guardian X rolled \
+a SURGE. While defending or using the Guardian X keyword against an \
 attack made only with weapons that have the High Velocity \
-keyword, the Deflect keyword has no effect.",
+keyword, the Deflect keyword has no effect. If the Deflect keyword causes the attacking unit to be defeated, \
+the attack continues, and the defender can still suffer Wounds.",
 
   Demoralize:
     "After a unit with the Demoralize X keyword Rallies, add up to X \
@@ -344,6 +344,11 @@ Cover step, it gains the Immune: Pierce keyword. \
 A unit with the Duelist keyword gets these effects in addition to \
 the normal effects of spending Aim or Dodge tokens.",
 
+  Elusive:
+    "This unit gains 1 Dodge token when one of the following conditions are met:. \
+An enemy Flying Vehicle ends a Cruising Move or Combat Move with this unit in its front arc. \
+An enemy unit Breaks Off and this unit is undeployed",
+
   Enrage:
     "When a unit with the Enrage X keyword has Wound tokens \
 greater than or equal to X, that unit gains the Charge keyword \
@@ -358,11 +363,10 @@ greater than or equal to X again.",
 the Entourage keyword, 1 unit specified by the Entourage \
 keyword does not count its Rank towards the maximum Rank \
 requirements for that Rank. This can allow a player to bring \
-more units of a specific Rank than Rank requirements allow. \n\
+more units of a specific Rank than Rank requirements allow. \
 In the Command Phase, during the Issue Orders step, a \
 unit with the Entourage keyword may issue an Order to \
-an allied unit within 2 that has the name specified by the \
-Entourage keyword. \n\
+an allied unit within 2 that has the name specified by the Entourage keyword.\
 Additionally, the unit specified by the Entourage keyword \
 ignores the CORPS Rank requirement to provide Backup to the unit \
 with the Entourage keyword.",
@@ -391,29 +395,22 @@ within 1/2 range of 1 or more Objective tokens or is holding 1 or more Objective
 it has the listed keyword.",
 
   "Field Commander":
-    "During Army Building, an army that includes a unit with the \
-Field Commander keyword may ignore the minimum COMMANDER \
-Rank requirement. If a player's army contains no COMMANDER units \
-during Setup but does contain a unit with the Field Commander \
-keyword, that unit gains a Commander token. When a player \
-reveals a non-COMMANDER or OPERATIVE specific Command Card, they may \
-nominate an allied unit with the Field Commander keyword \
-to be Commander and issue Orders. A unit with the Field \
-Commander keyword is not a COMMANDER and only counts as one for \
-the purposes of issuing Orders with a Command Card during \
-the Command Phase and building a command hand. \n\
-Additionally, if an allied Unit is within 3 of the unit with \
-the Commander token and both units share the same Faction \
-or Affiliation, that allied unit may treat their COURAGE as 2 when \
-checking for Panic.",
+    "During Army Building, an army that includes one or more units \
+with the Field Commander keyword may ignore the minimum \
+COMMANDER Rank Requirement. At the start of each Command Phase, \
+if a player has no undefeated COMMANDER units and if no allied units \
+have a Commander token, this unit gains a Commander token. \
+If this unit has a Commander token, allied units within 3 that \
+share the same Faction or Affiliation treat this unit as a COMMANDER \
+unit with COURAGE of 2. Additionally, a unit with the Field Commander keyword counts \
+as a COMMANDER unit of that Faction or Affiliation when building a Command Hand.",
 
   "Fire Support":
     "After a unit with the Fire Support keyword is issued an Order, it \
 gains a Standby token.",
 
   "Flexible Response":
-    "During Army Building, a unit with the Flexible Response \
-keyword must equip X HEAVY WEAPON upgrades.",
+    "During Army Building, this unit must equip X or more HEAVY WEAPON upgrades.",
 
   "Full Pivot":
     "When a unit with the Full Pivot keyword makes a Pivot, it may \
@@ -463,6 +460,11 @@ Additional Defender step, it may declare an additional defender \
 and create an Attack Pool consisting solely of a Ranged weapon \
 that has already been contributed to another Attack Pool. The \
 Gunslinger keyword can only be used once per attack sequence.",
+
+  "Hard Break":
+    "As a Card action or a Free Card action, this unit may rotate \
+its unit leader's base up to 90° to the left or right, keeping the \
+center of the base in the same place.",
 
   "Heavy Weapon Team":
     "A unit with the Heavy Weapon Team keyword must equip a \
@@ -539,14 +541,11 @@ Impervious Keyword, at the start of the Modify Defense Dice step, \
 reduce that Attack Pool's Pierce X keyword value by 1, to a minimum of 0.",
 
   Incognito:
-    "A unit with the Incognito keyword cannot be attacked by enemy \
-units that are not within 1 of it, cannot Contest Objectives, \
-and cannot provide Backup. \
-If a unit with the Incognito keyword ever makes an attack or \
-defends against an attack, it loses the Incognito keyword for the \
-remainder of the game. Additionally, at the beginning of a unit \
-with the Incognito keyword's Activation, it may choose to lose \
-the Incognito keyword for the remainder of the game.",
+    "This unit:. Cannot be attacked by enemy Flying Vehicles. \
+Cannot be attacked by units that are not within 1 of it. Cannot Contest Objectives. \
+Cannot provide Backup. If this unit makes an attack or defends against an attack, it \
+loses Incognito. Additionally, at the start of this unit's Activation it may choose \
+to lose Incognito.",
 
   Inconspicuous:
     "While a unit with the Inconspicuous keyword has 1 or more \
@@ -562,8 +561,7 @@ may gain X of the listed token(s) or make the listed action as a \
 free action.",
 
   Indomitable:
-    "When a unit that has the Indomitable keyword Rallies, it rolls \
-red defense dice instead of white defense dice.",
+    "When this unit Rallies, it rolls red defense dice instead of white defense dice.",
 
   Infiltrate:
     "When a unit with the Infiltrate keyword starts its Activation, \
@@ -574,28 +572,35 @@ leader and completely within allied Territory. Miniatures cannot \
 overlap impassable terrain when they are placed using Infiltrate.",
 
   Inspire:
-    "When a unit with the Inspire X keyword ends its Activation, \
-remove up to X total Suppression tokens from other allied units \
-within 2.",
+    "When this unit ends its Activation, remove up to X total \
+Suppression tokens from other allied units within 2.",
 
   Interrogate:
-    "During the Command Phase, if a player reveals a Command \
-Card that belongs to a unit within 1 of 1 or more enemy \
-units with the Interrogate keyword and there would be a tie for \
-priority, treat that Command Card as having 1 more pip.",
+    "When determining priority, if there is a tie and if this unit is \
+within 1 of 1 or more enemy COMMANDER units or enemy units with \
+the Field Commander keyword, the player that controls this \
+unit becomes Favored until the end of the Round. A player \
+that is Favored may reroll the die for determining which player \
+chooses who has priority. If both players are Favored, neither \
+player may reroll that die.",
 
   "Jar'Kai Mastery":
-    "When a unit with the Jar'Kai Mastery keyword makes a Melee \
-attack, it may spend any number of Dodge tokens after \
-converting attack surges during the Convert Attack Surges \
-step. For each Dodge token spent in this way, change a Blank \
-result to a HIT result, a HIT result to a CRIT result, or spend 2 Dodge \
-tokens to change a Blank result to a CRIT result.",
+    "When this unit makes a Melee attack, at the end of the Convert \
+Attack Surges step, it may spend any number of Dodge tokens. \
+For each Dodge token spent in this way, change a Blank result \
+to a HIT result or a HIT result to a CRIT result. A die may be chosen \
+more than once in this way.",
 
   "Jedi Hunter":
-    "When a unit with the Jedi Hunter keyword attacks a unit with \
-a  upgrade icon on its upgrade bar, the attacking unit gains \
-SURGE:CRIT until the end of that attack.",
+    "When this unit attacks a unit that has a FORCE upgrade icon on \
+its upgrade bar, the attacking unit gains SURGE:BLOCK until the end of the attack.",
+
+  Jink: "When this unit defends against an enemy Ranged attack, before \
+rolling its Cover Pool, it may gain a Jink token. While a unit has \
+a Jink token, it rolls red defense instead of white defense dice \
+when rolling its Cover Pool and cannot make attacks. At the \
+end of this unit’s Activation, it loses all Jink tokens it has. A unit \
+may only have 1 Jink token at a time.",
 
   Jump: "A unit that has the Jump X keyword can make the Jump X Card \
 action any time it could make a Move action. The unit makes a \
@@ -631,12 +636,12 @@ defense die and instead adds an additional BLOCK result to the \
 Cover Pool after rolling.",
 
   "Makashi Mastery":
-    "When a unit with the Makashi Mastery keyword makes a Melee \
-attack, it can reduce the Pierce X value of a weapon in the \
-Attack Pool by 1 during the Choose Weapons and Gather Dice \
-step. If it does, the defender cannot use the Immune: Melee \
-Pierce, Immune: Pierce, and/or Impervious keywords during \
-this attack.",
+    "When this unit makes a Melee attack, during the Form Attack \
+Pool step, it may choose one of its Attack Pools that contains \
+a Melee weapon. If it does, reduce the Pierce X value of this \
+Attack Pool by 1. The defender cannot use the Immune: Melee \
+Pierce, Immune: Pierce, and/or Impervious keywords against \
+this Attack Pool.",
 
   "Mandalorians Are Stronger Together":
     "When an allied unit with the Mandalorians Are Stronger Together \
@@ -760,8 +765,7 @@ may choose another allied Trooper unit within 2. The chosen \
 unit may make a free Attack action or a free Move action.",
 
   "Quick Thinking":
-    "When a unit makes the Quick Thinking Card action, it gains 1 \
-Aim and 1 Dodge token.",
+    "As a Card action or a Free Card action, this unit gains 1 Aim token and 1 Dodge token.",
 
   Ready:
     "After a unit with the Ready X keyword makes a Standby action, \
@@ -795,12 +799,9 @@ Move, it may make a Pivot either before or after making that \
 Standard Move.",
 
   Retinue:
-    "At the start of each Activation Phase, if a unit with the Retinue \
-keyword is within 2 of another allied unit or unit type \
-specified by the Retinue keyword, the unit with the Retinue \
-keyword gains either 1 Aim or 1 Dodge token. \
-Additionally, a unit with the Retinue keyword ignores the \
-CORPS Rank requirement to provide Backup to the specified unit.",
+    "At the start of each Activation Phase, if this unit is within 2 of \
+1 or more specified allied units, this unit may gain either 1 Aim token or 1 Dodge token. \
+Additionally, this unit ignores the CORE Rank requirement to provide Backup to a specified unit.",
 
   Ruthless:
     "When an allied CORPS Trooper unit with a faceup Order token \
@@ -950,9 +951,8 @@ Move instead, ending its movement as far along the Movement \
 Tool as possible.",
 
   Spotter:
-    "As a Card or Free Card action, a unit with the Spotter X \
-keyword can choose up to X allied units within 2. Each \
-chosen unit gains 1 Aim token.",
+    "As a Card action or a Free Card action, this unit chooses up to \
+X allied units within 2. Each chosen unit gains 1 Aim token.",
 
   Spur: "When a unit with the Spur keyword makes a Move, it may gain \
 1 Suppression token to increase its Speed by 1 during that Move \
@@ -999,9 +999,13 @@ at the farthest part of the move. \
 a minimum of 1.",
 
   Strategize:
-    "When a unit makes the Strategize X action, it gains 1 \
-Suppression token, then chooses X allied units within 2. Each \
-chosen unit gains 1 Aim token and 1 Dodge token.",
+    "As a Card action or a Free Card action, this unit gains 1 \
+Suppression token. Then this unit chooses up to X allied units \
+within 2. Each chosen unit gains 1 Aim token and 1 Dodge token.",
+
+  Swarm:
+    "When this unit attacks an enemy unit that is within another \
+allied Flying Vehicle unit's front arc, upgrade 2 of this unit's attack dice.",
 
   Swashbuckler:
     "When a unit with the Swashbuckler keyword spends 1 or more \
@@ -1014,9 +1018,8 @@ Move as part of an action or free action, after the effect is \
 resolved, it gains X Aim tokens.",
 
   "Take Cover":
-    "As a Card or Free Card action, a unit with the Take Cover \
-X keyword can choose up to X allied units within 2. Each \
-chosen unit gains 1 Dodge token.",
+    "As a Card action or a Free Card action, this unit chooses up to \
+X allied units within 2. Each chosen unit gains 1 Dodge token.",
 
   Target:
     "After a unit with the Target X keyword is issued an Order, it \
@@ -1061,11 +1064,8 @@ the vertical distance changed during that Move starting from \
 the unit with the Transport keyword.",
 
   "Uncanny Luck":
-    "While a unit with the Uncanny Luck X keyword defends, it may \
-reroll up to X defense dice during the Reroll Defense Dice step. \
-Any dice rerolled with the Uncanny Luck X keyword must be \
-rerolled at the same time, and each die cannot be rerolled more \
-than once.",
+    "When this unit defends, it may reroll up to X defense dice \
+during the Reroll Defense Dice step.",
 
   Unconcerned:
     "A unit with the Unconcerned keyword cannot benefit \
@@ -1078,12 +1078,15 @@ it does not reduce its Speed for moving out of, into, or through \
 difficult terrain.",
 
   Unstoppable:
-    "A unit with the Unstoppable keyword is eligible to activate \
-during the Activation Phase while it has 1 or fewer Order \
-tokens. This unit may never have more than 1 faceup Order \
-token. While this unit is not defeated, when its controlling \
-player is creating their Order Pool, they add an additional Order \
-token corresponding to this unit's Rank to their Order Pool.",
+    "This unit is eligible to activate during the Activation Phase \
+while it has 1 or fewer Order tokens. This unit may never have \
+more than 1 faceup Order token. While this unit is not defeated, \
+when its controlling player is creating their Order Pool, they \
+add an additional Order token corresponding to this unit’s \
+Rank to their Order Pool. \
+During the Command Phase, when counting undefeated \
+units during the Create the Pass Pool step, this unit counts as \
+two units.",
 
   "Vaapad Mastery":
     "When a unit with the Vaapad Mastery keyword attacks, before \
@@ -1091,6 +1094,12 @@ rolling dice, it adds 1 white attack die to the pool for each Wound \
 token it has, to a maximum of 3. When a unit with the Vaapad Mastery \
 keyword defends, beforerolling dice it adds 1 white defense die \
 to the pool for each Wound token it has, to a maximum of 3.",
+
+  Vicious:
+    "When this unit makes an attack, during the Form Attack Pool \
+step, choose 1 of its Attack Pools. For each Suppression token \
+the unit defending against that Attack Pool has, this unit may \
+upgrade X attack dice in that Attack Pool.",
 
   "Victory or Death":
     "When an allied unit with the Victory or Death keyword suffers \
@@ -1140,21 +1149,35 @@ duration of that Round. At the end of the Round, any ball- \
 form Droideka miniatures should be replaced with standing \
 Droideka miniatures.",
 
+  Wingman:
+    "Once per Turn, when this unit gains an Aim token or a Dodge \
+token, choose an allied unit with the unit name or unit type \
+specified by this unit’s Wingman keyword. The chosen unit \
+gains a token of the corresponding type. A unit cannot use \
+Wingman on a token it gains due to this keyword.",
+
   Wound:
     "The first time a unit with the Wound X keyword enters play, \
 that unit suffers X Wounds.",
 
+  "X Keywords":
+    "Some keywords have a numerical value, presented as “X” in the Keyword Glossary. \
+These keywords stack“X” in the Keyword Glossary. These keywords stack“X” in the Keyword Glossary. \
+These keywords stack with themselves and can be any type of keyword. If a unit gains multiple \
+instances of a unit keyword with a numerical value, add those values together. If a unit adds \
+multiple instances of a weapon keyword with a numerical value to an Attack Pool, add those values together.",
+
   // Weapon keywords
 
   "Anti-Material":
-    "When a unit makes an attack that has the Anti-Materiel X \
-keyword in the Attack Pool, if the defending unit is a Vehicle unit,\
-upgrade X of that weapon’s attack dice.",
+    "When this keyword is in an Attack Pool, if the unit defending \
+from that Attack Pool is a Vehicle unit, upgrade X attack dice in \
+the Attack Pool.",
 
   "Anti-Personnel":
-    "When a unit makes an attack that has the Anti-Personnel X \
-keyword in the Attack Pool, if the defending unit is a Trooper unit,\
-upgrade X of that weapon’s attack dice.",
+    "When this keyword is in an Attack Pool, if the unit defending \
+from that Attack Pool is a Trooper unit, upgrade X attack dice in \
+the Attack Pool.",
 
   "Area Weapon":
     "A weapon with a yellow Range icon is an area weapon. When \
@@ -1179,6 +1202,10 @@ completely flush with that surface.",
 Attack Pool, if the defending unit is within range 1 of the attacking \
 unit's unit leader, you may upgrade X of that weapon's attack dice",
 
+  Bomb: "A unit cannot add a weapon that has the Bomb keyword to an \
+Attack Pool and make a free attack with the Strafe X keyword \
+during the same Activation.",
+
   Beam: "If a weapon with the Beam X keyword is in a unit's Attack \
 Pool during the Declare Additional Defender step, that unit \
 may declare up to X additional attacks, forming Attack Pools \
@@ -1197,6 +1224,12 @@ the same attack.",
     "A defending unit cannot use light or heavy Cover during the \
 Apply Dodge and Cover step to cancel hit a results produced by \
 an Attack Pool that contains the Blast keyword.",
+
+  Concussive:
+    "When a unit defends against an Attack Pool that contains one \
+or more weapons with the Concussive keyword, if the defending \
+unit has Cover at the start of the Roll Cover Pool step, add 1 HIT \
+to the attack roll.",
 
   Critical:
     "When a unit attacks, if the Critical X keyword is in the Attack \
@@ -1290,23 +1323,22 @@ with any Aim tokens spent in this way. Only 1 Aim token may \
 be spent in this way per attack sequence.",
 
   Overrun:
-    "A weapon with a red overrun Range icon is an Overrun \
-weapon and can only be used during Overrun attacks. Overrun \
-attacks are not Ranged or Melee attacks. A unit may make X \
-Overrun attacks during its activation. A unit with an Overrun \
-weapon can make an Overrun attack after it makes a Standard \
-Move in which the Movement Tool or one of its miniatures' \
-bases overlapped an enemy miniature's base. After the Move is \
-resolved, the unit with the Overrun weapon makes an attack \
-against the unit it moved through, and ignores Range when \
-making this attack. A unit can only form 1 Attack Pool when \
-making an Overrun attack, and only weapons with the Overrun \
-X keyword can be added to the Attack Pool. The Overrun \
-weapon is only added to the Attack Pool once, even if there are \
-multiple miniatures in the unit. \n\
-If a unit can make multiple Overrun attacks during its \
-Activation, it must make a separate Move through an enemy \
-unit for each Overrun attack.",
+    "When this unit makes a Move action, if its Speed is greater than \
+1 and if it is not a Flying Vehicle, it may reduce its Speed by 1 \
+for that Move action. If it does, after the movement is resolved, \
+choose an enemy non-Flying Vehicle unit within 1/2 and within \
+a vertical distance equal to the height of the moving unit’s \
+Silhouette. Then this unit makes an attack against the chosen \
+unit. During the attack, this unit may only add 1 weapon to the \
+attack pool and that weapon must have the Overrun X keyword. \
+When this unit ends its Cruising Move, if it has a weapon with \
+the Overrun X keyword and if it is a Flying Vehicle, choose an \
+enemy non-Flying Vehicle unit within 1/2 of it. This unit makes \
+an attack against the chosen unit. During this attack, this unit \
+may only add 1 weapon to the Attack Pool and that weapon \
+must have the Overrun X keyword. \
+A unit may use the Overrun X keyword a maximum of X times \
+during its Activation, and only once per Move action.",
 
   Overwhelm:
     "When a unit attacks with an Attack Pool that has 1 or more \
@@ -1385,6 +1417,12 @@ For example, if an AT-RT with a flamethrower attacks a unit of \
 3 Death Troopers, since the flamethrower has the Spray keyword \
 and an attack value of 2 black die, the flamethrower contributes \
 6 black attack dice to the Attack Pool.",
+
+  Strafe:
+    "After a unit that has 1 or more weapons that have the Strafe \
+X keyword makes a Cruising Move, it may make a free attack \
+using only those weapons. During this attack, downgrade X red \
+attack dice in the Attack Pool",
 
   Suppressive:
     "When a unit defends against an Attack Pool that has \
@@ -1518,10 +1556,10 @@ Wound, Ion, and/or Vehicle Damage tokens from the chosen \
 unit or Restore up to X miniatures to that unit. This ability \
 cannot be used if the card that has the Repair X: Capacity \
 Y keyword has a number of Wound tokens on it equal to or \
-exceeding Y. \n\
+exceeding Y. \
 Wound tokens on cards are not considered to be on units and \
 do not count toward a unit's Wound Threshold, nor can they be \
-removed by abilities that remove Wound tokens from units. \n\
+removed by abilities that remove Wound tokens from units. \
 A unit that has multiple Repair X: Capacity Y actions treats \
 each keyword as a separate action, and can use each action \
 once during its Activation, even if the unit has access to mutiple \
@@ -1556,7 +1594,10 @@ Small keyword cannot be targeted with attacks if the attacking \
 unit leader only has LOS to the Counterpart miniature with the \
 Small keyword",
 
-  "Smoke and Mirrors": "The token is removed.",
+  Touch:
+    "A miniature with the Tough keyword can be assigned Wounds \
+even if it is the unit leader or is not the miniature with the most \
+Wound tokens in the unit.",
 
   Treat:
     "When a unit uses the Treat X: Capacity Y Card or Free Card \
