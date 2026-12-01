@@ -38,9 +38,14 @@ function ListCommands() {
   } = useContext(ListContext);
   const chipStyle = { marginRight: 4, marginBottom: 4 };
   return (
-    <Grid container id="list-commands" direction="row" justifyContent="center">
+    <Grid
+      container
+      id="list-commands"
+      direction="row"
+      sx={{ justifyContent: "center" }}
+    >
       {currentList.commandCards.length < 6 && (
-        <Grid item>
+        <Grid>
           <Chip
             size={chipSize}
             label="Command"
@@ -51,7 +56,7 @@ function ListCommands() {
         </Grid>
       )}
       {currentList.commandCards.map((cardId, commandIndex) => (
-        <Grid item key={cardId}>
+        <Grid key={cardId}>
           <Chip
             label={(
               <CommandLabel
@@ -71,7 +76,7 @@ function ListCommands() {
           />
         </Grid>
       ))}
-      <Grid item>
+      <Grid>
         <Chip
           label="•••• Standing Orders"
           avatar={

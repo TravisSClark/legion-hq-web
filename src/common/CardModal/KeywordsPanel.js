@@ -46,9 +46,14 @@ function KeywordsPanel({ card, variant = "inherit" }) {
   };
   return (
     <React.Fragment>
-      <Accordion>
+      <Accordion
+        sx={{
+          backgroundColor: "transparent",
+          "&.Mui-expanded": { margin: 0 },
+        }}
+      >
         <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-          <Typography variant={variant}>Keywords</Typography>
+          <Typography>Keywords</Typography>
         </AccordionSummary>
         <AccordionDetails style={columnContainerStyles}>
           {cardKeywords?.map((kw) => drawKeyword(kw))}

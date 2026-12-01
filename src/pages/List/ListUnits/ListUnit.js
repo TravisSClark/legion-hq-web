@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import Box from "@mui/material/Box";
 import UnitAvatar from "common/UnitAvatar";
 import CardName from "common/CardName";
 import UnitPoints from "common/UnitPoints";
@@ -25,33 +26,33 @@ function ListUnit({ counterpartUnit, addCounterpartHandler }) {
   }
 
   return (
-    <div
+    <Box
       sx={{
         display: "flex",
         flexFlow: "column nowrap",
         backgroundColor: bgColor,
-        borderRadius: 10,
+        borderRadius: "10px",
       }}
     >
-      <div
+      <Box
         sx={{
           display: "flex",
           flexFlow: "row nowrap",
           borderTop: "1px solid rgba(255,255,255,0.12)",
         }}
       >
-        <div sx={{ marginRight: 4 }}>
+        <Box sx={{ marginRight: "4px" }}>
           <UnitAvatar
             key="avatar"
             id={unitCard.id}
             count={unit.count}
             handleClick={() => handleCardZoom(unit.unitId)}
           />
-        </div>
-        <div
+        </Box>
+        <Box
           sx={{
             flex: 1,
-            marginRight: 2,
+            marginRight: "2px",
             display: "flex",
             flexFlow: "column nowrap",
             overflowX: "auto",
@@ -64,8 +65,8 @@ function ListUnit({ counterpartUnit, addCounterpartHandler }) {
             counterpartId={unitCard.counterpartId}
             addCounterpartHandler={addCounterpartHandler}
           />
-        </div>
-        <div
+        </Box>
+        <Box
           sx={{
             display: "flex",
             flexFlow: "column nowrap",
@@ -75,10 +76,10 @@ function ListUnit({ counterpartUnit, addCounterpartHandler }) {
         >
           <UnitPoints key="points" unit={unit} />
           <UnitActions unit={unit} unitIndex={unitIndex} />
-        </div>
-      </div>
+        </Box>
+      </Box>
       {counterpartUnit}
-    </div>
+    </Box>
   );
 }
 

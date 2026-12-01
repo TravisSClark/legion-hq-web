@@ -1,5 +1,5 @@
 import React from "react";
-import { TextField } from "@mui/material";
+import { Box, TextField } from "@mui/material";
 import CardModal from "common/CardModal";
 import cards from "constants/cards";
 import keywords from "constants/keywords";
@@ -109,9 +109,10 @@ function Cards() {
       }
     });
   return (
-    <div sx={{ padding: 8, display: "flex", flexFlow: "column nowrap" }}>
+    <Box sx={{ padding: "8px", display: "flex", flexFlow: "column nowrap" }}>
       <TextField
         label="Filter By Unit or Keyword"
+        variant="standard"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
@@ -141,7 +142,7 @@ function Cards() {
         cardDict={battleCards}
         handleCardZoom={handleCardZoom}
       />
-    </div>
+    </Box>
   );
 }
 

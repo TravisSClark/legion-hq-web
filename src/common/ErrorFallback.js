@@ -4,8 +4,8 @@ import { Alert, AlertTitle } from "@mui/material";
 function ErrorFallback({ error, componentStack, message }) {
   return (
     <Container>
-      <Grid container justify="center">
-        <Grid item>
+      <Grid container sx={{ justifyContent: "center" }}>
+        <Grid>
           <Alert severity="error">
             <AlertTitle>Something went wrong</AlertTitle>
             {error && (

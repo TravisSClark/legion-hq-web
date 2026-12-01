@@ -1,4 +1,5 @@
 import React from "react";
+import { Box } from "@mui/material";
 import { geometry, attackDice } from "constants/dice.js";
 import "./spin.css";
 
@@ -35,7 +36,7 @@ function AttackDie({ color, faceIndex = 0, isRolling = false }) {
   };
   // setTimeout(() => { setIsSpinning(false); }, 1000 + (25 * getRandomInt(10)));
   return (
-    <div sx={{ mr: 12, mt: 12 }}>
+    <Box sx={{ mr: "12px", mt: "12px" }}>
       <div
         style={{
           ...solidStyle,
@@ -64,7 +65,7 @@ function AttackDie({ color, faceIndex = 0, isRolling = false }) {
           );
         })}
       </div>
-    </div>
+    </Box>
   );
 }
 

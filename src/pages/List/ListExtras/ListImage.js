@@ -13,22 +13,20 @@ function ListImage() {
 
   const options = {
     cacheBust: true,
-    quality: 0.5,
     style: {
-      backgroundColor: "#1e2125",
       font: "small-caps bold 24px/1 sans-serif",
     },
   };
 
   const listHeader = document.getElementById("list-header");
-  domtoimage.toJpeg(listHeader, options).then((src) => setHeaderSrc(src));
+  domtoimage.toPng(listHeader, options).then((src) => setHeaderSrc(src));
   const listUnits = document.getElementById("list-units");
-  domtoimage.toJpeg(listUnits, options).then((src) => setUnitsSrc(src));
+  domtoimage.toPng(listUnits, options).then((src) => setUnitsSrc(src));
   const listCommands = document.getElementById("list-commands");
-  domtoimage.toJpeg(listCommands, options).then((src) => setCommandsSrc(src));
+  domtoimage.toPng(listCommands, options).then((src) => setCommandsSrc(src));
   const listObjectives = document.getElementById("list-objectives");
   domtoimage
-    .toJpeg(listObjectives, options)
+    .toPng(listObjectives, options)
     .then((src) => setObjectivesSrc(src));
   if (headerSrc && unitsSrc && commandsSrc && objectivesSrc && isLoadingImage) {
     setIsLoadingImage(false);
@@ -36,13 +34,13 @@ function ListImage() {
   }
 
   return (
-    <Grid container direction="column" justify="center">
+    <Grid container direction="column" sx={{ justifyContent: "center" }}>
       {isLoadingImage ? (
-        <Grid item>
+        <Grid>
           <Typography>Loading...</Typography>
         </Grid>
       ) : (
-        <Grid item>
+        <Grid>
           <img alt="units" src={combinedSrc} />
         </Grid>
       )}

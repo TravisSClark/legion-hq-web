@@ -92,11 +92,10 @@ function Home() {
             container
             spacing={1}
             direction="column"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ justifyContent: "center", alignItems: "center" }}
             style={{ marginTop: 5 }}
           >
-            <Grid item>
+            <Grid>
               <img
                 alt="Legion HQ 2 Logo"
                 src={
@@ -107,13 +106,13 @@ function Home() {
                 style={{ width: 400, height: "auto" }}
               />
             </Grid>
-            <Grid item style={{ maxWidth: "75vw", textAlign: "center" }}>
+            <Grid style={{ maxWidth: "75vw", textAlign: "center" }}>
               <Typography variant="subtitle1">
                 An unofficial list building tool and resource for Atomic Mass
                 Games: Star Wars: Legion.
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button size="small" onClick={() => setIsNewsOpen(!isNewsOpen)}>
                 <NewsIcon fontSize="small" style={{ marginRight: 4 }} />
                 Latest News
@@ -129,7 +128,7 @@ function Home() {
                 />
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               {newsPosts.length > 0 && (
                 <Collapse in={isNewsOpen}>
                   <Post
@@ -140,24 +139,22 @@ function Home() {
                 </Collapse>
               )}
             </Grid>
-            <Grid item>
+            <Grid>
               <div style={{ height: 10 }} />
             </Grid>
             {Object.keys(factions).map((faction) => (
               <Grid
                 key={faction}
-                item
                 container
                 spacing={1}
                 direction="row"
-                justifyContent="center"
-                alignItems="center"
+                sx={{ justifyContent: "center", alignItems: "center" }}
               >
-                <Grid item key="factionChip">
+                <Grid>
                   <FactionChip faction={faction} />
                 </Grid>
                 {listChips[faction].slice(0, 3).map((userList) => (
-                  <Grid item key={userList.listId}>
+                  <Grid key={userList.listId}>
                     <ListChip
                       userList={userList}
                       deleteUserList={deleteUserList}
@@ -170,7 +167,7 @@ function Home() {
                     chips={listChips[faction]
                       .slice(3, listChips[faction].length)
                       .map((userList) => (
-                        <Grid item key={userList.listId}>
+                        <Grid key={userList.listId}>
                           <ListChip
                             userList={userList}
                             deleteUserList={deleteUserList}
@@ -183,16 +180,16 @@ function Home() {
                 )}
               </Grid>
             ))}
-            <Grid item>
+            <Grid>
               <div style={{ height: 10 }} />
             </Grid>
-            <Grid item>
+            <Grid>
               <LoginButton auth={auth} />
             </Grid>
-            <Grid item>
+            <Grid>
               <div style={{ height: 10 }} />
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 size="small"
                 onClick={() => setIsReleasesOpen(!isReleasesOpen)}
@@ -213,7 +210,7 @@ function Home() {
                 />
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               {releaseList && (
                 <Collapse in={isReleasesOpen}>
                   <div>
@@ -238,7 +235,7 @@ function Home() {
                 </Collapse>
               )}
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 size="small"
                 onClick={() => setIsTournamentsOpen(!isTournamentsOpen)}
@@ -259,7 +256,7 @@ function Home() {
                 />
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               <Collapse in={isTournamentsOpen}>
                 <img
                   alt="NA Tournaments"
@@ -273,10 +270,10 @@ function Home() {
                 />
               </Collapse>
             </Grid>
-            <Grid item></Grid>
-            <Grid item>
-              <Grid direction="row">
-                <Grid item>
+            <Grid></Grid>
+            <Grid>
+              <Grid container direction="row">
+                <Grid>
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
@@ -325,7 +322,7 @@ function Home() {
               </Grid>
             </Grid>
 
-            <Grid item>
+            <Grid>
               <iframe
                 title="Legion Discord"
                 frameBorder="0"
@@ -334,7 +331,7 @@ function Home() {
                 src="https://discordapp.com/widget?id=349001242489520128&theme=dark&username="
               ></iframe>
             </Grid>
-            <Grid item>
+            <Grid>
               <div style={{ height: 10 }} />
             </Grid>
           </Grid>

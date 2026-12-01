@@ -8,12 +8,12 @@ function FactionIcon({ faction, style }) {
   const { userSettings } = useContext(DataContext);
   const { themeColor } = userSettings;
   if (faction in factions) {
-    const paletteType = themes.palettes[themeColor].type;
+    const paletteMode = themes.palettes[themeColor].mode;
     return (
       <Icon>
         <img
           alt={faction}
-          src={factions[faction].icon[paletteType]}
+          src={factions[faction].icon[paletteMode]}
           style={{
             marginBottom: 5,
             height: 20,

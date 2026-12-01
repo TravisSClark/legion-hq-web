@@ -11,7 +11,6 @@ import {
   Chip,
   Tooltip,
 } from "@mui/material";
-import clsx from "clsx";
 import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
 import { PointsChip } from "common/CardChip";
 import KeywordChips from "common/KeywordChips";
@@ -25,7 +24,7 @@ const styles = {
   },
   expandOpen: { transform: "rotate(180deg)" },
   selected: { border: "1px solid lightblue" },
-  card: { marginRight: 4, marginBottom: 4 },
+  card: { marginRight: "4px", marginBottom: "4px" },
   unitCard: { maxWidth: 315 },
   commandCard: { maxWidth: 225 },
   upgradeCard: { maxWidth: 150 },

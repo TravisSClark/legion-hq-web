@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { AppBar, Toolbar, IconButton } from "@mui/material";
+import { AppBar, Toolbar, IconButton, Box } from "@mui/material";
 import {
   Menu as MenuIcon,
   Settings as SettingsIcon,
@@ -16,7 +16,7 @@ function DefaultBar() {
       <IconButton
         color="inherit"
         edge="start"
-        sx={{ marginRight: 16 }}
+        sx={{ marginRight: 2 }}
         onClick={() => setIsDrawerOpen(true)}
       >
         <MenuIcon />
@@ -28,7 +28,7 @@ function DefaultBar() {
           style={{ height: 35 }}
         />
       </NavLink>
-      <div sx={{ flexGrow: 1 }} />
+      <Box sx={{ flexGrow: 1 }} />
       <NavLink to="/settings">
         <IconButton>
           <SettingsIcon />
@@ -54,12 +54,12 @@ function DefaultBar() {
 
 function ActionBar(props) {
   return (
-    <div sx={{ flexGrow: 1 }}>
+    <Box sx={{ flexGrow: 1 }}>
       <AppBar position="fixed" color="secondary">
         <DefaultBar />
       </AppBar>
       <div style={{ height: 55 }} />
-    </div>
+    </Box>
   );
 }
 

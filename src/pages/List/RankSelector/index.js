@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import Box from "@mui/material/Box";
 import ListContext from "context/ListContext";
 import ranks from "constants/ranks";
 import { Badge, IconButton, Avatar } from "@mui/material";
@@ -11,7 +12,7 @@ function RankSelector({ style }) {
   const { unitCounts, gametimeUnitCounts, rankIssues } = currentList;
 
   return (
-    <div sx={{ display: "flex", justifyContent: "center" }} style={style}>
+    <Box sx={{ display: "flex", justifyContent: "center" }} style={style}>
       {Object.keys(rankLimits).map((rank) => {
         // commOp is a non-array, non-displayed rank limit
         if (!ranks[rank]) return null;
@@ -75,7 +76,7 @@ function RankSelector({ style }) {
           </LargerTooltip>
         );
       })}
-    </div>
+    </Box>
   );
 }
 

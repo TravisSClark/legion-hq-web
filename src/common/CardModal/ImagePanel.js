@@ -16,7 +16,13 @@ function ImagePanel({ card, extraCardImage = false }) {
   const { cardType, imageName } = card;
   return (
     <React.Fragment>
-      <Accordion defaultExpanded={!extraCardImage}>
+      <Accordion
+        defaultExpanded={!extraCardImage}
+        sx={{
+          backgroundColor: "transparent",
+          "&.Mui-expanded": { margin: 0 },
+        }}
+      >
         <AccordionSummary expandIcon={<ExpandMoreIcon />}>
           <Typography>
             {extraCardImage

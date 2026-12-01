@@ -10,19 +10,21 @@ const sizeStyles = {
 
 function CardIcon({ size = "large", handleClick, card }) {
   const placeholder = (
-    <Skeleton variant="rect" sx={{ ...sizeStyles[size], borderRadius: 25 }} />
+    <Skeleton
+      variant="rectangular"
+      sx={{ ...sizeStyles[size], borderRadius: "25px" }}
+    />
   );
   return (
     <Img
       decode={false}
       alt={card.cardName}
       src={`${urls.cdn}/${card.cardType}Icons/${card.imageName}`}
-      sx={{
+      style={{
         ...sizeStyles[size],
         objectFit: "cover",
         marginLeft: 0,
         borderRadius: 25,
-        scale: 5,
         cursor: handleClick !== undefined ? "pointer" : undefined,
       }}
       loader={placeholder}

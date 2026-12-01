@@ -14,17 +14,17 @@ function CounterpartUnit() {
 
   return (
     <Box sx={{ ml: "25px", display: "flex", flexFlow: "row nowrap" }}>
-      <div sx={{ mr: 0.5 }}>
+      <Box sx={{ mr: "4px" }}>
         <UnitAvatar
           key="avatar"
           id={unitCard.id}
           handleClick={() => handleCardZoom(unitCard.id)}
         />
-      </div>
-      <div
+      </Box>
+      <Box
         sx={{
           flex: 1,
-          mr: 0.5,
+          mr: "2px",
           display: "flex",
           flexFlow: "column nowrap",
           overflowX: "auto",
@@ -33,7 +33,7 @@ function CounterpartUnit() {
       >
         <CardName key="name" id={unitCard.id} />
         <UnitUpgrades key="upgrades" />
-      </div>
+      </Box>
       <Box
         sx={{
           display: "flex",

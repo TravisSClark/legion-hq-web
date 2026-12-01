@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import { Typography } from "@mui/material";
 import ranks from "constants/ranks";
 import upgradeTypes from "constants/upgradeTypes";
@@ -13,19 +14,24 @@ function IconBadge({ avatar, count = 1, upgradeType, rank, hidden }) {
     src = ranks[rank].icon;
   }
   return (
-    <div sx={{ display: "flex", flexDirection: "row", marginLeft: -10 }}>
-      <div
+    <Box sx={{ display: "flex", flexDirection: "row", marginLeft: "-10px" }}>
+      <Box
         sx={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
         }}
       >
-        <span
+        <Box
+          component="span"
           sx={{
             width: 22,
             height: 22,
-            borderRadius: 25,
+            borderRadius: "50%",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
             left: 12,
             backgroundColor: "white",
             position: "relative",
@@ -34,23 +40,27 @@ function IconBadge({ avatar, count = 1, upgradeType, rank, hidden }) {
           }}
         >
           <Typography
-            variant="button"
+            variant="caption"
             sx={{
-              bottom: 2,
-              left: count < 10 ? 6 : 1.5,
               color: "black",
-              position: "relative",
+              fontWeight: 700,
+              lineHeight: 1,
             }}
           >
             {count}
           </Typography>
-        </span>
+        </Box>
         {!hidden && (
-          <span
+          <Box
+            component="span"
             sx={{
               width: 22,
               height: 22,
-              borderRadius: 25,
+              borderRadius: "50%",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
               left: 12,
               top: 1,
               backgroundColor: "white",
@@ -58,12 +68,17 @@ function IconBadge({ avatar, count = 1, upgradeType, rank, hidden }) {
               border: "1px solid #1e2125",
             }}
           >
-            <img alt={alt} src={src} sx={{ width: 20, height: 20 }} />
-          </span>
+            <Box
+              component="img"
+              alt={alt}
+              src={src}
+              sx={{ width: 20, height: 20 }}
+            />
+          </Box>
         )}
-      </div>
+      </Box>
       {avatar}
-    </div>
+    </Box>
   );
 }
 

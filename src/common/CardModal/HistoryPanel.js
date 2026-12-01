@@ -17,7 +17,12 @@ function HistoryPanel({ history }) {
   };
   return (
     <React.Fragment>
-      <Accordion>
+      <Accordion
+        sx={{
+          backgroundColor: "transparent",
+          "&.Mui-expanded": { margin: 0 },
+        }}
+      >
         <AccordionSummary expandIcon={<ExpandMoreIcon />}>
           <Typography>History</Typography>
         </AccordionSummary>

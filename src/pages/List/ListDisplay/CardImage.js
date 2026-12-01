@@ -7,7 +7,7 @@ import urls from "constants/urls";
 
 const styles = {
   container: {
-    marginRight: 4,
+    marginRight: "4px",
     zIndex: 1,
     "&:hover": {
       transition: ".25s ease",
@@ -30,7 +30,7 @@ function CardImage({ id, handleClick }) {
       <Img
         alt={card.cardName}
         src={`${urls.cdn}/${card.cardType}Cards/${card.imageName}`}
-        loader={<Skeleton variant="rect" sx={cardStyle} />}
+        loader={<Skeleton variant="rectangular" sx={cardStyle} />}
         style={cardStyle}
         onClick={handleClick}
       />

@@ -11,6 +11,8 @@ function TitleField({ activations, title, handleChange }) {
       }`}
       onChange={handleChange}
       fullWidth={true}
+      variant="standard"
+      sx={{ flex: 1, minWidth: 0 }}
     />
   );
 }

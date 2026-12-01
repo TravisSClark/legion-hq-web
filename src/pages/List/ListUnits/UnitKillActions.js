@@ -1,4 +1,5 @@
 import React from "react";
+import Box from "@mui/material/Box";
 import { IconButton } from "@mui/material";
 import { Icon as IconifyIcon } from "@iconify/react";
 import { Add as PlusIcon, Remove as NegativeIcon } from "@mui/icons-material";
@@ -6,7 +7,7 @@ import { Add as PlusIcon, Remove as NegativeIcon } from "@mui/icons-material";
 function UnitKillActions({ killUnit, restoreUnit }) {
   const fontSize = 26;
   return (
-    <div
+    <Box
       sx={{
         display: "flex",
         flexFlow: "row nowrap",
@@ -33,7 +34,7 @@ function UnitKillActions({ killUnit, restoreUnit }) {
           <PlusIcon style={{ fontSize }} />
         </IconButton>
       </React.Fragment>
-    </div>
+    </Box>
   );
 }
 

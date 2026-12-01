@@ -37,12 +37,17 @@ function Settings() {
   return (
     <Fade in={true}>
       <Container>
-        <Grid container spacing={4} direction="column" alignItems="center">
-          <Grid item>
+        <Grid
+          container
+          spacing={4}
+          direction="column"
+          sx={{ alignItems: "center" }}
+        >
+          <Grid>
             <Typography variant="h4">Settings</Typography>
           </Grid>
           {settings.list.map((setting) => (
-            <Grid item key={setting.key}>
+            <Grid key={setting.key}>
               <SettingDropdown
                 id={setting.key}
                 name={setting.name}

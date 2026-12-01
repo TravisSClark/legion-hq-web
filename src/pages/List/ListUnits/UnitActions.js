@@ -1,5 +1,6 @@
 import React, { useContext, useState } from "react";
 import { Button, IconButton, Typography } from "@mui/material";
+import Box from "@mui/material/Box";
 import {
   Add as PlusIcon,
   Remove as NegativeIcon,
@@ -75,7 +76,7 @@ function UnitActions({ unit, unitIndex, isCounterpart = false }) {
 
     if (!isMobile) {
       return (
-        <div
+        <Box
           sx={{
             display: "flex",
             flexFlow: "row nowrap",
@@ -85,11 +86,11 @@ function UnitActions({ unit, unitIndex, isCounterpart = false }) {
         >
           {killPointsMinus}
           {killPointsPlus}
-        </div>
+        </Box>
       );
     } else {
       return (
-        <div
+        <Box
           sx={{
             display: "flex",
             flexFlow: "column",
@@ -100,14 +101,14 @@ function UnitActions({ unit, unitIndex, isCounterpart = false }) {
         >
           {killPointsPlus}
           {killPointsMinus}
-        </div>
+        </Box>
       );
     }
   } else {
     let hasUniques = unitHasUniques(unit);
 
     return (
-      <div
+      <Box
         sx={{
           display: "flex",
           flexFlow: "row nowrap",
@@ -143,7 +144,7 @@ function UnitActions({ unit, unitIndex, isCounterpart = false }) {
             <DeleteIcon style={{ fontSize }} />
           </IconButton>
         )}
-      </div>
+      </Box>
     );
   }
 }
