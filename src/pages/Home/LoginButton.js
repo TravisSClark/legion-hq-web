@@ -13,7 +13,7 @@ function LoginButton({ auth }) {
   return (
     <LargerTooltip arrow title={loginTooltipText}>
       <Button
-        color="default"
+        color="primary"
         variant="contained"
         disabled={isLoginDisabled}
         onClick={loginHandler}

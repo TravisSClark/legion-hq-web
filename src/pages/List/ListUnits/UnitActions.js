@@ -10,22 +10,6 @@ import { Icon as IconifyIcon } from "@iconify/react";
 import ListContext from "context/ListContext";
 import { unitHasUniques } from "components/eligibleCardListGetter";
 
-// const useStyles = makeStyles((theme) => ({
-//   buttons: {
-//     display: "flex",
-//     flexFlow: "row nowrap",
-//     justifyContent: "center",
-//     minWidth: "72px",
-//   },
-//   buttonsMobile: {
-//     display: "flex",
-//     flexFlow: "column",
-//     justifyContent: "center",
-//     alignContent: "center",
-//     minWidth: "72px",
-//   },
-// }));
-
 function UnitActions({ unit, unitIndex, isCounterpart = false }) {
   // TODO - at some point, might want to move this into listcontext;
   // in current state (hah!), it doesn't handle a list edit while changing kill points

@@ -31,45 +31,12 @@ import { ListRulesModal } from "./ListRulesModal";
 import BattleforceChoicesMultiToggle from "./BattleforceChoicesMultiToggle";
 import BattleforceChoicesGroupedToggle from "./BattleforceChoicesGroupedToggle";
 
-// const useStyles = makeStyles({
-//   container: {
-//     display: "flex",
-//     alignItems: "center",
-//     justifyContent: "center",
-//   },
-//   choiceContainer: {
-//     display: "flex",
-//     alignItems: "center",
-//     justifyContent: "center",
-//     paddingTop: 4,
-//   },
-//   battleForceContainer: {
-//     display: "flex",
-//     alignItems: "center",
-//     justifyContent: "center",
-//     padding: 4,
-//   },
-//   columnContainer: {
-//     display: "flex",
-//     flexDirection: "column",
-//     alignItems: "center",
-//     justifyContent: "center",
-//   },
-//   item: { marginRight: 6 },
-//   valError: {
-//     display: "flex",
-//     alignItems: "start",
-//     justifyContent: "start",
-//   },
-//   row: {
-//     display: "flex",
-//     flexDirection: "row",
-//     alignItems: "center",
-//   },
-//   bfRules: {
-//     fontSize: 14,
-//   },
-// });
+const choiceContainerSx = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  paddingTop: "4px",
+};
 
 function ListHeader() {
   const {
@@ -295,7 +262,7 @@ function ListHeader() {
               />
             </Button>
             <Collapse in={isBattleforceChoicesOpen}>
-              <div className={classes.choiceContainer}>
+              <Box sx={choiceContainerSx}>
                 <BattleforceChoicesGroupedToggle
                   currentChoices={currentList.choices}
                   battleforceChoices={
@@ -303,7 +270,7 @@ function ListHeader() {
                   }
                   handleSetBattleforceChoices={handleSetBattleforceChoices}
                 />
-              </div>
+              </Box>
             </Collapse>
             {!isBattleforceChoicesOpen && (
               <Typography
@@ -352,7 +319,7 @@ function ListHeader() {
               />
             </Button>
             <Collapse in={isCustomClanChoicesOpen}>
-              <div className={classes.choiceContainer}>
+              <Box sx={choiceContainerSx}>
                 <BattleforceChoicesMultiToggle
                   currentChoices={currentList.choices}
                   battleforceChoices={
@@ -361,7 +328,7 @@ function ListHeader() {
                   handleSetBattleforceChoices={handleSetBattleforceChoices}
                   maxChoices={2}
                 />
-              </div>
+              </Box>
             </Collapse>
             {!isCustomClanChoicesOpen && (
               <Typography

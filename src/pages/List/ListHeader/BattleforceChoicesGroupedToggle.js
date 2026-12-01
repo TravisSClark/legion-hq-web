@@ -7,8 +7,8 @@ import {
   Paper,
   Select,
   Typography,
-} from "@material-ui/core";
-import { ExpandMore as ExpandMoreIcon } from "@material-ui/icons";
+} from "@mui/material";
+import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
 
 export default function BattleforceChoicesGroupedToggle({
   currentChoices = [],
@@ -53,10 +53,20 @@ export default function BattleforceChoicesGroupedToggle({
   };
 
   return (
-    <Box display="flex" flexWrap="wrap" justifyContent="center" gridGap={4}>
+    <Box
+      sx={{
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        gap: 2,
+      }}
+    >
       {groups.map(([group, groupChoices], index) => {
         return (
-          <Box key={group} display="flex" flexDirection="column" minWidth={200}>
+          <Box
+            key={group}
+            sx={{ display: "flex", flexDirection: "column", minWidth: "200px" }}
+          >
             <Typography variant="subtitle2">{group}</Typography>
             <Select
               variant="outlined"
@@ -73,10 +83,12 @@ export default function BattleforceChoicesGroupedToggle({
         );
       })}
       <Box
-        display="flex"
-        flexDirection="column"
-        alignItems="center"
-        width="100%"
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          width: "100%",
+        }}
       >
         <Button
           size="small"
@@ -96,21 +108,15 @@ export default function BattleforceChoicesGroupedToggle({
         <Collapse
           id="battleforce-choice-descriptions"
           in={isDescriptionsOpen}
-          style={{ width: "100%" }}
+          sx={{ width: "100%" }}
         >
-          <Box width="100%" maxWidth={900} margin="0 auto">
-            <Paper
-              variant="outlined"
-              style={{ backgroundColor: "transparent" }}
-            >
-              <Box padding={2}>
+          <Box sx={{ width: "100%", maxWidth: "900px", margin: "0 auto" }}>
+            <Paper variant="outlined" sx={{ backgroundColor: "transparent" }}>
+              <Box sx={{ padding: 2 }}>
                 {selectedChoices.map((choice) => (
-                  <Box key={choice.name} marginBottom={2}>
+                  <Box key={choice.name} sx={{ marginBottom: 2 }}>
                     <Typography variant="subtitle2">{choice.name}</Typography>
-                    <Typography
-                      variant="body2"
-                      style={{ whiteSpace: "pre-line" }}
-                    >
+                    <Typography variant="body2" sx={{ whiteSpace: "pre-line" }}>
                       {choice.description.replace(/\. /g, ".\n")}
                     </Typography>
                   </Box>
