@@ -2,7 +2,9 @@ import cards from "constants/cards";
 import { getSpecialSlots } from "./cardInteractions";
 import {
   addUnit,
+  equipUpgrade,
   sortUpgrades,
+  unequipUpgrade,
   updateBattleforceChoiceUpgradeSlots,
 } from "./listOperations";
 
@@ -82,6 +84,30 @@ describe("battleforce choice upgrade slots", () => {
 });
 
 describe("restricted special upgrade slots", () => {
+  it("restores special slots after removing an upgrade that adds the same slot type", () => {
+    const list = makeList([]);
+    addUnit(list, "ay");
+
+    const { list: equippedList } = equipUpgrade(
+      list,
+      "UNIT_UPGRADE",
+      0,
+      1,
+      "jn",
+    );
+    const updatedList = unequipUpgrade(equippedList, "UNIT_UPGRADE", 0, 1);
+    const stormtroopers = updatedList.units.find(
+      (unit) => unit.unitId === "ay",
+    );
+
+    expect(stormtroopers.specialUpgradeSlots).toEqual(
+      getSpecialSlots(cards.ay),
+    );
+    expect(stormtroopers.upgradesEquipped).toHaveLength(
+      cards.ay.upgradeBar.length + getSpecialSlots(cards.ay).length,
+    );
+  });
+
   it("keeps Mudtrooper training upgrades in their matching special slots", () => {
     const specialUpgradeSlots = getSpecialSlots(cards.Ne);
     const upgradesEquipped = Array(
@@ -101,5 +127,42 @@ describe("restricted special upgrade slots", () => {
       const upgradeId = sortedUpgrades[cards.Ne.upgradeBar.length + index];
       expect(slot.upgrades).toContain(upgradeId);
     });
+  });
+
+  it("keeps the remaining upgrade in its matching special slot after removing another", () => {
+    const list = makeList([]);
+    addUnit(list, "Ne");
+
+    const unit = list.units[0];
+    unit.specialUpgradeSlots = getSpecialSlots(cards.Ne).reverse();
+    const firstSpecialIndex = cards.Ne.upgradeBar.length;
+
+    let updatedList = equipUpgrade(
+      list,
+      "UNIT_UPGRADE_SPECIAL",
+      0,
+      firstSpecialIndex + 1,
+      "Bo",
+    ).list;
+    updatedList = equipUpgrade(
+      updatedList,
+      "UNIT_UPGRADE_SPECIAL",
+      0,
+      firstSpecialIndex,
+      "Ls",
+    ).list;
+    updatedList = unequipUpgrade(
+      updatedList,
+      "UNIT_UPGRADE_SPECIAL",
+      0,
+      firstSpecialIndex,
+    );
+
+    const mudtroopers = updatedList.units.find((item) => item.unitId === "Ne");
+    expect(mudtroopers.upgradesEquipped[firstSpecialIndex]).toBeNull();
+    expect(mudtroopers.upgradesEquipped[firstSpecialIndex + 1]).toBe("Bo");
+    expect(mudtroopers.specialUpgradeSlots[1].upgrades).toContain(
+      mudtroopers.upgradesEquipped[firstSpecialIndex + 1],
+    );
   });
 });

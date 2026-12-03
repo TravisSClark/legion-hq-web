@@ -1,6 +1,7 @@
 import React, { useContext, useState } from 'react';
 import domtoimage from 'dom-to-image-more';
 import { Chip } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 import { Image as ImageIcon } from '@mui/icons-material';
 import favicon from 'assets/favicon.svg';
 import ListContext from 'context/ListContext';
@@ -8,8 +9,10 @@ import DialogModal from './DialogModal';
 
 function ImageExport({ currentList }) {
   const [listSrc, setListSrc] = useState();
+  const theme = useTheme();
   const options = {
     cacheBust: true,
+    bgcolor: theme.palette.background.default,
     onclone: (clone) => {
       const listHeader = clone.querySelector("#list-header");
       if (listHeader && listHeader.parentElement) {

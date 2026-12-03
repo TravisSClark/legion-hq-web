@@ -255,6 +255,12 @@ function removeAdditionalUpgradeSlot(unit, slot) {
   unit.additionalUpgradeSlots.splice(slotIndex, 1);
 }
 
+function restoreSpecialUpgradeSlots(list, unit) {
+  if (!unit.specialUpgradeSlots?.length) {
+    updateSpecialUpgradeSlots(list, unit);
+  }
+}
+
 function getSlotsNotIn(currentSlots, desiredSlots) {
   const remainingDesiredSlots = [...desiredSlots];
   return currentSlots.filter((slot) => {
@@ -284,6 +290,7 @@ function syncBattleforceChoiceUpgradeSlots(list, unit) {
   const slotsToAdd = getSlotsNotIn(desiredSlots, currentSlots);
 
   slotsToRemove.forEach((slot) => removeAdditionalUpgradeSlot(unit, slot));
+  if (slotsToRemove.length) restoreSpecialUpgradeSlots(list, unit);
   slotsToAdd.forEach((slot) => addAdditionalUpgradeSlots(list, unit, [slot]));
   unit.battleforceChoiceUpgradeSlots = desiredSlots;
 }
@@ -562,7 +569,7 @@ function unequipUpgrade(list, action, unitIndex, upgradeIndex) {
 function sortUpgrades(unit) {
   const { upgradesEquipped } = unit;
 
-  const upgradeBar = getUpgradeBar(unit).map((u) => (u.type ? u.type : u));
+  const upgradeBar = getUpgradeBar(unit);
   const sortedUpgrades = Array(upgradeBar.length).fill(null);
   const upgradesByType = {};
 
@@ -590,9 +597,32 @@ function sortUpgrades(unit) {
     }
   }
 
-  // Iterate our upgradeBar, if upgradesByType has a match, add it in! (and with uBT being sorted already, now bar is sorted!)
+  // Place upgrades restricted to a special slot before filling unrestricted slots.
   for (let i = 0; i < upgradeBar.length; i++) {
-    let sortedPool = upgradesByType[upgradeBar[i]];
+    const slot = upgradeBar[i];
+    // Checks if it is a spcial slot and if it has a list of upgrades that can go in it. If not, skip to the next slot.
+    if (!slot || typeof slot !== "object" || !slot.upgrades) continue;
+
+    const sortedPool = upgradesByType[slot.type];
+    if (!sortedPool) continue;
+
+    const specialUpgradeIndex = sortedPool.findIndex((upgrade) =>
+      slot.upgrades.includes(upgrade.id),
+    );
+    if (specialUpgradeIndex > -1) {
+      sortedUpgrades[i] = sortedPool.splice(specialUpgradeIndex, 1)[0].id;
+    }
+  }
+
+  // Fill the remaining slots by type, preserving the existing alphabetical ordering.
+  for (let i = 0; i < upgradeBar.length; i++) {
+    if (sortedUpgrades[i] !== null) continue;
+
+    const slot = upgradeBar[i];
+    if (slot && typeof slot === "object" && slot.upgrades) continue;
+
+    const upgradeType = slot && typeof slot === "object" ? slot.type : slot;
+    let sortedPool = upgradesByType[upgradeType];
     if (sortedPool && sortedPool.length > 0) {
       sortedUpgrades[i] = sortedPool.pop().id;
     }
@@ -611,9 +641,11 @@ function unequipUpgradeFromUnit(unit, upgradeIndex) {
 
   unit.upgradesEquipped[upgradeIndex] = null;
 
-  (upgradeCard.additionalUpgradeSlots || []).forEach((slot) =>
+  const additionalUpgradeSlots = upgradeCard.additionalUpgradeSlots || [];
+  additionalUpgradeSlots.forEach((slot) =>
     removeAdditionalUpgradeSlot(unit, slot),
   );
+  if (additionalUpgradeSlots.length) restoreSpecialUpgradeSlots(null, unit);
 }
 
 function unequipUnitUpgrade(list, unitIndex, upgradeIndex) {

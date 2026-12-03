@@ -52,9 +52,12 @@ function ListChip({ userList, deleteUserList }) {
                 ) : undefined
               }
               label={
-                <Typography variant="subtitle1">
-                  {userList.title.length > 64
-                    ? `${userList.title}...`
+                <Typography
+                  variant="subtitle1"
+                  sx={{ maxWidth: 320, overflowWrap: "anywhere" }}
+                >
+                  {userList.title.length > 20
+                    ? `${userList.title.slice(0, 20)}...`
                     : userList.title}
                 </Typography>
               }

@@ -440,15 +440,15 @@ export function ListProvider({ width, children, slug, listHash }) {
       httpClient
         .put(`${urls.api}/lists/${listId}?userId=${userId}`, list, config)
         .then((response) => {
-          list.updatedAt = response.data.updatedAt;
-          setCurrentList(list);
-          const listIndex = userLists?.findIndex(
-            (list) => list.listId === slug,
+          const updatedList = { ...list, updatedAt: response.data.updatedAt };
+          setCurrentList(updatedList);
+          setUserLists((lists) =>
+            lists
+              .map((savedList) =>
+                savedList.listId === listId ? updatedList : savedList,
+              )
+              .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
           );
-          if (listIndex !== -1) {
-            userLists[listIndex] = list;
-            setUserLists(userLists);
-          }
           setListSaveMessage("List Updated!");
         })
         .catch((e) => {

@@ -19,6 +19,7 @@ createRoot(document.getElementById("root")).render(
         audience: auth.v1.audience,
         scope: "openid profile email offline_access",
       }}
+      cacheLocation="localstorage"
       useRefreshTokens
     >
       <DataProvider>
