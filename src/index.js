@@ -11,7 +11,16 @@ const { returnTo } = auth.prod;
 
 createRoot(document.getElementById("root")).render(
   <Router>
-    <Auth0Provider domain={domain} clientId={clientID} redirectUri={returnTo}>
+    <Auth0Provider
+      domain={domain}
+      clientId={clientID}
+      authorizationParams={{
+        redirect_uri: returnTo,
+        audience: auth.v1.audience,
+        scope: "openid profile email offline_access",
+      }}
+      useRefreshTokens
+    >
       <DataProvider>
         <App />
       </DataProvider>

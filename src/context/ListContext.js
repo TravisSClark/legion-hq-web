@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, useContext, createContext } from "react";
 import Axios from "axios";
 import { initialLists } from "../Pages";
@@ -78,6 +79,8 @@ export function ListProvider({ width, children, slug, listHash }) {
   const [validationIssues, setValidationIssues] = useState([]);
   const [rankLimits, setRankLimits] = useState();
 
+  // This effect intentionally reloads only when the route/list slug changes.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const hasList = userLists?.find(
       (list) => list?.listId === slug && list?.createdAt,
@@ -126,6 +129,8 @@ export function ListProvider({ width, children, slug, listHash }) {
   }, [slug]);
 
   // compiler warns about not using hash or loaded lists in this effect; doing so makes us do inf ops and freeze
+  // This effect intentionally handles a one-time transition from new-list state.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (width === "xs" || width === "sm") {
       setLeftPaneWidth(12);

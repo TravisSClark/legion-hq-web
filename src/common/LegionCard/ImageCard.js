@@ -61,15 +61,12 @@ function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
     setTimeout(() => setIn(true), 200);
   };
 
-  let imageNameUrl = `${imageName}`;
   let altSrc = "";
 
   if (cardType === "upgrade") {
     if (userSettings.useOriginalImages) {
-      imageNameUrl = `original-${imageName}`;
       altSrc = `${urls.cdn}/${cardType}Cards/${imageName}`;
     } else {
-      imageNameUrl = `${imageName}`;
       altSrc = `${urls.cdn}/${cardType}Cards/original-${imageName}`;
     }
   }

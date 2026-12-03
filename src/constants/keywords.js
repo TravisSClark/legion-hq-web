@@ -1,3 +1,4 @@
+/* eslint-disable no-multi-str */
 const keywords = {
   /**
    * TODO, finish current pass of keyword updates, consider expanding schema to make things a little nicer:
@@ -977,7 +978,7 @@ during its Activation, it may make a free Attack action. Only \
 Ranged weapons can be added to Attack Pools during this \
 Attack action.",
 
-  Strafe:
+  "Strafe Move":
     "If a unit with the Hover: Ground/Air X keyword has a base with \
 side notches, the unit may make a Strafe Move as part of a Move \
 action instead of moving normally. A Strafe Move is a normal \

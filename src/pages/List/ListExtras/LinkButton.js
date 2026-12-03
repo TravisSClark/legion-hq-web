@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Chip, TextField } from '@mui/material';
 import { Link as LinkIcon } from '@mui/icons-material';
 import ClipboardButton from './ClipboardButton';

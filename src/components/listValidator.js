@@ -210,6 +210,8 @@ function validateUpgrades(list, unitIndex, listUniqueUpgrades) {
       case "Programmed":
         validateEquipForCategory(unit, unitCard, keywordName, "programming");
         break;
+      default:
+        break;
     }
   });
 
