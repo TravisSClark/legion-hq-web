@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Axios from "axios";
 import {
   Launch as LaunchIcon,
@@ -23,6 +23,7 @@ import NewsJson from "./news.json";
 import ReleaseJson from "./releases.json";
 const { returnTo } = auth.prod;
 const AUTH_RETURN_PATH_KEY = "authReturnPath";
+const LAST_LEGION_HQ_PAGE_KEY = "lastLegionHqPage";
 
 const DataContext = createContext();
 const httpClient = Axios.create();
@@ -119,6 +120,7 @@ function initializeLocalSettings() {
 
 export function DataProvider({ children }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [isAlertAllowed, setIsAlertAllowed] = useState(true);
@@ -128,6 +130,9 @@ export function DataProvider({ children }) {
   const [userLists, setUserLists] = useState([]);
   const [userSettings, setUserSettings] = useState(initializeLocalSettings());
   const [isNewList, setIsNewList] = useState(false);
+  const [lastLegionHqPage, setLastLegionHqPage] = useState(
+    () => window.sessionStorage.getItem(LAST_LEGION_HQ_PAGE_KEY) || "/",
+  );
 
   const { user, loginWithRedirect, logout, isAuthenticated, isLoading } =
     useAuth0();
@@ -158,6 +163,20 @@ export function DataProvider({ children }) {
       logout({ logoutParams: { returnTo } });
     };
   }
+
+  useEffect(() => {
+    if (
+      isLoading ||
+      location.pathname === "/settings" ||
+      window.sessionStorage.getItem(AUTH_RETURN_PATH_KEY)
+    ) {
+      return;
+    }
+
+    const currentPage = `${location.pathname}${location.search}${location.hash}`;
+    window.sessionStorage.setItem(LAST_LEGION_HQ_PAGE_KEY, currentPage);
+    setLastLegionHqPage(currentPage);
+  }, [isLoading, location.hash, location.pathname, location.search]);
 
   useEffect(() => {
     if (isLoading) return;
@@ -278,6 +297,7 @@ export function DataProvider({ children }) {
           userLists,
           userSettings,
           isNewList,
+          lastLegionHqPage,
           goToPage,
           fetchUserLists,
           setUserLists,

@@ -45,13 +45,25 @@ function SettingDropdown({
 }
 
 function Settings() {
-  const { userSettings, setUserSettingsValue } = useContext(DataContext);
+  const {
+    userSettings,
+    setUserSettingsValue,
+    lastLegionHqPage,
+  } = useContext(DataContext);
   const navigate = useNavigate();
+
+  const handleBack = () => {
+    const returnPath =
+      lastLegionHqPage.startsWith("/") && !lastLegionHqPage.startsWith("//")
+        ? lastLegionHqPage
+        : "/";
+    navigate(returnPath, { replace: true });
+  };
 
   return (
     <Fade in={true}>
       <Container>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(-1)}>
+        <Button startIcon={<ArrowBackIcon />} onClick={handleBack}>
           Back
         </Button>
         <Grid
