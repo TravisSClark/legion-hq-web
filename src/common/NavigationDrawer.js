@@ -26,7 +26,7 @@ import patreon from "assets/PATREON_SYMBOL_1_BLACK_RGB.png";
 function NavDrawerLink({ selected, icon, avatar, text, handleClick }) {
   return (
     <ListItemButton selected={selected} onClick={handleClick}>
-      <ListItemIcon>{avatar ? avatar : icon}</ListItemIcon>
+      <ListItemIcon sx={{ mr: 1 }}>{avatar ? avatar : icon}</ListItemIcon>
       <ListItemText primary={text} />
     </ListItemButton>
   );
@@ -117,20 +117,32 @@ function NavigationDrawer() {
         </List>
         <Divider />
         <List dense={true}>
-          {Object.keys(factions).map((faction) => {
-            return (
-              <Accordion elevation={0} sx={{ backgroundColor: "transparent" }}>
+          {Object.keys(factions).map((faction, index) => (
+            <React.Fragment key={faction}>
+              {index > 0 && <Divider />}
+              <Accordion
+                elevation={0}
+                sx={{
+                  backgroundColor: "transparent",
+                  "&::before": { display: "none" },
+                }}
+              >
                 <AccordionSummary
                   expandIcon={<ExpandMore />}
                   sx={{ minHeight: 48 }}
                 >
-                  <ListItemIcon>{routes[`/list/${faction}`].icon}</ListItemIcon>
+                  <ListItemIcon sx={{ mr: 1 }}>
+                    {routes[`/list/${faction}`].icon}
+                  </ListItemIcon>
                   <Typography component="span">
                     {faction[0].toUpperCase() + faction.slice(1)}
                   </Typography>
                 </AccordionSummary>
-                <AccordionDetails style={{ paddingRight: 0, paddingTop: 0 }}>
-                  <List dense={true}>
+                <AccordionDetails sx={{ p: 0 }}>
+                  <List
+                    dense={true}
+                    sx={{ py: 0 }}
+                  >
                     <NavDrawerLink
                       text="New List"
                       selected={pathname === `/list/${faction}`}
@@ -176,8 +188,8 @@ function NavigationDrawer() {
                   </List>
                 </AccordionDetails>
               </Accordion>
-            );
-          })}
+            </React.Fragment>
+          ))}
         </List>
         <Divider />
         <List dense={true}>
@@ -199,7 +211,7 @@ function NavigationDrawer() {
               )
             }
           >
-            <ListItemIcon>
+            <ListItemIcon sx={{ mr: 1 }}>
               <img
                 alt="Buy Me a Coffee"
                 src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg"
@@ -217,7 +229,7 @@ function NavigationDrawer() {
               )
             }
           >
-            <ListItemIcon>
+            <ListItemIcon sx={{ mr: 1 }}>
               <img
                 alt="Patreon"
                 src={patreon}

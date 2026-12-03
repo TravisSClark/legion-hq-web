@@ -34,9 +34,17 @@ function Info() {
         <Typography variant="h5">
           Thank you to the following Patreon supporters:
         </Typography>
-        <List sx={{ listStyleType: "disc" }}>
+        <List sx={{ py: 0 }}>
           {supporters.map((supporter) => (
-            <ListItem sx={{ display: "list-item" }}>{supporter}</ListItem>
+            <ListItem
+              sx={{
+                py: 0,
+                justifyContent: "center",
+                textAlign: "center",
+              }}
+            >
+              {supporter}
+            </ListItem>
           ))}
         </List>
         <Divider style={{ width: "100%", margin: "10px 0" }} />

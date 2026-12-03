@@ -19,7 +19,6 @@ function ListLayout() {
   const { themeColor } = userSettings;
   const palette = themes.palettes[themeColor];
   const {
-    width,
     leftPaneWidth,
     rightPaneWidth,
     isModalOpen,
@@ -27,12 +26,10 @@ function ListLayout() {
     handleCloseModal,
   } = useContext(ListContext);
 
-  const isMobile = width === "xs" || width === "sm";
-
   const paneStyles = {
     padding: "0 2px 2px",
     overflow: "auto",
-    height: `calc(100vh - ${isMobile ? "125px" : "75px"})`,
+    height: "calc(100vh - 55px)",
   };
 
   const stickyStyles = {

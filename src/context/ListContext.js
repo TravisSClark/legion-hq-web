@@ -1,5 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, useContext, createContext } from "react";
+import React, {
+  useState,
+  useEffect,
+  useContext,
+  createContext,
+  useRef,
+} from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Axios from "axios";
 import { initialLists } from "../Pages";
 import DataContext from "context/DataContext";
@@ -27,6 +34,7 @@ import {
   updateBattleforceChoiceUpgradeSlots,
 } from "components/listOperations";
 import listTemplate from "constants/listTemplate";
+import generateLink from "pages/List/ListExtras/generateLink";
 import {
   validateList,
   checkValidCards,
@@ -51,6 +59,8 @@ let config = {
 };
 
 export function ListProvider({ width, children, slug, listHash }) {
+  const location = useLocation();
+  const navigate = useNavigate();
   const {
     userId,
     userSettings,
@@ -78,10 +88,18 @@ export function ListProvider({ width, children, slug, listHash }) {
     useState(true);
   const [validationIssues, setValidationIssues] = useState([]);
   const [rankLimits, setRankLimits] = useState();
+  const previousRoute = useRef({ slug, listHash });
 
-  // This effect intentionally reloads only when the route/list slug changes.
+  // Reload when the selected list or its share hash changes.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
+    if (
+      currentList &&
+      location.pathname === new URL(generateLink(currentList)).pathname
+    ) {
+      return;
+    }
+
     const hasList = userLists?.find(
       (list) => list?.listId === slug && list?.createdAt,
     );
@@ -126,7 +144,21 @@ export function ListProvider({ width, children, slug, listHash }) {
           setStatus("idle");
         });
     }
-  }, [slug]);
+  }, [slug, listHash]);
+
+  useEffect(() => {
+    const routeChanged =
+      previousRoute.current.slug !== slug ||
+      previousRoute.current.listHash !== listHash;
+    previousRoute.current = { slug, listHash };
+
+    if (routeChanged || !currentList) return;
+
+    const sharePath = new URL(generateLink(currentList)).pathname;
+    if (location.pathname !== sharePath) {
+      navigate(sharePath, { replace: true });
+    }
+  }, [currentList, listHash, location.pathname, navigate, slug]);
 
   // compiler warns about not using hash or loaded lists in this effect; doing so makes us do inf ops and freeze
   // This effect intentionally handles a one-time transition from new-list state.
