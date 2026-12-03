@@ -9,7 +9,10 @@ import {
   Select,
   MenuItem,
   Fade,
+  Button,
 } from "@mui/material";
+import { ArrowBack as ArrowBackIcon } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 import DataContext from "context/DataContext";
 import settings from "constants/settings";
 
@@ -43,9 +46,14 @@ function SettingDropdown({
 
 function Settings() {
   const { userSettings, setUserSettingsValue } = useContext(DataContext);
+  const navigate = useNavigate();
+
   return (
     <Fade in={true}>
       <Container>
+        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(-1)}>
+          Back
+        </Button>
         <Grid
           container
           spacing={4}

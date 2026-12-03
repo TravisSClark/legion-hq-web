@@ -1,5 +1,12 @@
 import React, { useContext } from "react";
-import { AppBar, Toolbar, IconButton, Box } from "@mui/material";
+import {
+  AppBar,
+  Toolbar,
+  IconButton,
+  Box,
+  Menu,
+  MenuItem,
+} from "@mui/material";
 import {
   Menu as MenuIcon,
   Settings as SettingsIcon,
@@ -10,7 +17,16 @@ import lhqLogoLight from "assets/lhqLogoLight.svg";
 import lhqLogoDark from "assets/lhqLogoDark.svg";
 
 function DefaultBar() {
-  const { userSettings, setIsDrawerOpen } = useContext(DataContext);
+  const {
+    userSettings,
+    setIsDrawerOpen,
+    goToPage,
+    isLoginDisabled,
+    loginButtonText,
+    loginHandler,
+  } = useContext(DataContext);
+  const [menuAnchor, setMenuAnchor] = React.useState(null);
+
   return (
     <Toolbar variant="dense">
       <IconButton
@@ -29,11 +45,40 @@ function DefaultBar() {
         />
       </NavLink>
       <Box sx={{ flexGrow: 1 }} />
-      <NavLink to="/settings">
-        <IconButton>
-          <SettingsIcon />
-        </IconButton>
-      </NavLink>
+      <IconButton
+        aria-label="Open account and settings menu"
+        aria-controls={menuAnchor ? "account-settings-menu" : undefined}
+        aria-haspopup="true"
+        onClick={(event) => setMenuAnchor(event.currentTarget)}
+      >
+        <SettingsIcon />
+      </IconButton>
+      <Menu
+        id="account-settings-menu"
+        anchorEl={menuAnchor}
+        open={Boolean(menuAnchor)}
+        onClose={() => setMenuAnchor(null)}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <MenuItem
+          disabled={isLoginDisabled}
+          onClick={() => {
+            setMenuAnchor(null);
+            loginHandler();
+          }}
+        >
+          {loginButtonText}
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
+            setMenuAnchor(null);
+            goToPage("/settings");
+          }}
+        >
+          Settings
+        </MenuItem>
+      </Menu>
       {/* {false && (
         <div className={classes.search}>
           <div className={classes.searchIcon}>

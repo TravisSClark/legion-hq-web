@@ -125,11 +125,18 @@ function NavigationDrawer() {
                 sx={{
                   backgroundColor: "transparent",
                   "&::before": { display: "none" },
+                  "&.Mui-expanded": { margin: 0 },
                 }}
               >
                 <AccordionSummary
                   expandIcon={<ExpandMore />}
-                  sx={{ minHeight: 48 }}
+                  sx={{
+                    minHeight: 48,
+                    "&.Mui-expanded": { minHeight: 48 },
+                    "& .MuiAccordionSummary-content.Mui-expanded": {
+                      margin: "12px 0",
+                    },
+                  }}
                 >
                   <ListItemIcon sx={{ mr: 1 }}>
                     {routes[`/list/${faction}`].icon}

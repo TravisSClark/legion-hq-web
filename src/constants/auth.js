@@ -1,21 +1,21 @@
 const auth = {
   v1: {
-    domain: 'dev-7x3ata5x3bauon0d.us.auth0.com',
-    audience: 'https://legionhq2-auth0',
-    clientID: 'udjx2TtB49l1FM6UdWpABXFwG7D7bEk3'
+    domain: "dev-7x3ata5x3bauon0d.us.auth0.com",
+    audience: "https://legionhq2-auth0",
+    clientID: "udjx2TtB49l1FM6UdWpABXFwG7D7bEk3",
   },
   dev: {
-    redirectUri: 'http://localhost:3000/callback',
-    returnTo: 'http://localhost:3000'
+    redirectUri: "http://localhost:3000/callback",
+    returnTo: "http://localhost:3000",
   },
   // staging: {
   //   redirectUri: 'https://d37xhki8rk4762.cloudfront.net/callback',
   //   returnTo: 'https://d37xhki8rk4762.cloudfront.net'
   // },
   prod: {
-    redirectUri: 'https://legionhq2.com/callback',
-    returnTo: 'https://legionhq2.com'
-  }
+    redirectUri: "https://legionhq2.com/callback",
+    returnTo: "https://legionhq2.com",
+  },
 };
 
 export default auth;

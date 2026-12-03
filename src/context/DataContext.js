@@ -22,6 +22,7 @@ import auth from "constants/auth";
 import NewsJson from "./news.json";
 import ReleaseJson from "./releases.json";
 const { returnTo } = auth.prod;
+const AUTH_RETURN_PATH_KEY = "authReturnPath";
 
 const DataContext = createContext();
 const httpClient = Axios.create();
@@ -128,7 +129,12 @@ export function DataProvider({ children }) {
   const [userSettings, setUserSettings] = useState(initializeLocalSettings());
   const [isNewList, setIsNewList] = useState(false);
 
-  const { user, loginWithRedirect, logout, isAuthenticated } = useAuth0();
+  const { user, loginWithRedirect, logout, isAuthenticated, isLoading } =
+    useAuth0();
+  const getCurrentPath = () => {
+    const { pathname, search, hash } = window.location;
+    return `${pathname}${search}${hash}`;
+  };
   let isLoginDisabled = true;
   let loginTooltipText = "";
   let loginButtonText = "Loading...";
@@ -138,13 +144,32 @@ export function DataProvider({ children }) {
     isLoginDisabled = false;
     loginButtonText = "Login";
     loginTooltipText = "Login via Google, Facebook, or use a custom account.";
-    loginHandler = () => loginWithRedirect();
+    loginHandler = () => {
+      const currentPath = getCurrentPath();
+      window.sessionStorage.setItem(AUTH_RETURN_PATH_KEY, currentPath);
+      loginWithRedirect({ appState: { returnTo: currentPath } });
+    };
   } else {
     isLoginDisabled = false;
     loginButtonText = "Logout";
     loginTooltipText = `Logged in as ${user.email}`;
-    loginHandler = () => logout({ returnTo });
+    loginHandler = () => {
+      window.sessionStorage.setItem(AUTH_RETURN_PATH_KEY, getCurrentPath());
+      logout({ logoutParams: { returnTo } });
+    };
   }
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    const lastPage = window.sessionStorage.getItem(AUTH_RETURN_PATH_KEY);
+    if (!lastPage) return;
+
+    window.sessionStorage.removeItem(AUTH_RETURN_PATH_KEY);
+    if (lastPage.startsWith("/") && !lastPage.startsWith("//")) {
+      navigate(lastPage, { replace: true });
+    }
+  }, [isLoading, navigate]);
 
   useEffect(() => {
     if (user?.email && isAuthenticated && !userId) {
