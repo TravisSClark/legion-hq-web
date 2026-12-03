@@ -318,7 +318,7 @@ const battleForcesDict = {
       },
     ],
     plainTextRules: [
-      "During the Command Phase, if your revealed Command Card is Ambush, Push, or Assault, your army is At the Ready until the end of the Round",
+      "During the Command Phase, if your revealed Command Card is Ambush, Push, or Assault, your army is At the Ready until the end of the Round.",
       "When creating a Custom Clone Battalion, choose one of each of the listed Jedi Knight, Battalion, and Veteran Traits. Your Battalion gains all of the special rules for each of the selected Traits.",
       "BATTALION:",
       "• Assault: At the end of each allied Trooper unit’s Activation, if it is in Melee, it gains 1 Surge token. At the start of the Activation Phase, if your army is At the Ready, allied CORP units gain CHARGE until the end of the Round. Add ARC Troopers units and ARC Troopers, Strike Team units to this army’s allowed units.",

@@ -7,8 +7,8 @@ import {
   DialogContentText,
   DialogActions,
   Button,
-} from "@material-ui/core";
-import { useTheme } from "@material-ui/core/styles";
+} from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 import cards from "constants/cards";
 import DataContext from "context/DataContext";
 import ImagePanel from "./ImagePanel";

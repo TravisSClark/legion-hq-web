@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Grid, Divider } from "@material-ui/core";
+import { Grid, Divider } from "@mui/material";
 import DataContext from "context/DataContext";
 import ListContext from "context/ListContext";
 import CardModal from "common/CardModal";
@@ -43,7 +43,7 @@ function ListLayout() {
   };
 
   let builderPane = leftPaneWidth > 0 && (
-    <Grid item xs={leftPaneWidth} style={paneStyles}>
+    <Grid size={leftPaneWidth} style={paneStyles}>
       <div id="list-content">
         <div style={stickyStyles}>
           <ListHeader />
@@ -64,7 +64,7 @@ function ListLayout() {
   );
 
   // builderPane = leftPaneWidth > 0 && (
-  //   <Grid item xs={leftPaneWidth} style={paneStyles}>
+  //   <Grid size={leftPaneWidth} style={paneStyles}>
   //     <div id="list-content">
   //       <div style={stickyStyles}>
   //         <ListHeader />
@@ -87,7 +87,7 @@ function ListLayout() {
   // );
 
   const cardPane = rightPaneWidth > 0 && (
-    <Grid item xs={rightPaneWidth} style={paneStyles}>
+    <Grid size={rightPaneWidth} style={paneStyles}>
       <ListDisplay />
       <CardSelector />
     </Grid>

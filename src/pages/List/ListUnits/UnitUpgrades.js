@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import Box from "@mui/material/Box";
 import AddCounterpartButton from "./AddCounterpartButton";
 import AddUpgradeButton from "./AddUpgradeButton";
 import UpgradeChip from "./UpgradeChip";
@@ -84,13 +85,11 @@ function UnitUpgrades({ counterpartId, addCounterpartHandler }) {
   });
 
   return (
-    <div
-      style={{ flex: "display", flexFlow: "row wrap", alignItems: "center" }}
-    >
+    <Box sx={{ display: "flex", flexFlow: "row wrap", alignItems: "center" }}>
       {addCounterpartButtons}
       {addUpgradesButtons}
       {upgradeChips}
-    </div>
+    </Box>
   );
 }
 

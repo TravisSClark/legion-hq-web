@@ -3,14 +3,14 @@ import {
   Container,
   Grid,
   Fade
-} from '@material-ui/core';
+} from '@mui/material';
 
 function Privacy() {
   return (
     <Fade in={true}>
       <Container>
-        <Grid container direction="column" alignItems="center">
-          <Grid item>
+        <Grid container direction="column" sx={{ alignItems: "center" }}>
+          <Grid>
             <div>
               <h1>Privacy Policy</h1>
 

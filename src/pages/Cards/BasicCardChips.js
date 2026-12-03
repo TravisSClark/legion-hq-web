@@ -1,53 +1,42 @@
-import React from 'react';
-import clsx from 'clsx';
+import React from "react";
 import {
-  ExpansionPanel,
-  ExpansionPanelSummary,
-  ExpansionPanelDetails,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
   Typography,
   Divider,
   Collapse,
   IconButton,
-  makeStyles
-} from '@material-ui/core';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import cards from 'constants/cards';
-import ChipCard from 'common/LegionCard/ChipCard';
-
-const useStyles = makeStyles(theme => ({
-  expand: {
-    transform: 'rotate(0deg)',
-    marginLeft: 'auto',
-    transition: theme.transitions.create('transform', {
-      duration: theme.transitions.duration.shortest,
-    }),
-  },
-  expandOpen: { transform: 'rotate(180deg)' },
-  divider: { flexGrow: 1, margin: '0 8px' }
-}));
+} from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import cards from "constants/cards";
+import ChipCard from "common/LegionCard/ChipCard";
 
 function capitalizeFirstLetters(words) {
-  const strings = words.split(' ').map(string => {
+  const strings = words.split(" ").map((string) => {
     return string.charAt(0).toUpperCase() + string.slice(1);
   });
-  return strings.join(' ');
+  return strings.join(" ");
 }
 
-
 function CollapsedContent({ label, cardIds, handleCardZoom }) {
-  const classes = useStyles();
   const [isExpanded, setIsExpanded] = React.useState(false);
   const handleExpandClick = () => setIsExpanded(!isExpanded);
+
   return (
-    <div style={{ display: 'flex', flexFlow: 'column nowrap' }}>
-      <div style={{ display: 'flex', flexFlow: 'row wrap', alignItems: 'center' }}>
-        <Typography>
-          {capitalizeFirstLetters(label)}
-        </Typography>
-        <Divider className={classes.divider} />
+    <div style={{ display: "flex", flexFlow: "column nowrap" }}>
+      <div
+        style={{ display: "flex", flexFlow: "row wrap", alignItems: "center" }}
+      >
+        <Typography>{capitalizeFirstLetters(label)}</Typography>
+        <Divider sx={{ flexGrow: 1, mx: 1 }} />
         <IconButton
-          className={clsx(classes.expand, {
-            [classes.expandOpen]: isExpanded,
+          sx={(theme) => ({
+            transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)",
+            marginLeft: "auto",
+            transition: theme.transitions.create("transform", {
+              duration: theme.transitions.duration.shortest,
+            }),
           })}
           onClick={handleExpandClick}
         >
@@ -55,8 +44,8 @@ function CollapsedContent({ label, cardIds, handleCardZoom }) {
         </IconButton>
       </div>
       <Collapse unmountOnExit timeout="auto" in={isExpanded}>
-        <div style={{ display: 'flex', flexFlow: 'row wrap' }}>
-          {cardIds.map(cardId => (
+        <div style={{ display: "flex", flexFlow: "row wrap" }}>
+          {cardIds.map((cardId) => (
             <ChipCard
               key={cardId}
               card={cards[cardId]}
@@ -72,13 +61,13 @@ function CollapsedContent({ label, cardIds, handleCardZoom }) {
 function BasicCardChips({ title, cardDict, handleCardZoom }) {
   const keys = Object.keys(cardDict);
   return (
-    <ExpansionPanel>
-      <ExpansionPanelSummary expandIcon={<ExpandMoreIcon />}>
+    <Accordion>
+      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
         <Typography>{title}</Typography>
-      </ExpansionPanelSummary>
-      <ExpansionPanelDetails style={{ padding: 16 }}>
-        <div style={{ display: 'flex', flexFlow: 'column', width: '100%' }}>
-          {keys.map(key => (
+      </AccordionSummary>
+      <AccordionDetails style={{ padding: 16 }}>
+        <div style={{ display: "flex", flexFlow: "column", width: "100%" }}>
+          {keys.map((key) => (
             <CollapsedContent
               key={key}
               label={key}
@@ -87,9 +76,9 @@ function BasicCardChips({ title, cardDict, handleCardZoom }) {
             />
           ))}
         </div>
-      </ExpansionPanelDetails>
-    </ExpansionPanel>
+      </AccordionDetails>
+    </Accordion>
   );
-};
+}
 
 export default BasicCardChips;

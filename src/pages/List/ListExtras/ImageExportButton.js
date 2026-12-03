@@ -1,7 +1,7 @@
 import React, { useContext, useState } from 'react';
 import domtoimage from 'dom-to-image-more';
-import { Chip } from '@material-ui/core';
-import { Image as ImageIcon } from '@material-ui/icons';
+import { Chip } from '@mui/material';
+import { Image as ImageIcon } from '@mui/icons-material';
 import favicon from 'assets/favicon.svg';
 import ListContext from 'context/ListContext';
 import DialogModal from './DialogModal';
@@ -10,15 +10,16 @@ function ImageExport({ currentList }) {
   const [listSrc, setListSrc] = useState();
   const options = {
     cacheBust: true,
-    quality: 0.85,
-    style: {
-      backgroundColor: '#1e2125',
-      // font: 'small-caps bold 24px/1 sans-serif'
-    }
+    onclone: (clone) => {
+      const listHeader = clone.querySelector("#list-header");
+      if (listHeader && listHeader.parentElement) {
+        listHeader.parentElement.style.backgroundColor = "transparent";
+      }
+    },
   };
   if (!listSrc) {
     const list = document.getElementById('list-content');
-    domtoimage.toJpeg(list, options).then(src => setListSrc(src));
+    domtoimage.toPng(list, options).then(src => setListSrc(src));
     return <img alt="loading" className="pulse" src={favicon} />;
   }
   return <img alt="list" src={listSrc} style={{ width: '100%' }} />;

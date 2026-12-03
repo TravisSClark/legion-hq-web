@@ -10,13 +10,12 @@ import {
   Typography,
   Button,
   Collapse,
-} from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
+} from "@mui/material";
 import {
   Info as InfoIcon,
   Warning as WarningIcon,
   ExpandMore as ExpandMoreIcon,
-} from "@material-ui/icons";
+} from "@mui/icons-material";
 
 import DataContext from "context/DataContext";
 import ListContext from "context/ListContext";
@@ -32,45 +31,12 @@ import { ListRulesModal } from "./ListRulesModal";
 import BattleforceChoicesMultiToggle from "./BattleforceChoicesMultiToggle";
 import BattleforceChoicesGroupedToggle from "./BattleforceChoicesGroupedToggle";
 
-const useStyles = makeStyles({
-  container: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  choiceContainer: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingTop: 4,
-  },
-  battleForceContainer: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 4,
-  },
-  columnContainer: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  item: { marginRight: 6 },
-  valError: {
-    display: "flex",
-    alignItems: "start",
-    justifyContent: "start",
-  },
-  row: {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  bfRules: {
-    fontSize: 14,
-  },
-});
+const choiceContainerSx = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  paddingTop: "4px",
+};
 
 function ListHeader() {
   const {
@@ -88,7 +54,6 @@ function ListHeader() {
     setIsCustomClanChoicesOpen,
   } = useContext(ListContext);
 
-  const classes = useStyles();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [isBattleForceDialogOpen, setIsBattleForceDialogOpen] =
     React.useState(false);
@@ -108,8 +73,23 @@ function ListHeader() {
   const showHeaderLabel = userSettings.showHeaderLabel !== "off";
 
   return (
-    <div id="list-header" className={classes.columnContainer}>
-      <div className={classes.container} style={{ width: "50%" }}>
+    <div
+      id="list-header"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <div
+        style={{
+          width: "50%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
         <TitleField
           activations={numActivations}
           title={currentList.title}
@@ -119,7 +99,14 @@ function ListHeader() {
           }}
         />
         {validationIssues.length > 0 && (
-          <div className={classes.battleForceContainer}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 4,
+            }}
+          >
             <IconButton onClick={() => setValidationDialogOpen(true)}>
               <WarningIcon
                 style={{ color: minValidationError < 2 ? "yellow" : "red" }}
@@ -132,10 +119,19 @@ function ListHeader() {
               <DialogTitle>List Errors/Warnings</DialogTitle>
               <DialogContent>
                 {validationIssues.map((el, i) => (
-                  <div key={i} className={classes.valError}>
+                  <div
+                    key={i}
+                    style={{
+                      display: "flex",
+                      alignItems: "start",
+                      justifyContent: "start",
+                    }}
+                  >
                     <WarningIcon
-                      className={classes.item}
-                      style={{ color: el.level === 1 ? "yellow" : "red" }}
+                      style={{
+                        color: el.level === 1 ? "yellow" : "red",
+                        marginRight: 6,
+                      }}
                     />
                     <DialogContentText>{el.text}</DialogContentText>
                   </div>
@@ -159,12 +155,18 @@ function ListHeader() {
           </div>
         )}
         {isKillPointMode && (
-          <div className={classes.item}>
+          <div style={{ marginRight: 6 }}>
             <KillPointsField killPoints={currentKillPoints} />
           </div>
         )}
       </div>
-      <div className={classes.container}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
         <BattleforceSelectorMenu
           currentList={currentList}
           anchorEl={anchorEl}
@@ -186,7 +188,7 @@ function ListHeader() {
               Battleforce:
             </Typography>
           )}
-          <div className={classes.item}>
+          <div style={{ marginRight: 6 }}>
             <FactionButton
               currentList={currentList}
               handleFactionMenuOpen={(event) =>
@@ -211,7 +213,7 @@ function ListHeader() {
               Mode:
             </Typography>
           )}
-          <div className={classes.item}>
+          <div style={{ marginRight: 6 }}>
             <ModeButton
               currentMode={currentList.mode}
               points={currentList.pointTotal}
@@ -220,7 +222,14 @@ function ListHeader() {
             />
           </div>
         </Box>
-        <div className={classes.battleForceContainer}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 4,
+          }}
+        >
           <IconButton onClick={() => setIsBattleForceDialogOpen(true)}>
             <InfoIcon />
           </IconButton>
@@ -253,7 +262,7 @@ function ListHeader() {
               />
             </Button>
             <Collapse in={isBattleforceChoicesOpen}>
-              <div className={classes.choiceContainer}>
+              <Box sx={choiceContainerSx}>
                 <BattleforceChoicesGroupedToggle
                   currentChoices={currentList.choices}
                   battleforceChoices={
@@ -261,7 +270,7 @@ function ListHeader() {
                   }
                   handleSetBattleforceChoices={handleSetBattleforceChoices}
                 />
-              </div>
+              </Box>
             </Collapse>
             {!isBattleforceChoicesOpen && (
               <Typography
@@ -310,7 +319,7 @@ function ListHeader() {
               />
             </Button>
             <Collapse in={isCustomClanChoicesOpen}>
-              <div className={classes.choiceContainer}>
+              <Box sx={choiceContainerSx}>
                 <BattleforceChoicesMultiToggle
                   currentChoices={currentList.choices}
                   battleforceChoices={
@@ -319,7 +328,7 @@ function ListHeader() {
                   handleSetBattleforceChoices={handleSetBattleforceChoices}
                   maxChoices={2}
                 />
-              </div>
+              </Box>
             </Collapse>
             {!isCustomClanChoicesOpen && (
               <Typography

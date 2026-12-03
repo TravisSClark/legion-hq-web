@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Chip, Button, Typography } from "@material-ui/core";
+import { Chip, Button, Typography } from "@mui/material";
 import CardIcon from "common/CardIcon";
 import cards from "constants/cards";
 import ListContext from "context/ListContext";
@@ -66,14 +66,6 @@ function UpgradeChip({
           }
         />
       }
-      sx={[
-        {
-          "& .MuiChip-label": {
-            padding: 2,
-            backgroundColor: "red",
-          },
-        },
-      ]}
       avatar={<UpgradeAvatar card={upgradeCard} handleClick={handleClick} />}
       style={{ marginRight: 4, marginTop: 4, marginBottom: 6, height: "auto" }}
       onDelete={() =>

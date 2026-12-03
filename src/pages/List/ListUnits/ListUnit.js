@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { makeStyles } from "@material-ui/core/styles";
+import Box from "@mui/material/Box";
 import UnitAvatar from "common/UnitAvatar";
 import CardName from "common/CardName";
 import UnitPoints from "common/UnitPoints";
@@ -8,34 +8,7 @@ import UnitUpgrades from "./UnitUpgrades";
 import UnitContext from "context/UnitContext";
 import ListContext from "context/ListContext";
 
-const useStyles = makeStyles((theme) => ({
-  unitRow: {
-    display: "flex",
-    flexFlow: "row nowrap",
-    borderTop: "1px solid rgba(255,255,255,0.12)",
-  },
-  unitColumn: { display: "flex", flexFlow: "column nowrap" },
-  leftCell: { marginRight: 4 },
-  counterpart: { marginLeft: 20 },
-  middleCell: {
-    flex: 1,
-    marginRight: 2,
-    display: "flex",
-    flexFlow: "column nowrap",
-    overflowX: "auto",
-    overflowY: "hidden",
-  },
-  rightCell: {
-    display: "flex",
-    flexFlow: "column nowrap",
-    alignItems: "center",
-    borderLeft: "1px solid rgba(255,255,255,0.12)",
-  },
-}));
-
 function ListUnit({ counterpartUnit, addCounterpartHandler }) {
-  const classes = useStyles();
-
   const { unit, unitIndex, unitCard } = useContext(UnitContext);
   const { handleCardZoom } = useContext(ListContext);
 
@@ -53,34 +26,60 @@ function ListUnit({ counterpartUnit, addCounterpartHandler }) {
   }
 
   return (
-    <div
-      className={classes.unitColumn}
-      style={{ backgroundColor: bgColor, borderRadius: 10 }}
+    <Box
+      sx={{
+        display: "flex",
+        flexFlow: "column nowrap",
+        backgroundColor: bgColor,
+        borderRadius: "10px",
+      }}
     >
-      <div className={classes.unitRow}>
-        <div className={classes.leftCell}>
+      <Box
+        sx={{
+          display: "flex",
+          flexFlow: "row nowrap",
+          borderTop: "1px solid rgba(255,255,255,0.12)",
+        }}
+      >
+        <Box sx={{ marginRight: "4px" }}>
           <UnitAvatar
             key="avatar"
             id={unitCard.id}
             count={unit.count}
             handleClick={() => handleCardZoom(unit.unitId)}
           />
-        </div>
-        <div className={classes.middleCell}>
+        </Box>
+        <Box
+          sx={{
+            flex: 1,
+            marginRight: "2px",
+            display: "flex",
+            flexFlow: "column nowrap",
+            overflowX: "auto",
+            overflowY: "hidden",
+          }}
+        >
           <CardName key="name" id={unitCard.id} />
           <UnitUpgrades
             key="upgrades"
             counterpartId={unitCard.counterpartId}
             addCounterpartHandler={addCounterpartHandler}
           />
-        </div>
-        <div className={classes.rightCell}>
+        </Box>
+        <Box
+          sx={{
+            display: "flex",
+            flexFlow: "column nowrap",
+            alignItems: "center",
+            borderLeft: "1px solid rgba(255,255,255,0.12)",
+          }}
+        >
           <UnitPoints key="points" unit={unit} />
           <UnitActions unit={unit} unitIndex={unitIndex} />
-        </div>
-      </div>
+        </Box>
+      </Box>
       {counterpartUnit}
-    </div>
+    </Box>
   );
 }
 

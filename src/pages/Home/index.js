@@ -1,5 +1,4 @@
 import React, { useContext, useState } from "react";
-import clsx from "clsx";
 import { ErrorBoundary } from "react-error-boundary";
 import {
   Grid,
@@ -8,14 +7,13 @@ import {
   Fade,
   Button,
   Collapse,
-} from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
+} from "@mui/material";
 import {
   Announcement as NewsIcon,
   ExpandMore as ExpandMoreIcon,
   Event as ReleaseIcon,
   SupervisorAccount as TorunamentsIcon,
-} from "@material-ui/icons";
+} from "@mui/icons-material";
 import LoginButton from "./LoginButton";
 import ListChip from "./ListChip";
 import FactionChip from "./FactionChip";
@@ -29,17 +27,6 @@ import naTournaments from "assets/NA Tournaments.png";
 import euTournaments from "assets/Eurasia Tournaments.png";
 import roadmap from "assets/roadmap.webp";
 import patreon from "assets/PATREON_SYMBOL_1_BLACK_RGB.png";
-
-const useStyles = makeStyles((theme) => ({
-  expand: {
-    transform: "rotate(0deg)",
-    marginLeft: "auto",
-    transition: theme.transitions.create("transform", {
-      duration: theme.transitions.duration.shortest,
-    }),
-  },
-  expandOpen: { transform: "rotate(180deg)" },
-}));
 
 function Post({ title, date, body }) {
   return (
@@ -85,7 +72,6 @@ function Home() {
     userSettings,
     deleteUserList,
   } = useContext(DataContext);
-  const classes = useStyles();
   const listChips = {};
   const [isNewsOpen, setIsNewsOpen] = useState(true);
   const [isReleasesOpen, setIsReleasesOpen] = useState(true);
@@ -106,11 +92,10 @@ function Home() {
             container
             spacing={1}
             direction="column"
-            justifyContent="center"
-            alignItems="center"
+            sx={{ justifyContent: "center", alignItems: "center" }}
             style={{ marginTop: 5 }}
           >
-            <Grid item>
+            <Grid>
               <img
                 alt="Legion HQ 2 Logo"
                 src={
@@ -121,25 +106,29 @@ function Home() {
                 style={{ width: 400, height: "auto" }}
               />
             </Grid>
-            <Grid item style={{ maxWidth: "75vw", textAlign: "center" }}>
+            <Grid style={{ maxWidth: "75vw", textAlign: "center" }}>
               <Typography variant="subtitle1">
                 An unofficial list building tool and resource for Atomic Mass
                 Games: Star Wars: Legion.
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button size="small" onClick={() => setIsNewsOpen(!isNewsOpen)}>
                 <NewsIcon fontSize="small" style={{ marginRight: 4 }} />
                 Latest News
                 <ExpandMoreIcon
                   fontSize="small"
-                  className={clsx(classes.expand, {
-                    [classes.expandOpen]: isNewsOpen,
+                  sx={(theme) => ({
+                    marginLeft: "auto",
+                    transform: isNewsOpen ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: theme.transitions.create("transform", {
+                      duration: theme.transitions.duration.shortest,
+                    }),
                   })}
                 />
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               {newsPosts.length > 0 && (
                 <Collapse in={isNewsOpen}>
                   <Post
@@ -150,24 +139,22 @@ function Home() {
                 </Collapse>
               )}
             </Grid>
-            <Grid item>
+            <Grid>
               <div style={{ height: 10 }} />
             </Grid>
             {Object.keys(factions).map((faction) => (
               <Grid
                 key={faction}
-                item
                 container
                 spacing={1}
                 direction="row"
-                justifyContent="center"
-                alignItems="center"
+                sx={{ justifyContent: "center", alignItems: "center" }}
               >
-                <Grid item key="factionChip">
+                <Grid>
                   <FactionChip faction={faction} />
                 </Grid>
                 {listChips[faction].slice(0, 3).map((userList) => (
-                  <Grid item key={userList.listId}>
+                  <Grid key={userList.listId}>
                     <ListChip
                       userList={userList}
                       deleteUserList={deleteUserList}
@@ -180,7 +167,7 @@ function Home() {
                     chips={listChips[faction]
                       .slice(3, listChips[faction].length)
                       .map((userList) => (
-                        <Grid item key={userList.listId}>
+                        <Grid key={userList.listId}>
                           <ListChip
                             userList={userList}
                             deleteUserList={deleteUserList}
@@ -193,16 +180,16 @@ function Home() {
                 )}
               </Grid>
             ))}
-            <Grid item>
+            <Grid>
               <div style={{ height: 10 }} />
             </Grid>
-            <Grid item>
+            <Grid>
               <LoginButton auth={auth} />
             </Grid>
-            <Grid item>
+            <Grid>
               <div style={{ height: 10 }} />
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 size="small"
                 onClick={() => setIsReleasesOpen(!isReleasesOpen)}
@@ -211,13 +198,19 @@ function Home() {
                 Upcoming New Releases
                 <ExpandMoreIcon
                   fontSize="small"
-                  className={clsx(classes.expand, {
-                    [classes.expandOpen]: isReleasesOpen,
+                  sx={(theme) => ({
+                    marginLeft: "auto",
+                    transform: isReleasesOpen
+                      ? "rotate(180deg)"
+                      : "rotate(0deg)",
+                    transition: theme.transitions.create("transform", {
+                      duration: theme.transitions.duration.shortest,
+                    }),
                   })}
                 />
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               {releaseList && (
                 <Collapse in={isReleasesOpen}>
                   <div>
@@ -242,7 +235,7 @@ function Home() {
                 </Collapse>
               )}
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 size="small"
                 onClick={() => setIsTournamentsOpen(!isTournamentsOpen)}
@@ -251,13 +244,19 @@ function Home() {
                 Grand Tournaments
                 <ExpandMoreIcon
                   fontSize="small"
-                  className={clsx(classes.expand, {
-                    [classes.expandOpen]: isTournamentsOpen,
+                  sx={(theme) => ({
+                    marginLeft: "auto",
+                    transform: isTournamentsOpen
+                      ? "rotate(180deg)"
+                      : "rotate(0deg)",
+                    transition: theme.transitions.create("transform", {
+                      duration: theme.transitions.duration.shortest,
+                    }),
                   })}
                 />
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               <Collapse in={isTournamentsOpen}>
                 <img
                   alt="NA Tournaments"
@@ -271,10 +270,10 @@ function Home() {
                 />
               </Collapse>
             </Grid>
-            <Grid item></Grid>
-            <Grid item>
-              <Grid direction="row">
-                <Grid item>
+            <Grid></Grid>
+            <Grid>
+              <Grid container direction="row">
+                <Grid>
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
@@ -323,7 +322,7 @@ function Home() {
               </Grid>
             </Grid>
 
-            <Grid item>
+            <Grid>
               <iframe
                 title="Legion Discord"
                 frameBorder="0"
@@ -332,7 +331,7 @@ function Home() {
                 src="https://discordapp.com/widget?id=349001242489520128&theme=dark&username="
               ></iframe>
             </Grid>
-            <Grid item>
+            <Grid>
               <div style={{ height: 10 }} />
             </Grid>
           </Grid>

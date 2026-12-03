@@ -5,7 +5,7 @@ import {
   Card,
   CardActionArea,
   CardContent,
-} from "@material-ui/core";
+} from "@mui/material";
 
 const resourse = {
   Youtube: [
@@ -45,20 +45,29 @@ const resourse = {
 function Resources() {
   return (
     <Container>
-      <Grid container spacing={4} direction="column" alignItems="center">
-        <Grid item>
+      <Grid
+        container
+        spacing={4}
+        direction="column"
+        sx={{ alignItems: "center" }}
+      >
+        <Grid>
           <Typography variant="h4">Resources</Typography>
         </Grid>
         {Object.keys(resourse).map((type) => (
-          <Grid key={type} container direction="column" alignItems="center">
-            <Grid item>
+          <Grid
+            key={type}
+            container
+            direction="column"
+            sx={{ alignItems: "center" }}
+          >
+            <Grid>
               <Typography variant="h5">{type}</Typography>
             </Grid>
             {resourse[type].map((item) => (
-              <Grid>
+              <Grid key={item.id}>
                 <Card
                   variant="outlined"
-                  key={item.id}
                   style={{
                     marginBottom: 3,
                     backgroundColor: "transparent",

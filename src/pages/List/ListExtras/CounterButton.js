@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
-import { Button, ButtonGroup, TextField } from "@material-ui/core";
-import { Add as AddIcon, Remove as RemoveIcon } from "@material-ui/icons";
+import { Button, ButtonGroup, TextField } from "@mui/material";
+import { Add as AddIcon, Remove as RemoveIcon } from "@mui/icons-material";
 import ListContext from "context/ListContext";
 
 function CounterButton({ label }) {
@@ -15,7 +15,18 @@ function CounterButton({ label }) {
     currentList[buttonLabel] = Math.max(Number(event.target.value), 0);
   };
   return (
-    <ButtonGroup style={{ margin: 5 }}>
+    <ButtonGroup
+      variant="outlined"
+      sx={(theme) => ({
+        "& .MuiButtonGroup-grouped": {
+          borderColor:
+            theme.palette.mode === "light"
+              ? "rgba(0, 0, 0, 0.23)"
+              : "rgba(255, 255, 255, 0.23)",
+        },
+      })}
+      style={{ margin: 5 }}
+    >
       <Button
         aria-label="reduce"
         onClick={() => {

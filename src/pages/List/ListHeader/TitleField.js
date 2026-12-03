@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { TextField } from "@material-ui/core";
+import { TextField } from "@mui/material";
 
 function TitleField({ activations, title, handleChange }) {
   return (
@@ -11,6 +11,8 @@ function TitleField({ activations, title, handleChange }) {
       }`}
       onChange={handleChange}
       fullWidth={true}
+      variant="standard"
+      sx={{ flex: 1, minWidth: 0 }}
     />
   );
 }

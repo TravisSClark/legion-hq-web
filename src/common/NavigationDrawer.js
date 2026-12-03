@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { useLocation } from "react-router-dom";
-import Img from "react-image";
+import { Img } from "react-image";
 import {
   Accordion,
   AccordionDetails,
@@ -8,13 +8,13 @@ import {
   SwipeableDrawer,
   Divider,
   List,
-  ListItem,
+  ListItemButton,
   ListItemText,
   ListItemIcon,
   Typography,
-} from "@material-ui/core";
+} from "@mui/material";
 
-import { ExpandMore, Add as AddIcon } from "@material-ui/icons";
+import { ExpandMore, Add as AddIcon } from "@mui/icons-material";
 import cards from "constants/cards";
 import factions from "constants/factions";
 import urls from "constants/urls";
@@ -25,10 +25,10 @@ import patreon from "assets/PATREON_SYMBOL_1_BLACK_RGB.png";
 
 function NavDrawerLink({ selected, icon, avatar, text, handleClick }) {
   return (
-    <ListItem button selected={selected} onClick={handleClick}>
+    <ListItemButton selected={selected} onClick={handleClick}>
       <ListItemIcon>{avatar ? avatar : icon}</ListItemIcon>
       <ListItemText primary={text} />
-    </ListItem>
+    </ListItemButton>
   );
 }
 
@@ -59,8 +59,7 @@ function NavigationDrawer() {
       onClose={() => setIsDrawerOpen(false)}
     >
       <div style={{ width: "100%" }}>
-        <ListItem
-          button
+        <ListItemButton
           onClick={() =>
             window.open(
               "https://www.youtube.com/@crit2block",
@@ -76,7 +75,7 @@ function NavigationDrawer() {
               style={{ width: 48, height: 48 }}
             />
           </ListItemIcon>
-        </ListItem>
+        </ListItemButton>
         <Divider />
         <List dense={true}>
           <NavDrawerLink
@@ -120,11 +119,10 @@ function NavigationDrawer() {
         <List dense={true}>
           {Object.keys(factions).map((faction) => {
             return (
-              <Accordion>
+              <Accordion elevation={0} sx={{ backgroundColor: "transparent" }}>
                 <AccordionSummary
                   expandIcon={<ExpandMore />}
-                  dense={true}
-                  min-height={48}
+                  sx={{ minHeight: 48 }}
                 >
                   <ListItemIcon>{routes[`/list/${faction}`].icon}</ListItemIcon>
                   <Typography component="span">
@@ -181,6 +179,7 @@ function NavigationDrawer() {
             );
           })}
         </List>
+        <Divider />
         <List dense={true}>
           {/* <NavDrawerLink
             text="Roller"
@@ -191,8 +190,7 @@ function NavigationDrawer() {
               goToPage("/roller");
             }}
           /> */}
-          <ListItem
-            button
+          <ListItemButton
             onClick={() =>
               window.open(
                 "https://www.buymeacoffee.com/legionhq",
@@ -209,9 +207,8 @@ function NavigationDrawer() {
               />
             </ListItemIcon>
             <ListItemText primary="Buy Me a Coffee" />
-          </ListItem>
-          <ListItem
-            button
+          </ListItemButton>
+          <ListItemButton
             onClick={() =>
               window.open(
                 "https://patreon.com/LegionHQ2?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink",
@@ -228,7 +225,7 @@ function NavigationDrawer() {
               />
             </ListItemIcon>
             <ListItemText primary="Patreon" />
-          </ListItem>
+          </ListItemButton>
           <NavDrawerLink
             text="Info"
             selected={pathname === "/info"}

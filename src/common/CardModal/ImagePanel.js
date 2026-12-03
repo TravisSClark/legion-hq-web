@@ -1,12 +1,12 @@
 import React from "react";
-import Img from "react-image";
+import { Img } from "react-image";
 import {
   Typography,
-  ExpansionPanel,
-  ExpansionPanelSummary,
-  ExpansionPanelDetails,
-} from "@material-ui/core";
-import { ExpandMore as ExpandMoreIcon } from "@material-ui/icons";
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+} from "@mui/material";
+import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
 import urls from "constants/urls";
 import UpgradeBar from "../UpgradeBar";
 import { PointsChip } from "../CardChip";
@@ -42,11 +42,17 @@ function ImagePanel({
   }
   return (
     <React.Fragment>
-      <ExpansionPanel defaultExpanded={first}>
-        <ExpansionPanelSummary expandIcon={<ExpandMoreIcon />}>
+      <Accordion
+        defaultExpanded={!extraCardImage}
+        sx={{
+          backgroundColor: "transparent",
+          "&.Mui-expanded": { margin: 0 },
+        }}
+      >
+        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
           <Typography>{label}</Typography>
-        </ExpansionPanelSummary>
-        <ExpansionPanelDetails style={{ padding: "0px 24px 24px" }}>
+        </AccordionSummary>
+        <AccordionDetails style={{ padding: "0px 24px 24px" }}>
           <div>
             <Img
               src={
@@ -69,8 +75,8 @@ function ImagePanel({
               </div>
             )}
           </div>
-        </ExpansionPanelDetails>
-      </ExpansionPanel>
+        </AccordionDetails>
+      </Accordion>
     </React.Fragment>
   );
 }

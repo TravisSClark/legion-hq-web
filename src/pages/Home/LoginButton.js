@@ -1,5 +1,5 @@
 import React  from 'react';
-import { Button } from '@material-ui/core';
+import { Button } from '@mui/material';
 import LargerTooltip from 'common/LargerTooltip';
 import DataContext from 'context/DataContext';
 
@@ -13,7 +13,7 @@ function LoginButton({ auth }) {
   return (
     <LargerTooltip arrow title={loginTooltipText}>
       <Button
-        color="default"
+        color="primary"
         variant="contained"
         disabled={isLoginDisabled}
         onClick={loginHandler}

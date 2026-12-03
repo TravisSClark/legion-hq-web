@@ -1,38 +1,19 @@
 import React, { useContext, useState } from "react";
-import { Button, IconButton, Typography } from "@material-ui/core";
-import { makeStyles } from "@material-ui/core/styles";
+import { Button, IconButton, Typography } from "@mui/material";
+import Box from "@mui/material/Box";
 import {
-  PlusOne as PlusOneIcon,
   Add as PlusIcon,
   Remove as NegativeIcon,
-  ExposureNeg1 as MinusOneIcon,
   Delete as DeleteIcon,
-} from "@material-ui/icons";
+} from "@mui/icons-material";
 import { Icon as IconifyIcon } from "@iconify/react";
 import ListContext from "context/ListContext";
 import { unitHasUniques } from "components/eligibleCardListGetter";
-
-const useStyles = makeStyles((theme) => ({
-  buttons: {
-    display: "flex",
-    flexFlow: "row nowrap",
-    justifyContent: "center",
-    minWidth: "72px",
-  },
-  buttonsMobile: {
-    display: "flex",
-    flexFlow: "column",
-    justifyContent: "center",
-    alignContent: "center",
-    minWidth: "72px",
-  },
-}));
 
 function UnitActions({ unit, unitIndex, isCounterpart = false }) {
   // TODO - at some point, might want to move this into listcontext;
   // in current state (hah!), it doesn't handle a list edit while changing kill points
   const [numKilled, setNumKilled] = useState(0);
-  const classes = useStyles();
   const fontSize = 26;
 
   const {
@@ -95,24 +76,46 @@ function UnitActions({ unit, unitIndex, isCounterpart = false }) {
 
     if (!isMobile) {
       return (
-        <div className={classes.buttons}>
+        <Box
+          sx={{
+            display: "flex",
+            flexFlow: "row nowrap",
+            justifyContent: "center",
+            minWidth: "72px",
+          }}
+        >
           {killPointsMinus}
           {killPointsPlus}
-        </div>
+        </Box>
       );
     } else {
       return (
-        <div className={classes.buttonsMobile}>
+        <Box
+          sx={{
+            display: "flex",
+            flexFlow: "column",
+            justifyContent: "center",
+            alignContent: "center",
+            minWidth: "72px",
+          }}
+        >
           {killPointsPlus}
           {killPointsMinus}
-        </div>
+        </Box>
       );
     }
   } else {
     let hasUniques = unitHasUniques(unit);
 
     return (
-      <div className={classes.buttons}>
+      <Box
+        sx={{
+          display: "flex",
+          flexFlow: "row nowrap",
+          justifyContent: "center",
+          minWidth: "72px",
+        }}
+      >
         {!hasUniques && !isCounterpart ? (
           <React.Fragment>
             <IconButton
@@ -120,14 +123,14 @@ function UnitActions({ unit, unitIndex, isCounterpart = false }) {
               onClick={() => handleDecrementUnit(unitIndex)}
               style={{ marginLeft: 2, marginRight: 1 }}
             >
-              <MinusOneIcon style={{ fontSize }} />
+              <NegativeIcon style={{ fontSize }} />
             </IconButton>
             <IconButton
               size="small"
               onClick={() => handleIncrementUnit(unitIndex)}
               style={{ marginLeft: 1, marginRight: 2 }}
             >
-              <PlusOneIcon style={{ fontSize }} />
+              <PlusIcon style={{ fontSize }} />
             </IconButton>
           </React.Fragment>
         ) : (
@@ -141,7 +144,7 @@ function UnitActions({ unit, unitIndex, isCounterpart = false }) {
             <DeleteIcon style={{ fontSize }} />
           </IconButton>
         )}
-      </div>
+      </Box>
     );
   }
 }
