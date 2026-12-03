@@ -1,4 +1,10 @@
-import { addUnit, updateBattleforceChoiceUpgradeSlots } from "./listOperations";
+import cards from "constants/cards";
+import { getSpecialSlots } from "./cardInteractions";
+import {
+  addUnit,
+  sortUpgrades,
+  updateBattleforceChoiceUpgradeSlots,
+} from "./listOperations";
 
 function makeList(choices, units = []) {
   return {
@@ -72,5 +78,28 @@ describe("battleforce choice upgrade slots", () => {
     const newUnit = list.units.find((unit) => unit.unitId === "Bi");
     expect(newUnit.additionalUpgradeSlots).toEqual(["personnel"]);
     expect(newUnit.upgradesEquipped).toHaveLength(6);
+  });
+});
+
+describe("restricted special upgrade slots", () => {
+  it("keeps Mudtrooper training upgrades in their matching special slots", () => {
+    const specialUpgradeSlots = getSpecialSlots(cards.Ne);
+    const upgradesEquipped = Array(
+      cards.Ne.upgradeBar.length + specialUpgradeSlots.length,
+    ).fill(null);
+    upgradesEquipped[cards.Ne.upgradeBar.length] = "Bo";
+    upgradesEquipped[cards.Ne.upgradeBar.length + 1] = "Ls";
+
+    const sortedUpgrades = sortUpgrades({
+      unitId: "Ne",
+      additionalUpgradeSlots: [],
+      specialUpgradeSlots,
+      upgradesEquipped,
+    });
+
+    specialUpgradeSlots.forEach((slot, index) => {
+      const upgradeId = sortedUpgrades[cards.Ne.upgradeBar.length + index];
+      expect(slot.upgrades).toContain(upgradeId);
+    });
   });
 });

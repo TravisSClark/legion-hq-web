@@ -2359,7 +2359,7 @@
   },
   "ck": {
     "cardSubtype": "2",
-    "cardName": "My Ally is the Force",
+    "cardName": "My Ally Is the Force",
     "cardType": "command",
     "commander": "Luke Skywalker",
     "faction": "rebels",
@@ -2375,7 +2375,7 @@
   },
   "cl": {
     "cardSubtype": "2",
-    "cardName": "No Time for Sorrows",
+    "cardName": "No Time For Sorrows",
     "cardType": "command",
     "commander": "Leia Organa",
     "faction": "rebels",
@@ -3563,9 +3563,8 @@
     ]
   },
   "eo": {
-    "displayName": "Ion Snowtrooper",
     "cardSubtype": "heavy weapon",
-    "cardName": "T-7 Ion Snowtrooper",
+    "cardName": "T-7 Ion Rifle Snowtrooper",
     "cardType": "upgrade",
     "cost": 24,
     "imageName": "T-7 Ion Snowtrooper.webp",
@@ -4094,9 +4093,8 @@
     ]
   },
   "fg": {
-    "displayName": "Power Harpoon",
     "cardSubtype": "hardpoint",
-    "cardName": "MO/DK Power Harpoon",
+    "cardName": "Mo/DK Power Harpoon",
     "cardType": "upgrade",
     "cost": 0,
     "imageName": "MoDk Power Harpoon.webp",
@@ -4119,7 +4117,7 @@
     "id": "fg",
     "weapons": [
       {
-        "name": "MO/DK Power Harpoon",
+        "name": "Mo/DK Power Harpoon",
         "keywords": [
           {
             "name": "Fixed",
@@ -4473,7 +4471,7 @@
     "id": "fo"
   },
   "fp": {
-    "cardName": "I am a Jedi",
+    "cardName": "I Am a Jedi",
     "cardSubtype": "3",
     "cardType": "command",
     "commander": "Luke Skywalker",
@@ -5079,7 +5077,7 @@
   },
   "gb": {
     "id": "gb",
-    "cardName": "Saber-Class Tank",
+    "cardName": "Saber-class Tank",
     "imageName": "Saber-Class Tank.webp",
     "cardType": "unit",
     "cardSubtype": "repulsor vehicle",
@@ -5495,7 +5493,7 @@
   "gr": {
     "displayName": "Rifle Gunner",
     "cardSubtype": "crew",
-    "cardName": "A-300 Rifle Gunner",
+    "cardName": "A300 Rifle Gunner",
     "cardType": "upgrade",
     "cost": 1,
     "imageName": "A-300 Rifle Gunner.webp",
@@ -6144,7 +6142,7 @@
   },
   "hj": {
     "cardSubtype": "1",
-    "cardName": "Hello There!",
+    "cardName": "Hello There",
     "cardType": "command",
     "commander": "Obi-Wan Kenobi",
     "faction": "republic",
@@ -6798,7 +6796,7 @@
       "Sentinel",
       "Prepared Position"
     ],
-    "upgradeBar": ["comms", "training"],
+    "upgradeBar": ["comms"],
     "stats": {
       "minicount": 1,
       "hp": 4,
@@ -6938,7 +6936,7 @@
   },
   "im": {
     "cardSubtype": "1",
-    "cardName": "Trained In Your Jedi Arts",
+    "cardName": "Trained in Your Jedi Arts",
     "cardType": "command",
     "commander": "General Grievous",
     "faction": "separatists",
@@ -6995,7 +6993,7 @@
   "ip": {
     "requirements": [
       {
-        "cardName": "Saber-Class Tank"
+        "cardName": "Saber-class Tank"
       }
     ],
     "cardSubtype": "pilot",
@@ -7569,7 +7567,7 @@
   },
   "ji": {
     "cardName": "C-3PO",
-    "title": "Human-Cyborg Relations",
+    "title": "Human Cyborg Relations",
     "faction": "rebels",
     "isUnique": true,
     "cardType": "counterpart",
@@ -8217,7 +8215,7 @@
     "keywords": ["Beam"],
     "requirements": [
       {
-        "cardName": "Saber-Class Tank"
+        "cardName": "Saber-class Tank"
       }
     ],
     "id": "km",
@@ -8399,7 +8397,7 @@
     "keywords": ["Critical"],
     "requirements": [
       {
-        "cardName": "Saber-Class Tank"
+        "cardName": "Saber-class Tank"
       }
     ],
     "id": "kr",
@@ -8437,16 +8435,15 @@
     "keywords": ["Agile"],
     "requirements": [
       {
-        "cardName": "Saber-Class Tank"
+        "cardName": "Saber-class Tank"
       }
     ],
     "id": "ks"
   },
   "kt": {
     "id": "kt",
-    "displayName": "\"Bunker Buster\" Shells",
     "cardSubtype": "ordnance",
-    "cardName": "\"Bunker Buster\" Shells",
+    "cardName": "Bunker Buster Shells",
     "cardType": "upgrade",
     "cost": 12,
     "imageName": "Bunker Buster Shells.webp",
@@ -8521,9 +8518,9 @@
   },
   "kw": {
     "id": "kw",
-    "cardName": "Padme Amidala",
+    "cardName": "Padmé Amidala",
     "title": "Spirited Senator",
-    "displayName": "Padme Amidala",
+    "displayName": "Padmé Amidala",
     "imageName": "Padme Amidala.webp",
     "cardType": "unit",
     "cardSubtype": "trooper",
@@ -9290,7 +9287,7 @@
     "cardName": "Diplomatic Cover",
     "cardSubtype": "3",
     "cardType": "command",
-    "commander": "Padme Amidala",
+    "commander": "Padmé Amidala",
     "faction": "republic",
     "imageName": "Diplomatic Cover.webp",
     "keywords": [
@@ -9312,7 +9309,7 @@
     "cardName": "Our Fate is in Your Hands",
     "cardSubtype": "1",
     "cardType": "command",
-    "commander": "Padme Amidala",
+    "commander": "Padmé Amidala",
     "faction": "republic",
     "imageName": "Our Fate is in Your Hands.webp",
     "keywords": ["Danger Sense"],
@@ -9804,7 +9801,7 @@
     "cardName": "Aggressive Negotiations",
     "cardSubtype": "2",
     "cardType": "command",
-    "commander": "Padme Amidala",
+    "commander": "Padmé Amidala",
     "imageName": "Aggressive Negotiations.webp",
     "faction": "republic",
     "keywords": [
@@ -10348,7 +10345,7 @@
   },
   "nf": {
     "id": "nf",
-    "cardName": "This is Where the Fun Begins",
+    "cardName": "This Is Where the Fun Begins",
     "cardSubtype": "1",
     "cardType": "command",
     "commander": "Anakin Skywalker",
@@ -10696,7 +10693,7 @@
   "ns": {
     "id": "ns",
     "cardName": "Clone Commander",
-    "title": "Trained For Leadership",
+    "title": "Trained for Leadership",
     "imageName": "Clone Commander.webp",
     "cardType": "unit",
     "cardSubtype": "clone trooper",
@@ -11661,7 +11658,7 @@
   "pc": {
     "id": "pc",
     "cardSubtype": "pilot",
-    "cardName": "Hound & Grizzer",
+    "cardName": "Hound and Grizzer",
     "isUnique": true,
     "cardType": "upgrade",
     "cost": 8,
@@ -12456,7 +12453,7 @@
   "qb": {
     "id": "qb",
     "cardSubtype": "heavy weapon",
-    "cardName": "Electro-whip MagnaGuard",
+    "cardName": "Electro-Whip MagnaGuard",
     "cardType": "upgrade",
     "cost": 28,
     "imageName": "Electro-whip MagnaGuard.webp",
@@ -13552,7 +13549,7 @@
   "rc": {
     "id": "rc",
     "cardName": "Maul",
-    "title": "A Rival",
+    "title": "a Rival",
     "imageName": "Maul A Rival.webp",
     "cardType": "unit",
     "cardSubtype": "trooper",
@@ -13620,7 +13617,7 @@
   "rd": {
     "id": "rd",
     "cardName": "Gar Saxon",
-    "title": "Militant Commando",
+    "title": "Militant Commander",
     "imageName": "Gar Saxon.webp",
     "cardType": "unit",
     "cardSubtype": "mandalorian trooper",
@@ -14070,7 +14067,7 @@
     "requirements": [
       {
         "cardName": "Maul",
-        "title": "A Rival"
+        "title": "a Rival"
       }
     ],
     "history": [
@@ -14804,7 +14801,7 @@
   },
   "sy": {
     "id": "sy",
-    "cardName": "Lead From the Front",
+    "cardName": "Lead from the Front",
     "cardSubtype": "2",
     "cardType": "command",
     "commander": "",
@@ -14892,7 +14889,7 @@
   },
   "tg": {
     "id": "tg",
-    "cardName": "Rule With Respect",
+    "cardName": "Rule with Respect",
     "cardSubtype": "3",
     "cardType": "command",
     "commander": "Boba Fett",
@@ -15724,7 +15721,7 @@
   },
   "uk": {
     "id": "uk",
-    "cardName": "Die at My Hand",
+    "cardName": "Die At My Hand",
     "cardSubtype": "1",
     "cardType": "command",
     "commander": "Moff Gideon",
@@ -16665,7 +16662,7 @@
   },
   "vv": {
     "id": "vv",
-    "cardName": "C-3P0",
+    "cardName": "C-3PO",
     "title": "Golden God",
     "imageName": "C-3PO Golden God.webp",
     "cardType": "unit",
@@ -17023,7 +17020,7 @@
   "wl": {
     "id": "wl",
     "cardName": "Fifth Brother",
-    "title": "The Kill is Mine",
+    "title": "The Kill Is Mine",
     "imageName": "Fifth Brother.webp",
     "cardType": "unit",
     "cardSubtype": "trooper",
@@ -17515,7 +17512,7 @@
   },
   "wv": {
     "id": "wv",
-    "cardName": "I Care Not For Your Struggles",
+    "cardName": "I Care Not for Your Struggles",
     "cardSubtype": "3",
     "cardType": "command",
     "commander": "Fifth Brother",
@@ -23381,7 +23378,7 @@
     ]
   },
   "Gb": {
-    "cardName": "See You in Hell",
+    "cardName": "See You In Hell",
     "cardSubtype": "1",
     "cardType": "command",
     "commander": "Han Solo",
@@ -27262,7 +27259,7 @@
   },
   "Lt": {
     "id": "Lt",
-    "cardName": "Lying In Wait",
+    "cardName": "Lying in Wait",
     "cardType": "upgrade",
     "cardSubtype": "training",
     "cost": 5,
@@ -27931,7 +27928,7 @@
   },
   "Mq": {
     "id": "Mq",
-    "cardName": "Never Tell Me the Odds",
+    "cardName": "Never Tell me the Odds",
     "cardSubtype": "1",
     "cardType": "command",
     "commander": "Han & Chewie",
@@ -29176,7 +29173,6 @@
     "imageName": "BARC Clone Commander.webp",
     "faction": "republic",
     "keywords": [
-      "Cunning",
       { "name": "Bolster", "value": 2 },
       { "name": "Command Vehicle", "value": 2 },
       { "name": "Direct", "value": "BARC Speeder" }

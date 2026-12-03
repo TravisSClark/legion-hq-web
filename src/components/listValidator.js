@@ -569,6 +569,26 @@ function rankValidation(
   return validationIssues;
 }
 
+function getEffectiveRank(unit, currentList) {
+  const card = cards[unit.unitId];
+  let rank = card.rank;
+
+  unit.upgradesEquipped.forEach((upgradeId) => {
+    const changedRank = cards[upgradeId]?.changeRank;
+    if (changedRank) rank = changedRank;
+  });
+
+  if (
+    battleForcesDict[currentList.battleForce]?.rules?.buildsAsCorps?.includes(
+      unit.unitId,
+    )
+  ) {
+    rank = "corps";
+  }
+
+  return rank;
+}
+
 function countUnits(
   currentList,
   unitCounts,
@@ -584,35 +604,19 @@ function countUnits(
   // count units, count up them mercs, pull in any unit-specific issues
   currentList.units.forEach((unit, index) => {
     const card = cards[unit.unitId];
+    const effectiveRank = getEffectiveRank(unit, currentList);
 
     if (!unitCounts[unit.unitId]) {
       unitCounts[unit.unitId] = 0;
     }
     unitCounts[unit.unitId] += unit.count;
     if (card.faction === "mercenary") {
-      mercs[card.rank] += unit.count;
+      mercs[effectiveRank] += unit.count;
     }
 
-    currentRanks[card.rank] += unit.count;
-    gameTimeRanks[card.rank] += unit.count; // DON'T update this using the buildsAsCorps rules below so we see what our gametime counts are
-
-    // Maul + Darksaber interaction - TODO, make it data/rules-driven
-    if (unit.upgradesEquipped.includes("rq")) {
-      currentRanks[cards["rq"].changeRank] += unit.count;
-      currentRanks[card.rank] -= unit.count;
-    } else if (unit.upgradesEquipped.includes("Om")) {
-      currentRanks[cards["Om"].changeRank] += unit.count;
-      currentRanks[card.rank] -= unit.count;
-    }
-
-    if (
-      battleForcesDict[currentList.battleForce]?.rules?.buildsAsCorps?.includes(
-        unit.unitId,
-      )
-    ) {
-      currentRanks[card.rank] -= unit.count;
-      currentRanks["corps"] += unit.count;
-    }
+    currentRanks[effectiveRank] += unit.count;
+    // Keep game-time ranks at printed rank; army-building rank changes only affect currentRanks.
+    gameTimeRanks[card.rank] += unit.count;
 
     unit.forceAffinity = forceAffinity;
   });
@@ -1070,30 +1074,28 @@ function applyRankAdjustments(currentList, rankReqs) {
   // Do this on a separate pass so we don't get whacked by unit order
   currentList.units.forEach((unit) => {
     const card = cards[unit.unitId];
+    let allowance = 0;
 
     if (extraUnitRankCounts[card.cardName]) {
-      let allowance = Math.min(unit.count, extraUnitRankCounts[card.cardName]);
-      rankReqs[card.rank][1] += allowance;
-      if (
-        rankReqs.commOp &&
-        (card.rank === "commander" || card.rank === "operative")
-      ) {
-        rankReqs.commOp += allowance;
-      }
+      allowance = Math.min(unit.count, extraUnitRankCounts[card.cardName]);
       extraUnitRankCounts[card.cardName] -= allowance;
     } else if (
       detachExtraCounts[card.cardName] &&
       card.keywords.some((keyword) => keyword.name === "Detachment")
     ) {
-      let allowance = Math.min(unit.count, detachExtraCounts[card.cardName]);
-      rankReqs[card.rank][1] += allowance;
+      allowance = Math.min(unit.count, detachExtraCounts[card.cardName]);
+      detachExtraCounts[card.cardName] -= allowance;
+    }
+
+    if (allowance) {
+      const effectiveRank = getEffectiveRank(unit, currentList);
+      rankReqs[effectiveRank][1] += allowance;
       if (
         rankReqs.commOp &&
-        (card.rank === "commander" || card.rank === "operative")
+        (effectiveRank === "commander" || effectiveRank === "operative")
       ) {
         rankReqs.commOp += allowance;
       }
-      detachExtraCounts[card.cardName] -= allowance;
     }
   });
 
