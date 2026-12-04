@@ -56,7 +56,7 @@ describe("card subtype requirement matching", () => {
     const commandCardIds = getCommandCardsForUnit(hanId);
 
     expect(commandCardIds).toEqual(
-      expect.arrayContaining(["cf", "cm", "cs"]),
+      expect.arrayContaining(["cf", "cm", "cs", "Fy"]),
     );
     expect(commandCardIds).not.toContain("Gb");
     expect(commandCardIds.every((id) => cards[id].commander)).toBe(true);

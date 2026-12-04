@@ -331,8 +331,12 @@ function getCommandCardsForUnit(unitId) {
   const unitNames = [unitCard.cardName, unitCard.title].filter(Boolean);
   const commandCardIds = cardIdsByType.command.filter((id) => {
     const card = cards[id];
+    const commanders = Array.isArray(card.commander)
+      ? card.commander
+      : [card.commander];
     const commanderMatches =
-      card.commander && commandCardMatchesUnits(card, unitNames, []);
+      card.commander &&
+      unitNames.some((name) => commanders.includes(name));
     const titleMatches =
       !card.commander &&
       hasMatchingTitleRequirement(card.requirements, unitCard.title);
