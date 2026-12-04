@@ -7,7 +7,6 @@ import {
   Link,
   List,
   ListItem,
-  ListItemText,
   Typography,
 } from "@mui/material";
 import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
@@ -85,7 +84,7 @@ function History() {
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography variant="h6">{date}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
+          <AccordionDetails sx={{ px: 0 }}>
             {cardTypes.map(({ cardType, changes }) => (
               <Accordion
                 key={`${date}_${cardType}`}
@@ -97,26 +96,33 @@ function History() {
                     {cardType[0].toUpperCase() + cardType.slice(1)}
                   </Typography>
                 </AccordionSummary>
-                <AccordionDetails>
+                <AccordionDetails sx={{ px: 0 }}>
                   <List dense disablePadding>
                     {changes.map((change, index) => (
                       <React.Fragment
                         key={`${change.cardId}_${change.description}_${index}`}
                       >
                         {index > 0 && <Divider component="li" />}
-                        <ListItem alignItems="flex-start">
-                          <ListItemText
-                            primary={
-                              <Link
-                                component="button"
-                                underline="hover"
-                                onClick={() => handleCardZoom(change.cardId)}
-                              >
-                                {change.ttsName}
-                              </Link>
-                            }
-                            secondary={change.description}
-                          />
+                        <ListItem
+                          disableGutters
+                          alignItems="flex-start"
+                          sx={{
+                            display: "grid",
+                            gridTemplateColumns: "30% 1fr",
+                            columnGap: 1,
+                          }}
+                        >
+                          <Link
+                            component="button"
+                            underline="hover"
+                            onClick={() => handleCardZoom(change.cardId)}
+                            sx={{ textAlign: "left" }}
+                          >
+                            {change.ttsName}
+                          </Link>
+                          <Typography variant="body2">
+                            {change.description}
+                          </Typography>
                         </ListItem>
                       </React.Fragment>
                     ))}
