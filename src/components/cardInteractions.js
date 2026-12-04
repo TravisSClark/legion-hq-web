@@ -1,4 +1,5 @@
 import _ from "lodash";
+import matchesRequirementObject from "./requirementMatcher";
 
 function getSpecialSlots(unitCard) {
   let specialSlots = [];
@@ -6,8 +7,9 @@ function getSpecialSlots(unitCard) {
     let hasSlot = false;
     if (
       (slot.eligibility &&
-        _.isMatch(unitCard, slot.eligibility) &&
-        (!slot.notEligible || !_.isMatch(unitCard, slot.notEligible))) ||
+        matchesRequirementObject(unitCard, slot.eligibility) &&
+        (!slot.notEligible ||
+          !matchesRequirementObject(unitCard, slot.notEligible))) ||
       (slot.keyword &&
         _.find(
           unitCard.keywords,
@@ -114,7 +116,7 @@ const interactions = {
     },
     {
       eligibility: {
-        cardSubtype: "trooper",
+        cardSubtype: { $contains: "trooper" },
         stats: { defense: "w" },
       },
       notEligible: {

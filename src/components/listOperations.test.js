@@ -84,6 +84,36 @@ describe("battleforce choice upgrade slots", () => {
 });
 
 describe("restricted special upgrade slots", () => {
+  it("gives white emplacement troopers a Hit the Dirt special slot", () => {
+    const list = makeList([]);
+    addUnit(list, "if");
+
+    const mark2 = list.units[0];
+    const hitTheDirtSlot = mark2.specialUpgradeSlots.find((slot) =>
+      slot.upgrades.includes("Ls"),
+    );
+
+    expect(hitTheDirtSlot).toMatchObject({
+      type: "training",
+      upgrades: ["Ls"],
+    });
+    expect(mark2.upgradesEquipped).toHaveLength(cards.if.upgradeBar.length + 1);
+  });
+
+  it("does not give droid troopers the Hit the Dirt special slot", () => {
+    const droidTrooper = {
+      cardSubtype: "droid trooper",
+      stats: { defense: "w" },
+      keywords: [],
+    };
+
+    expect(
+      getSpecialSlots(droidTrooper).some((slot) =>
+        slot.upgrades.includes("Ls"),
+      ),
+    ).toBe(false);
+  });
+
   it("restores special slots after removing an upgrade that adds the same slot type", () => {
     const list = makeList([]);
     addUnit(list, "ay");

@@ -25,10 +25,12 @@ function SettingDropdown({
   handleClick,
 }) {
   return (
-    <FormControl>
-      <InputLabel htmlFor={`${id}-selector`}>{name}</InputLabel>
+    <FormControl variant="outlined">
+      <InputLabel id={`${id}-label`}>{name}</InputLabel>
       <Select
         id={id}
+        labelId={`${id}-label`}
+        label={name}
         value={value}
         onChange={handleClick}
         style={{ minWidth: 200 }}
@@ -45,11 +47,8 @@ function SettingDropdown({
 }
 
 function Settings() {
-  const {
-    userSettings,
-    setUserSettingsValue,
-    lastLegionHqPage,
-  } = useContext(DataContext);
+  const { userSettings, setUserSettingsValue, lastLegionHqPage } =
+    useContext(DataContext);
   const navigate = useNavigate();
 
   const handleBack = () => {

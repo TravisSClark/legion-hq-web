@@ -2,6 +2,7 @@ import _ from "lodash";
 import battleForcesDict from "constants/battleForcesDict";
 import cards, { cardIdsByType, upgradeIdsBySubtype } from "constants/cards";
 import { sortCommandIds } from "./listOperations";
+import matchesRequirementObject from "./requirementMatcher";
 import { makeModifiedCard } from "./utility";
 
 /**
@@ -23,7 +24,8 @@ const impRemnantUpgrades = [
 /** 
  * Items in the requirements array or subarrays must be one of the following:
  * 
- * A SINGLE lodash match object (shortcut so we don't need to lead with AND for a single req or etc)
+ * A match object (shortcut so we don't need to lead with AND for a single req).
+ * Match objects support lodash partial matching and string `$contains` conditions.
  * 
  * 'NOT' followed by a lodash object to be negated
  * 'AND' followed by multiple lodash objects and/or more subarrays as && 
@@ -53,15 +55,15 @@ const impRemnantUpgrades = [
 function areRequirementsMet(requirements, unitCard) {
   const operator = requirements[0];
   if (operator instanceof Object) {
-    return _.isMatch(unitCard, operator);
+    return matchesRequirementObject(unitCard, operator);
   } else if (operator === "NOT") {
-    return !_.isMatch(unitCard, requirements[1]);
+    return !matchesRequirementObject(unitCard, requirements[1]);
   } else if (operator === "AND") {
     for (let i = 1; i < requirements.length; i++) {
       if (requirements[i] instanceof Array) {
         if (!areRequirementsMet(requirements[i], unitCard)) return false;
       } else if (requirements[i] instanceof Object) {
-        if (!_.isMatch(unitCard, requirements[i])) return false;
+        if (!matchesRequirementObject(unitCard, requirements[i])) return false;
       }
     }
     return true;
@@ -74,7 +76,7 @@ function areRequirementsMet(requirements, unitCard) {
         return true;
       } else if (
         requirements[i] instanceof Object &&
-        _.isMatch(unitCard, requirements[i])
+        matchesRequirementObject(unitCard, requirements[i])
       ) {
         return true;
       }

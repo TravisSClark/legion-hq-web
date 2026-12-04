@@ -13025,7 +13025,7 @@
   "qt": {
     "id": "qt",
     "cardName": "Persuader-class Tank Droid",
-    "imageName": "Persuader-class Tank Droid.webp",
+    "imageName": "Persuader-Class Tank Droid.webp",
     "cardType": "unit",
     "cardSubtype": "ground vehicle",
     "rank": "heavy",
@@ -19857,27 +19857,8 @@
     "imageName": "Mission Objective.webp",
     "keywords": [],
     "requirements": [
-      "OR",
       {
-        "cardSubtype": "trooper"
-      },
-      {
-        "cardSubtype": "clone trooper"
-      },
-      {
-        "cardSubtype": "creature trooper"
-      },
-      {
-        "cardSubtype": "droid trooper"
-      },
-      {
-        "cardSubtype": "emplacement trooper"
-      },
-      {
-        "cardSubtype": "wookiee trooper"
-      },
-      {
-        "cardSubtype": "mandalorian trooper"
+        "cardSubtype": { "$contains": "trooper" }
       }
     ],
     "id": "Bm",
@@ -19954,21 +19935,8 @@
           "keywords": ["Prepared Position"]
         },
         [
-          "OR",
           {
-            "cardSubtype": "trooper"
-          },
-          {
-            "cardSubtype": "clone trooper"
-          },
-          {
-            "cardSubtype": "creature trooper"
-          },
-          {
-            "cardSubtype": "droid trooper"
-          },
-          {
-            "cardSubtype": "wookiee trooper"
+            "cardSubtype": { "$contains": "trooper" }
           }
         ]
       ]
@@ -27234,25 +27202,13 @@
       {
         "stats": { "defense": "w" }
       },
+      {
+        "cardSubtype": { "$contains": "trooper" }
+      },
       [
-        "OR",
+        "NOT",
         {
-          "cardSubtype": "trooper"
-        },
-        {
-          "cardSubtype": "clone trooper"
-        },
-        {
-          "cardSubtype": "creature trooper"
-        },
-        {
-          "cardSubtype": "emplacement trooper"
-        },
-        {
-          "cardSubtype": "wookiee trooper"
-        },
-        {
-          "cardSubtype": "mandalorian trooper"
+          "cardSubtype": "droid trooper"
         }
       ]
     ]
@@ -27268,27 +27224,8 @@
     "requirements": [
       "AND",
       [
-        "OR",
         {
-          "cardSubtype": "trooper"
-        },
-        {
-          "cardSubtype": "clone trooper"
-        },
-        {
-          "cardSubtype": "creature trooper"
-        },
-        {
-          "cardSubtype": "droid trooper"
-        },
-        {
-          "cardSubtype": "emplacement trooper"
-        },
-        {
-          "cardSubtype": "wookiee trooper"
-        },
-        {
-          "cardSubtype": "mandalorian trooper"
+          "cardSubtype": { "$contains": "trooper" }
         }
       ],
       [
@@ -27311,27 +27248,8 @@
     "imageName": "Stuck In.webp",
     "keywords": [],
     "requirements": [
-      "OR",
       {
-        "cardSubtype": "trooper"
-      },
-      {
-        "cardSubtype": "clone trooper"
-      },
-      {
-        "cardSubtype": "creature trooper"
-      },
-      {
-        "cardSubtype": "droid trooper"
-      },
-      {
-        "cardSubtype": "emplacement trooper"
-      },
-      {
-        "cardSubtype": "wookiee trooper"
-      },
-      {
-        "cardSubtype": "mandalorian trooper"
+        "cardSubtype": { "$contains": "trooper" }
       }
     ]
   },
@@ -27344,27 +27262,8 @@
     "imageName": "Go For Broke.webp",
     "keywords": [],
     "requirements": [
-      "OR",
       {
-        "cardSubtype": "trooper"
-      },
-      {
-        "cardSubtype": "clone trooper"
-      },
-      {
-        "cardSubtype": "creature trooper"
-      },
-      {
-        "cardSubtype": "droid trooper"
-      },
-      {
-        "cardSubtype": "emplacement trooper"
-      },
-      {
-        "cardSubtype": "wookiee trooper"
-      },
-      {
-        "cardSubtype": "mandalorian trooper"
+        "cardSubtype": { "$contains": "trooper" }
       }
     ]
   },
@@ -27379,27 +27278,8 @@
     "requirements": [
       "AND",
       [
-        "OR",
         {
-          "cardSubtype": "trooper"
-        },
-        {
-          "cardSubtype": "clone trooper"
-        },
-        {
-          "cardSubtype": "creature trooper"
-        },
-        {
-          "cardSubtype": "droid trooper"
-        },
-        {
-          "cardSubtype": "emplacement trooper"
-        },
-        {
-          "cardSubtype": "wookiee trooper"
-        },
-        {
-          "cardSubtype": "mandalorian trooper"
+          "cardSubtype": { "$contains": "trooper" }
         }
       ],
       {
@@ -27434,12 +27314,8 @@
     "imageName": "Adeptive Combat Network.webp",
     "keywords": [],
     "requirements": [
-      "OR",
       {
-        "cardSubtype": "droid trooper"
-      },
-      {
-        "cardSubtype": "heavy droid trooper"
+        "cardSubtype": { "$contains": "droid trooper" }
       }
     ]
   },
