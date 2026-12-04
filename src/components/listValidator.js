@@ -8,6 +8,7 @@ import {
 } from "components/eligibleCardListGetter";
 import { rankJsonNames } from "constants/ranks";
 import { getForceAffinity, makeModifiedCard } from "./utility";
+import { struct } from "three/src/Three.TSL.js";
 
 const upgradesProvidingAlliesOfConvenience = cardIdsByType["upgrade"].filter(
   (c) =>
@@ -345,17 +346,13 @@ function battleForceValidation(currentList, unitCounts) {
         corpsCounts = corpsCounts.concat(moreCorps);
       }
 
-      let hasNone = false;
-      let hasMoreThanOne = false;
+      let min, max = corpsCounts[0]
       corpsCounts.forEach((c) => {
-        if (c.count === 0) {
-          hasNone = true;
-        } else if (c.count > 1) {
-          hasMoreThanOne = true;
-        }
+        min = Math.min(min, c);
+        max = Math.max(max, c);
       });
 
-      if (hasNone && hasMoreThanOne) {
+      if (min < 1 && max > 1) {
         validationIssues.push({
           level: 2,
           text: "You must have at least one of each Corps type before adding additional ones",
@@ -367,7 +364,6 @@ function battleForceValidation(currentList, unitCounts) {
       const affil = rules.needsClan.affiliation;
       let hasIssue = false;
       currentList.units.forEach((u) => {
-        // TODO; move/rename this if we get into multi units needing this kind of check (ie I don't want to make this copy everywhere)
         const unitCardCopy = makeModifiedCard(
           u.unitId,
           u.upgradesEquipped,
@@ -375,9 +371,7 @@ function battleForceValidation(currentList, unitCounts) {
           currentList.battleForce,
         );
 
-        if (
-          unitCardCopy?.affiliation !== affil 
-        ) {
+        if ( unitCardCopy.affiliation !== affil ) {
           hasIssue = true;
           u.validationIssues.push({
             level: 2,
@@ -402,8 +396,7 @@ function mercValidation(currentList, currentRanks, mercs, rankIssues) {
 
   // If we have the countMercs rule (SC, BTV), bail
   if (!battleForcesDict[currentList.battleForce]?.rules?.countMercs) {
-    let hasAoc = false;
-    let aocRanks = [];
+    
 
     let mercLimits = {
       commander: 1,
@@ -415,6 +408,8 @@ function mercValidation(currentList, currentRanks, mercs, rankIssues) {
       flier: 1,
     };
 
+    let hasAoc = false;
+    let aocRanks = [];
     // Check for Allies of Convenience or Underworlds Connection card
     currentList.units.forEach((unit) => {
       if (!hasAoc) {
@@ -437,11 +432,7 @@ function mercValidation(currentList, currentRanks, mercs, rankIssues) {
           let issue = {
             level: 2,
             text:
-              "Too many mercenary " +
-              t.toUpperCase() +
-              " units! (maximum " +
-              (hasAoc ? mercLimits[t] + 1 : mercLimits[t]) +
-              ")",
+              `Too many mercenary ${t.toUpperCase()} units! (maximum ${(hasAoc ? mercLimits[t] + 1 : mercLimits[t])})`,
           };
           validationIssues.push(issue);
           rankIssues[t].push(issue);
@@ -454,7 +445,7 @@ function mercValidation(currentList, currentRanks, mercs, rankIssues) {
       validationIssues.push({
         level: 2,
         text:
-          "Allies of Convenience only allows ONE additional merc of any rank (" +
+          "Allies of Convenience only allows ONE additional merc of any one rank (" +
           aocRanks.join(", ") +
           ")",
       });
@@ -544,26 +535,6 @@ function rankValidation(
   return validationIssues;
 }
 
-function getEffectiveRank(unit, currentList) {
-  const card = cards[unit.unitId];
-  let rank = card.rank;
-
-  unit.upgradesEquipped.forEach((upgradeId) => {
-    const changedRank = cards[upgradeId]?.changeRank;
-    if (changedRank) rank = changedRank;
-  });
-
-  if (
-    battleForcesDict[currentList.battleForce]?.rules?.buildsAsCorps?.includes(
-      unit.unitId,
-    )
-  ) {
-    rank = "corps";
-  }
-
-  return rank;
-}
-
 function countUnits(
   currentList,
   unitCounts,
@@ -578,20 +549,19 @@ function countUnits(
 
   // count units, count up them mercs, pull in any unit-specific issues
   currentList.units.forEach((unit, index) => {
-    const card = cards[unit.unitId];
-    const effectiveRank = getEffectiveRank(unit, currentList);
+    const card = makeModifiedCard(unit.unitId, unit.upgradesEquipped, currentList.faction, currentList.battleForce)
 
     if (!unitCounts[unit.unitId]) {
       unitCounts[unit.unitId] = 0;
     }
     unitCounts[unit.unitId] += unit.count;
     if (card.faction === "mercenary") {
-      mercs[effectiveRank] += unit.count;
+      mercs[card.rank] += unit.count;
     }
 
-    currentRanks[effectiveRank] += unit.count;
+    currentRanks[card.rank] += unit.count;
     // Keep game-time ranks at printed rank; army-building rank changes only affect currentRanks.
-    gameTimeRanks[card.rank] += unit.count;
+    gameTimeRanks[cards[unit.unitId]] += unit.count;
 
     unit.forceAffinity = forceAffinity;
   });
@@ -941,69 +911,24 @@ function validateList(currentList, rankLimits) {
   return validationIssues;
 }
 
-function applyFieldCommander(list, rankReqs) {
-  list.hasFieldCommander = false;
-
-  for (let i = 0; i < list.units.length && !list.hasFieldCommander; i++) {
-    const unit = list.units[i];
-    const unitCard = cards[unit.unitId];
-
-    if (
-      unitCard.keywords.some(
-        (k) => k === "Field Commander" || k.name === "Field Commander",
-      )
-    )
-      list.hasFieldCommander = true;
-
-    for (
-      let j = 0;
-      j < unit.upgradesEquipped.length && !list.hasFieldCommander;
-      j++
-    ) {
-      const upgradeId = unit.upgradesEquipped[j];
-      if (upgradeId) {
-        const upgradeCard = cards[upgradeId];
-        if (
-          upgradeCard.keywords.some(
-            (k) => k === "Field Commander" || k.name === "Field Commander",
-          )
-        ) {
-          list.hasFieldCommander = true;
-        }
-      }
-    }
-  }
-
-  const bf = battleForcesDict[list.battleForce];
-  if (list.hasFieldCommander && !bf?.rules?.noFieldComm) {
-    rankReqs.commander[0] = 0;
-  }
-}
-
 // Quantify keywords that expand our rank maximums
 function applyRankAdjustments(currentList, rankReqs) {
   // map of unitIds:count allowed due to keywords below
-  let extraUnitRankCounts = {};
+  let entourageUnitCounts = {};
   let detachExtraCounts = {};
-  let extraRankCounts = {};
+
   const battleForce = battleForcesDict[currentList.battleForce];
   // Count all the things adding ranks
 
   if (battleForce?.choices && currentList.choices?.length) {
-    const addedRankChoices = battleForce.choices.filter((bfchoice) =>
+    const listChoices = battleForce.choices.filter((bfchoice) =>
       currentList.choices.includes(bfchoice.name),
     );
-    addedRankChoices?.forEach((choice) => {
-      choice.addRank?.forEach((rank) => {
-        Number.isFinite(extraRankCounts[rank])
-          ? (extraRankCounts[rank] += 1)
-          : (extraRankCounts[rank] = 1);
-      });
+    listChoices?.forEach((choice) => {
+      choice.addRank?.forEach(addRank => 
+        rankReqs[addRank[0]][1] += addRank[1]
+      );
     });
-  }
-
-  for (const rank in extraRankCounts) {
-    rankReqs[rank][1] += extraRankCounts[rank];
   }
 
   currentList.units.forEach((unit) => {
@@ -1013,19 +938,16 @@ function applyRankAdjustments(currentList, rankReqs) {
       (keyword) => keyword.name === "Entourage",
     );
     if (entourageUnit) {
-      if (!extraUnitRankCounts[entourageUnit.value]) {
-        extraUnitRankCounts[entourageUnit.value] = 0;
+      if (!entourageUnitCounts[entourageUnit.value]) {
+        entourageUnitCounts[entourageUnit.value] = 0;
       }
-      extraUnitRankCounts[entourageUnit.value] += unit.count;
+      entourageUnitCounts[entourageUnit.value] += unit.count;
     }
 
     // Apply detachment (if we're not a battleforce ignoring this unit's detachment)
     if (
       card.keywords.some((keyword) => keyword.name === "Detachment") &&
-      (!battleForce ||
-        (battleForce &&
-          (!battleForce.ignoreDetach ||
-            !battleForce.ignoreDetach === unit.unitId)))
+      battleForce?.rules?.ignoreDetach !== unit.unitId
     ) {
       if (!detachExtraCounts[card.cardName]) {
         detachExtraCounts[card.cardName] = 0;
@@ -1033,43 +955,37 @@ function applyRankAdjustments(currentList, rankReqs) {
       detachExtraCounts[card.cardName] += unit.count;
     }
 
-    const associateUnit = card.keywords.find(
-      (keyword) => keyword.name === "Associate",
-    );
+    const associateUnit = card.keywords.some((keyword) => keyword.name === "Associate");
     if (associateUnit) {
-      if (
-        currentList.units.find((u) => u.unitName === associateUnit.value) !==
-        undefined
-      ) {
-        extraUnitRankCounts[card.cardName] = 1;
+      if (currentList.units.some((u) => u.unitName === associateUnit.value)) {
+        entourageUnitCounts[card.cardName] = 1;
       }
     }
   });
 
   // Do this on a separate pass so we don't get whacked by unit order
   currentList.units.forEach((unit) => {
-    const card = cards[unit.unitId];
-    let allowance = 0;
+    const card = makeModifiedCard(unit.unitId, unit.upgradesEquipped, currentList.faction, currentList.battleForce);
+    let extraRanks = 0;
 
-    if (extraUnitRankCounts[card.cardName]) {
-      allowance = Math.min(unit.count, extraUnitRankCounts[card.cardName]);
-      extraUnitRankCounts[card.cardName] -= allowance;
+    if (entourageUnitCounts[card.cardName]) {
+      extraRanks = Math.min(unit.count, entourageUnitCounts[card.cardName]);
+      entourageUnitCounts[card.cardName] -= extraRanks;
     } else if (
       detachExtraCounts[card.cardName] &&
       card.keywords.some((keyword) => keyword.name === "Detachment")
     ) {
-      allowance = Math.min(unit.count, detachExtraCounts[card.cardName]);
-      detachExtraCounts[card.cardName] -= allowance;
+      extraRanks = Math.min(unit.count, detachExtraCounts[card.cardName]);
+      detachExtraCounts[card.cardName] -= extraRanks;
     }
 
-    if (allowance) {
-      const effectiveRank = getEffectiveRank(unit, currentList);
-      rankReqs[effectiveRank][1] += allowance;
+    if (extraRanks) {
+      rankReqs[card.rank][1] += extraRanks;
       if (
         rankReqs.commOp &&
-        (effectiveRank === "commander" || effectiveRank === "operative")
+        (card.rank === "commander" || card.rank === "operative")
       ) {
-        rankReqs.commOp += allowance;
+        rankReqs.commOp += extraRanks;
       }
     }
   });
@@ -1080,52 +996,45 @@ function applyRankAdjustments(currentList, rankReqs) {
 function getRankLimits(currentList) {
   let rankReqs = getOriginalRankLimits(currentList);
   applyRankAdjustments(currentList, rankReqs);
-  applyFieldCommander(currentList, rankReqs);
+
+  // apply field commander
+  currentList.hasFieldCommander = false;
+
+  for (let i = 0; i < currentList.units.length && !currentList.hasFieldCommander; i++) {
+    const unit = currentList.units[i];
+    const unitCard = cards[unit.unitId];
+
+    if (unitCard.keywords.some((k) => k === "Field Commander" || k.name === "Field Commander" ))
+      currentList.hasFieldCommander = true;
+
+    // some upgrade has some FC keyword
+    currentList.hasFieldCommander = unit.upgradesEquipped.some(u=>{
+        u && cards[u].keywords.some(
+          k => k === "Field Commander" || k.name === "Field Commander",
+        ) 
+    })
+  }
+
+  const bf = battleForcesDict[currentList.battleForce];
+  if (currentList.hasFieldCommander && !bf?.rules?.noFieldComm) {
+    rankReqs.commander[0] = 0;
+  }
 
   return rankReqs;
 }
 
 function getOriginalRankLimits(currentList) {
-  const battleForce = currentList.battleForce;
+  const battleForce = battleForcesDict[currentList.battleForce];
   let dictRankReqs;
 
   if (battleForce) {
-    if (battleForcesDict[battleForce][currentList.mode])
-      dictRankReqs = battleForcesDict[battleForce][currentList.mode];
-    else {
-      dictRankReqs = battleForcesDict[battleForce]["standard mode"];
-    }
+      dictRankReqs = battleForce[currentList.mode] ?  
+        battleForce[currentList.mode] : battleForce["standard mode"];
   } else {
     dictRankReqs = legionModes[currentList.mode].rankReqs;
   }
 
-  // copy over so we can play with limits
-  let rankReqs = {};
-  Object.keys(dictRankReqs).forEach((r) => {
-    if (dictRankReqs[r].length)
-      rankReqs[r] = [dictRankReqs[r][0], dictRankReqs[r][1]];
-    else rankReqs[r] = dictRankReqs[r];
-  });
-
-  return rankReqs;
+  return structuredClone(dictRankReqs);
 }
 
-function checkValidCards(currentList) {
-  for (let i = 0; i < currentList.units.length; i++) {
-    let unit = currentList.units[i];
-    if (unit.unitId && !cards[unit.unitId]) {
-      currentList.units.splice(i, 1);
-      i--;
-    } else {
-      for (let j = 0; j < unit.upgradesEquipped.length; j++) {
-        let id = unit.upgradesEquipped[j];
-        if (id && !cards[id]) {
-          unit.upgradesEquipped[j] = null;
-        }
-      }
-    }
-  }
-  return currentList;
-}
-
-export { validateList, getOriginalRankLimits, getRankLimits, checkValidCards };
+export { validateList, getOriginalRankLimits, getRankLimits };

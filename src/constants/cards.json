@@ -14063,7 +14063,9 @@
     "cost": 0,
     "imageName": "Maul The Darksaber.webp",
     "keywords": ["Cunning", { "name": "Sidearm", "value": "Melee, Ranged" }],
-    "changeRank": "commander",
+    "changeCard": {
+      "rank": "commander"
+    },
     "requirements": [
       {
         "cardName": "Maul",
@@ -29177,7 +29179,9 @@
       { "name": "Command Vehicle", "value": 2 },
       { "name": "Direct", "value": "BARC Speeder" }
     ],
-    "changeRank": "commander",
+    "changeCard":{
+      "rank": "commander"
+    },
     "requirements": [
       {
         "cardName": "BARC Speeder"

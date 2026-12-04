@@ -307,7 +307,7 @@ const battleForcesDict = {
           ["fz", ["personnel"]],
           ["Bi", ["personnel"]],
         ],
-        addRank: ["commander", "operative"],
+        addRank: [["commander",1], ["operative",1]],
       },
       {
         name: "Superior ARC Training",

@@ -37,7 +37,6 @@ import listTemplate from "constants/listTemplate";
 import generateLink from "pages/List/ListExtras/generateLink";
 import {
   validateList,
-  checkValidCards,
   getRankLimits,
 } from "components/listValidator";
 
@@ -196,7 +195,7 @@ export function ListProvider({ width, children, slug, listHash }) {
   // There are edges all over and it doesn't *seem* like this "check everything" check chugs too hard,
   // but it's still bad from a performance perspective
   const updateThenValidateList = (list) => {
-    let revisedList = checkValidCards(list);
+    let revisedList = list;
     revisedList = updateBattleforceChoiceUpgradeSlots(revisedList);
     const rankLimits = getRankLimits(revisedList);
 
