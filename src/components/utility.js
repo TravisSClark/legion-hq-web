@@ -7,11 +7,9 @@ const makeModifiedCard = (unitCardId, upgradesEquipped, faction, battleForce) =>
 
   const unitCardCopy = JSON.parse(JSON.stringify(cards[unitCardId]));
 
-  // TODO not great, still better than alternatives I can think of rn
   // should be assigned at unit construction
   unitCardCopy.forceAffinity = forceAffinity;
 
-  // TODO worse; quick+dirty way to get imp remnant working; should probably have an 'effectiveRank' field
   if (battleForce) {
     if (
       battleForcesDict[battleForce]?.rules?.buildsAsCorps?.includes(unitCardId)

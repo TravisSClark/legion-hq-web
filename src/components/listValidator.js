@@ -257,20 +257,17 @@ function validateUpgrades(list, unitIndex, listUniqueUpgrades) {
 
 function battleForceValidation(currentList, unitCounts) {
   const validationIssues = [];
-  // Should destroy this in favor of adding a 'rule' to apply for BzF in the object, e.g.
-  // rules:[... {type:'unitLimit', min:0, max:1, types:['ay', 'sr']}]
-
-  if (!currentList.battleForce) {
-    return validationIssues;
-  }
 
   const rules = battleForcesDict[currentList.battleForce]?.rules;
+  if (!rules) {
+    return validationIssues;
+  }
 
   if (rules) {
     if (rules.noRules) {
       validationIssues.push({
         level: 2,
-        text: "We don't have rules for this Army yet, these units are a best guess. Build/buy with caution!",
+        text: "We don't have rules for this Battleforce yet, these units are a best guess. Build/buy with caution!",
       });
     }
 
@@ -298,7 +295,9 @@ function battleForceValidation(currentList, unitCounts) {
           return count + (unitCounts[id] ? unitCounts[id] : 0);
         }, 0);
 
-        if (unitCount < limit.count[0] || unitCount > limit.count[1]) {
+        const [min, max] = limit.count;
+
+        if (unitCount < min || unitCount > max) {
           let name = limit.ids
             .map((id) =>
               cards[id].displayName
@@ -306,30 +305,25 @@ function battleForceValidation(currentList, unitCounts) {
                 : cards[id].cardName,
             )
             .join(" OR ");
-          if (limit.count[0] === 0)
+          if (min === 0)
             validationIssues.push({
               level: 2,
-              text: "Limit " + limit.count[1] + " " + name.toUpperCase(),
-            });
-          else if (limit.count[0] === limit.count[1])
+              text: `Limit ${max} ${name.toUpperCase()}`,
+          });
+          else if (max === '+')
             validationIssues.push({
               level: 2,
-              text:
-                "You must have exactly " +
-                limit.count[1] +
-                " " +
-                name.toUpperCase(),
+              text: `Minimum ${min} ${name.toUpperCase()}`,
+          });
+          else if (min === max)
+            validationIssues.push({
+              level: 2,
+              text:`You must have exactly ${max} ${name.toUpperCase()}`
             });
           else
             validationIssues.push({
               level: 2,
-              text:
-                "You must have " +
-                limit.count[0] +
-                " - " +
-                limit.count[1] +
-                " " +
-                name.toUpperCase(),
+              text: `You must have ${min} - ${max} ${name.toUpperCase()}`,
             });
         }
       });
@@ -369,25 +363,6 @@ function battleForceValidation(currentList, unitCounts) {
       }
     }
 
-    if (rules.minimum2Wookiees) {
-      let wookCount = currentList.units.reduce((wookCount, unit) => {
-        const card = cards[unit.unitId];
-        if (card.title && card.title === "Treetop Defenders")
-          return wookCount + unit.count;
-        else return wookCount;
-      }, 0);
-
-      if (wookCount < 2) {
-        validationIssues.push({
-          level: 2,
-          text:
-            "Your army must include at least 2 Wookiee Warriors (Treetop Defenders). (" +
-            wookCount +
-            " found)",
-        });
-      }
-    }
-
     if (rules.needsClan) {
       const affil = rules.needsClan.affiliation;
       let hasIssue = false;
@@ -401,9 +376,7 @@ function battleForceValidation(currentList, unitCounts) {
         );
 
         if (
-          unitCardCopy.affiliation &&
-          unitCardCopy.affiliation !== affil &&
-          !battleForcesDict[currentList.battleForce]?.rules?.treatAsFaction
+          unitCardCopy?.affiliation !== affil 
         ) {
           hasIssue = true;
           u.validationIssues.push({

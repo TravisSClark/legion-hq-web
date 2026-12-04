@@ -816,13 +816,13 @@ const battleForcesDict = {
     allowedUpgrades: ["Ir", "Bl", "Dc", "Dd", "De", "Oc", "cw"],
     rules: {
       unitLimits: [
+        { ids: ["Nn"], count: [2, '+'] },
         { ids: ["kz"], count: [0, 1] },
         { ids: ["fz"], count: [0, 2] },
         { ids: ["ic"], count: [0, 1] },
         { ids: ["qs"], count: [0, 1] },
         { ids: ["gb"], count: [0, 1] },
       ],
-      minimum2Wookiees: true, // TODO between this and BTV, we ought to have rules for faction/affil/type counts...
     },
     plainTextRules: [
       "Reduce the cost of the Tenacity Upgrade Card to 0 points for Wookiee Warriors (Treetop Defenders). Allied Raddaugh Gnasp Fluttercraft gain Transport.",
@@ -1152,7 +1152,6 @@ const battleForcesDict = {
     rules: {
       unitLimits: [{ ids: ["Hq"], count: [0, 2] }],
       countMercs: true,
-      treatAsFaction: true,
       needsClan: { affiliation: "Mandalorians" },
     },
     choices: [
