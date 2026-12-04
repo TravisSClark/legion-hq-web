@@ -8,6 +8,7 @@ import {
   Info as InfoIcon,
   ViewModule as CardsIcon,
   Announcement as NewsIcon,
+  History as HistoryIcon,
   Casino as DiceIcon,
 } from "@mui/icons-material";
 import { Snackbar } from "@mui/material";
@@ -46,6 +47,11 @@ const routes = {
     name: "News",
     path: "/news",
     icon: <NewsIcon style={{ fontSize }} />,
+  },
+  "/history": {
+    name: "History",
+    path: "/history",
+    icon: <HistoryIcon style={{ fontSize }} />,
   },
   "/cards": {
     name: "Cards",

@@ -1,4 +1,3 @@
-import _ from "lodash";
 import battleForcesDict from "constants/battleForcesDict";
 import cards, { cardIdsByType, upgradeIdsBySubtype } from "constants/cards";
 import { sortCommandIds } from "./listOperations";

@@ -97,6 +97,15 @@ function NavigationDrawer() {
             }}
           />
           <NavDrawerLink
+            text="History"
+            selected={pathname === "/history"}
+            icon={routes["/history"].icon}
+            handleClick={() => {
+              setIsDrawerOpen(false);
+              goToPage("/history");
+            }}
+          />
+          <NavDrawerLink
             text="Lookup"
             selected={pathname === "/cards"}
             icon={routes["/cards"].icon}

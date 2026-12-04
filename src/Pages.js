@@ -4,6 +4,7 @@ import LoadingWidget from "common/LoadingWidget";
 import listTemplate from "constants/listTemplate";
 const Home = lazy(() => import("pages/Home"));
 const News = lazy(() => import("pages/News"));
+const History = lazy(() => import("pages/History"));
 const Cards = lazy(() => import("pages/Cards"));
 const Roller = lazy(() => import("pages/Roller"));
 const Privacy = lazy(() => import("pages/Privacy"));
@@ -40,6 +41,7 @@ function Pages() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/news" element={<News />} />
+        <Route path="/history" element={<History />} />
         <Route path="/cards" element={<Cards />} />
         <Route path="/list/:slug/:listHash?" element={<ListRoute />} />
         <Route path="/roller" element={<Roller />} />
