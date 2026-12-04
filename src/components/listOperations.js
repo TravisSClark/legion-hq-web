@@ -6,6 +6,7 @@ import {
 } from "./eligibleCardListGetter";
 import battleForcesDict from "constants/battleForcesDict";
 import cards from "constants/cards";
+import { rankJsonNames } from "constants/ranks";
 
 const battleTypes = ["primary", "secondary", "advantage"];
 
@@ -456,15 +457,7 @@ function decrementUnit(list, index, count = 1) {
 }
 
 function sortUnitsByRank(list) {
-  const ranks = [
-    "commander",
-    "operative",
-    "corps",
-    "special",
-    "support",
-    "heavy",
-    "flier",
-  ];
+  const ranks = rankJsonNames;
   list.units.sort(
     (a, b) =>
       ranks.indexOf(cards[a.unitId].rank) - ranks.indexOf(cards[b.unitId].rank),

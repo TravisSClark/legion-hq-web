@@ -463,6 +463,8 @@ function rankValidation(
 ) {
   const validationIssues = [];
 
+  rankJsonNames.forEach(r=>rankIssues[r] = [])
+
   const battleForce = battleForcesDict[currentList.battleForce];
   const countMercs = battleForce?.rules?.countMercs;
 
@@ -494,7 +496,7 @@ function rankValidation(
         level: 2,
         text:
           "Not enough " +
-          (mercs[r] > 0 ? "non-mercenary " : "") +
+          ((mercs[r] > 0 && !countMercs) ? "non-mercenary " : "") +
           r.toUpperCase() +
           " units! (minimum " +
           min +
@@ -542,6 +544,13 @@ function countUnits(
   mercs,
   gameTimeRanks,
 ) {
+  
+  rankJsonNames.forEach(r=>{
+    currentRanks[r] = 0;
+    gameTimeRanks[r] = 0;
+    mercs[r] = 0;
+  })
+
   let forceAffinity = getForceAffinity(
     currentList.faction,
     currentList.battleForce,
@@ -567,8 +576,153 @@ function countUnits(
   });
 }
 
+// TODO why is this almost a dupe of the rank logic (he asked himself...)?? consolidate!!
+function detachmentValidation(currentList, battleForce, unitCounts, validationIssues){
+
+  // Track how many of each rank we have re detachment
+  let rankDetachmentCounts = {};
+  rankJsonNames.forEach((r) => {
+    rankDetachmentCounts[r] = { used: 0, non_detach: 0, names: [] };
+  });
+
+  // Check detachment
+  Object.getOwnPropertyNames(unitCounts).forEach((id) => {
+    const card = cards[id];
+
+    let detachmentTarget = card.keywords.find(
+      (keyword) => keyword.name === "Detachment",
+    )?.value;
+
+    battleForce?.rules?.sortOfDetachment?.forEach((pair) => {
+      if (pair[0] === id) {
+        detachmentTarget = pair[1];
+      }
+    });
+
+    // if this thing needs a detachment and we're not ignoring it, tally!
+    if (detachmentTarget && battleForce?.rules?.ignoreDetach !== id) {
+      // if it's a detachment by rank, just note what it is and how many of that rank it needs;
+      // we'll actually check counts once all detachment:unitName instances are counted
+      if (rankJsonNames.find((r) => r === detachmentTarget)) {
+        rankDetachmentCounts[detachmentTarget].used += unitCounts[id];
+        rankDetachmentCounts[detachmentTarget].names.push(card.cardName);
+        return;
+      }
+
+      // Otherwise, it's another unit name
+      let parentCount = 0;
+      let parentUnit = currentList.units.find(
+        (u) =>
+          u.unitName === detachmentTarget &&
+          !cards[u.unitId].keywords.find(
+            (keyword) => keyword.name === "Detachment",
+          ),
+      );
+
+      let parentCard;
+      if (parentUnit) {
+        parentCard = cards[parentUnit.unitId];
+        parentCount = unitCounts[parentUnit.unitId];
+      }
+      // If user removed all of their detachment enablers from the list
+      else {
+        let cardId = cardIdsByType.unit.find(
+          (id) =>
+            cards[id].cardName === detachmentTarget &&
+            !cards[id].keywords.find(
+              (keyword) => keyword.name === "Detachment",
+            ),
+        );
+        if (cardId) parentCard = cards[cardId];
+      }
+
+      if (!parentCard) {
+        validationIssues.push({
+          level: 2,
+          text:
+            `An unexpected error occured while checking for ${card.cardName}'s Detachment, ${detachmentTarget}`
+        });
+        return;
+      }
+
+      // count the # of units of a rank already 'used' by this card's more specific detach rule
+      rankDetachmentCounts[parentCard.rank].used += unitCounts[id];
+
+      if (unitCounts[id] > parentCount) {
+        let isBfDetach =
+          battleForce?.rules?.sortOfDetachment?.find(
+            (pair) => pair[0] === id,
+          ) !== undefined;
+
+        let cardName = (
+          card.displayName ? card.displayName : card.cardName
+        ).toUpperCase();
+        let parentName = (
+          parentCard.displayName ? parentCard.displayName : parentCard.cardName
+        ).toUpperCase();
+
+        if (isUniqueCard(card)) {
+          validationIssues.push({
+            level: 2,
+            text: `In order to use ${cardName}, you must include ${parentName}. (DETACHMENT)`
+          });
+        } else {
+          validationIssues.push({
+            level: 2,
+            text:
+              `Too many ${cardName}s (${unitCounts[id]}). You need at least one ${parentName} (${parentCount}) 
+               per ${cardName}${isBfDetach ? ". (Battleforce Rules)" : ". (DETACHMENT)"}`
+          });
+        }
+      }
+    } else {
+      // else not a unit with detachment; tally it for a non-detachment unit in rank count
+      rankDetachmentCounts[card.rank].non_detach += unitCounts[id];
+    }
+  });
+
+  // Finally, confirm we didn't use more rank detachments than we had unused units of that rank
+  Object.getOwnPropertyNames(rankDetachmentCounts).forEach((rank) => {
+    if (
+      rankDetachmentCounts[rank].used > rankDetachmentCounts[rank].non_detach &&
+      rankDetachmentCounts[rank].names.length > 0
+    ) {
+      let displayRank = rank === "special" ? "special forces" : rank;
+      validationIssues.push({
+        level: 2,
+        text:
+          `Not enough ${displayRank} units for DETACHMENT: ${displayRank.toUpperCase()}
+          (${rankDetachmentCounts[rank].names.join(", ")})`
+      });
+    }
+  });
+
+}
+
 function validateUnits(currentList, rankLimits, listUniqueUpgrades) {
   let validationIssues = [];
+
+
+  Object.getOwnPropertyNames(listUniqueUpgrades).forEach((id) => {
+    const upgradeCard = cards[id];
+    let limit = upgradeCard.uniqueCount ? upgradeCard.uniqueCount : 1;
+
+    if (
+      currentList.battleForce === "224th Armored Division" &&
+      ["Ce", "Cg", "Ch", "Cf"].includes(id)
+    ) {
+      limit = 2;
+    }
+
+    if (listUniqueUpgrades[id] > limit) {
+      const name = upgradeCard.cardName.toUpperCase();
+      validationIssues.push({
+        level: 2,
+        text:
+          `Too many "${name}" upgrades. (${listUniqueUpgrades[id]} equipped, limit ${limit})`,
+      });
+    }
+  });
 
   currentList.units.forEach((unit, index) => {
     const card = cards[unit.unitId];
@@ -664,31 +818,7 @@ function validateUnits(currentList, rankLimits, listUniqueUpgrades) {
 function validateList(currentList, rankLimits) {
   let validationIssues = [];
 
-  const battleForce = currentList.battleForce
-    ? battleForcesDict[currentList.battleForce]
-    : null;
-
-  let currentRanks = {
-    commander: 0,
-    operative: 0,
-    corps: 0,
-    special: 0,
-    heavy: 0,
-    support: 0,
-    flier: 0,
-  };
-  let rankIssues = {
-    commander: [],
-    operative: [],
-    corps: [],
-    special: [],
-    heavy: [],
-    support: [],
-    flier: [],
-  };
-
-  let gameTimeRanks = { ...currentRanks };
-  let mercs = { ...currentRanks };
+  const battleForce = battleForcesDict[currentList.battleForce];
 
   // Determine what our rank requirements are, warn if unknown
   if (battleForce && !battleForce[currentList.mode]) {
@@ -700,7 +830,11 @@ function validateList(currentList, rankLimits) {
 
   const listUniqueUpgrades = {};
   let unitCounts = {};
+  let currentRanks = {};
+  let gameTimeRanks = {};
+  let mercs = {};
 
+  // tallies unitCounts, currentRanks, mercs, gameTimeRanks
   countUnits(currentList, unitCounts, currentRanks, mercs, gameTimeRanks);
 
   // side-effect of tallying list's unique upgrades to the passed in obj for use later
@@ -715,183 +849,10 @@ function validateList(currentList, rankLimits) {
     });
   }
 
-  Object.getOwnPropertyNames(listUniqueUpgrades).forEach((id) => {
-    const upgradeCard = cards[id];
-    let limit = upgradeCard.uniqueCount ? upgradeCard.uniqueCount : 1;
-    if (currentList.battleForce) {
-      if (
-        currentList.battleForce === "224th Armored Division" &&
-        ["Ce", "Cg", "Ch", "Cf"].includes(id)
-      ) {
-        limit = 2;
-      }
-    }
+  // TODO merge this w rank adjust logic
+  detachmentValidation(currentList, battleForce, unitCounts, validationIssues)
 
-    if (listUniqueUpgrades[id] > limit) {
-      const name = upgradeCard.cardName.toUpperCase();
-      validationIssues.push({
-        level: 2,
-        text:
-          'Too many "' +
-          name +
-          '" upgrades! (' +
-          listUniqueUpgrades[id] +
-          " equipped, limit " +
-          limit +
-          ")",
-      });
-    }
-  });
-
-  // Track how many of each rank we have re detachment
-  let rankDetachmentCounts = {};
-  rankJsonNames.forEach((r) => {
-    rankDetachmentCounts[r] = { used: 0, non_detach: 0, names: [] };
-  });
-
-  // Check detachment
-  Object.getOwnPropertyNames(unitCounts).forEach((id) => {
-    const card = cards[id];
-
-    let detachmentTarget = card.keywords.find(
-      (keyword) => keyword.name === "Detachment",
-    )?.value;
-
-    if (battleForce?.rules?.sortOfDetachment) {
-      console.log(
-        "sort of detach",
-        JSON.stringify(battleForce.rules.sortOfDetachment),
-      );
-      battleForce.rules.sortOfDetachment.forEach((pair) => {
-        console.log(JSON.stringify(pair));
-        if (pair[0] === id) {
-          console.log("checkit!!");
-          detachmentTarget = pair[1];
-        }
-      });
-    }
-
-    // if this thing needs a detachment and we're not ignoring it, tally!
-    if (detachmentTarget && battleForce?.rules?.ignoreDetach !== id) {
-      // if it's a detachment by rank, just note what it is and how many of that rank it needs;
-      // we'll actually check counts once all detachment:unitName instances are counted
-      if (rankJsonNames.find((r) => r === detachmentTarget)) {
-        rankDetachmentCounts[detachmentTarget].used += unitCounts[id];
-        rankDetachmentCounts[detachmentTarget].names.push(card.cardName);
-        return;
-      }
-
-      // Otherwise, it's another unit name
-      let parentCount = 0;
-      let parentUnit = currentList.units.find(
-        (u) =>
-          u.unitName === detachmentTarget &&
-          !cards[u.unitId].keywords.find(
-            (keyword) => keyword.name === "Detachment",
-          ),
-      );
-
-      let parentCard;
-      if (parentUnit) {
-        parentCard = cards[parentUnit.unitId];
-        parentCount = unitCounts[parentUnit.unitId];
-      }
-      // If user removed all of their detachment enablers from the list
-      else {
-        let cardId = cardIdsByType.unit.find(
-          (id) =>
-            cards[id].cardName === detachmentTarget &&
-            !cards[id].keywords.find(
-              (keyword) => keyword.name === "Detachment",
-            ),
-        );
-        if (cardId) parentCard = cards[cardId];
-      }
-
-      if (!parentCard) {
-        validationIssues.push({
-          level: 2,
-          text:
-            "An unexpected error occured while checking for " +
-            card.cardName +
-            "'s Detachment " +
-            detachmentTarget,
-        });
-        return;
-      }
-
-      // count the # of units of a rank already 'used' by this card's more specific detach rule
-      rankDetachmentCounts[parentCard.rank].used += unitCounts[id];
-
-      if (unitCounts[id] > parentCount) {
-        let isBfDetach =
-          battleForce?.rules?.sortOfDetachment?.find(
-            (pair) => pair[0] === id,
-          ) !== undefined;
-
-        let cardName = (
-          card.displayName ? card.displayName : card.cardName
-        ).toUpperCase();
-        let parentName = (
-          parentCard.displayName ? parentCard.displayName : parentCard.cardName
-        ).toUpperCase();
-
-        if (isUniqueCard(card)) {
-          validationIssues.push({
-            level: 2,
-            text:
-              "In order to use " +
-              cardName +
-              ", you must include " +
-              parentName +
-              ". (DETACHMENT)",
-          });
-        } else {
-          validationIssues.push({
-            level: 2,
-            text:
-              "Too many " +
-              cardName +
-              "s  (" +
-              unitCounts[id] +
-              "). " +
-              "You need at least one " +
-              parentName +
-              "(" +
-              parentCount +
-              ") per " +
-              cardName +
-              (isBfDetach ? ". (Battleforce Rules)" : ". (DETACHMENT)"),
-          });
-        }
-      }
-    } else {
-      // else not a unit with detachment; tally it for a non-detachment unit in rank count
-      rankDetachmentCounts[card.rank].non_detach += unitCounts[id];
-    }
-  });
-
-  // Finally, confirm we didn't use more rank detachments than we had unused units of that rank
-  Object.getOwnPropertyNames(rankDetachmentCounts).forEach((rank) => {
-    if (
-      rankDetachmentCounts[rank].used > rankDetachmentCounts[rank].non_detach &&
-      rankDetachmentCounts[rank].names.length > 0
-    ) {
-      let displayRank = rank === "special" ? "special forces" : rank;
-      validationIssues.push({
-        level: 2,
-        text:
-          "Not enough " +
-          displayRank +
-          " units for DETACHMENT: " +
-          displayRank.toUpperCase() +
-          " (" +
-          rankDetachmentCounts[rank].names.join(", ") +
-          ")",
-      });
-    }
-  });
-
+  let rankIssues = {}
   // ranks gets decorated with issues here so the tooltip/top-bar can indicate issues
   validationIssues.push(...battleForceValidation(currentList, unitCounts));
   validationIssues.push(
