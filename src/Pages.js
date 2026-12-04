@@ -10,7 +10,6 @@ const Roller = lazy(() => import("pages/Roller"));
 const Privacy = lazy(() => import("pages/Privacy"));
 const MainListPage = lazy(() => import("pages/List"));
 const Settings = lazy(() => import("pages/Settings"));
-const Resources = lazy(() => import("pages/Resources"));
 const Info = lazy(() => import("pages/Info"));
 
 function ListRoute() {
@@ -46,7 +45,6 @@ function Pages() {
         <Route path="/list/:slug/:listHash?" element={<ListRoute />} />
         <Route path="/roller" element={<Roller />} />
         <Route path="/settings" element={<Settings />} />
-        <Route path="/resources" element={<Resources />} />
         <Route path="/info" element={<Info />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<Navigate to="/" replace />} />

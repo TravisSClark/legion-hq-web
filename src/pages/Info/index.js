@@ -52,7 +52,30 @@ function Info() {
           Currently being supported by darjim and grabnar6 on Discord.
         </Typography>
         <Typography>
-          Questions, comments, or concerns can be sent to{" "}
+          Kokozula has also helped us so please checkout his{" "}
+          <a
+            href="https://www.youtube.com/@kokozula"
+            style={{ textDecoration: "none", color: "lightblue" }}
+          >
+            YouTube
+          </a>
+          .
+        </Typography>
+
+        <Typography>
+          Full art upgrade cards created by{" "}
+          <a
+            href="https://legion.takras.net"
+            style={{ textDecoration: "none", color: "lightblue" }}
+          >
+            Legion Helper
+          </a>
+          .
+        </Typography>
+        <Divider style={{ width: "100%", margin: "10px 0" }} />
+        <Typography>
+          Questions, comments, or concerns can be sent to darjim on Discord or
+          to{" "}
           <a
             href="mailto:crit2block@gmail.com"
             style={{ textDecoration: "none", color: "lightblue" }}
@@ -64,16 +87,6 @@ function Info() {
         <Typography>
           All game images, character names, and game pieces are © AMG & ©
           Disney.
-        </Typography>
-        <Typography>
-          Full art upgrade cards created by{" "}
-          <a
-            href="https://legion.takras.net/print/upgrade"
-            style={{ textDecoration: "none", color: "lightblue" }}
-          >
-            Legion Helper
-          </a>
-          .
         </Typography>
       </div>
     </div>

@@ -1,11 +1,6 @@
 {
   "Rebels": [
     {
-      "name": "Guerilla Troopers",
-      "date": "November 27",
-      "price": "$50"
-    },
-    {
       "name": "X Wing",
       "date": "February 5",
       "price": "$90"
@@ -13,42 +8,12 @@
   ],
   "Empire": [
     {
-      "name": "224th Armored Division Army Box",
-      "date": "November 27",
-      "price": "$140"
-    },
-    {
-      "name": "Imperial Mudtroopers",
-      "date": "December 4",
-      "price": "$55"
-    },
-    {
-      "name": "Wet-Weather Gear Stormtroopers",
-      "date": "December 4",
-      "price": "$47"
-    },
-    {
-      "name": "TX-225 GAVw Occupier Tank (Reprint)",
-      "date": "December 4",
-      "price": "$70"
-    },
-    {
-      "name": "LAAT-le Patrol Transport (Reprint)",
-      "date": "December 4",
-      "price": "$80"
-    },
-    {
       "name": "Tie Fighter",
       "date": "February 5",
       "price": "$90"
     }
   ],
   "Republic": [
-    {
-      "name": "LAAT-le Patrol Transport (Reprint)",
-      "date": "December 4",
-      "price": "$80"
-    },
     {
       "name": "V Wing",
       "date": "February 5",
@@ -68,16 +33,6 @@
     }
   ],
   "Other": [
-    {
-      "name": "Swoop Bike Riders (Reprint)",
-      "date": "November 6",
-      "price": "$42"
-    },
-    {
-      "name": "Black Sun Enforcers (Reprint)",
-      "date": "December 4",
-      "price": "$46"
-    },
     {
       "name": "Fang Fighter",
       "date": "February 12",

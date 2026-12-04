@@ -14,7 +14,11 @@ import {
   Typography,
 } from "@mui/material";
 
-import { ExpandMore, Add as AddIcon } from "@mui/icons-material";
+import {
+  ExpandMore,
+  Add as AddIcon,
+  Launch as LaunchIcon,
+} from "@mui/icons-material";
 import cards from "constants/cards";
 import factions from "constants/factions";
 import urls from "constants/urls";
@@ -22,6 +26,17 @@ import DataContext from "context/DataContext";
 import { findFirstCardId } from "pages/Home/ListChip";
 import crit2block from "assets/crit2block.png";
 import patreon from "assets/PATREON_SYMBOL_1_BLACK_RGB.png";
+
+const resources = [
+  { text: "Legion Roller", url: "https://www.legionroller.com" },
+  { text: "Jerry's Scoreboard", url: "https://www.legionscoreboard.com" },
+  { text: "Longshanks", url: "https://legion.longshanks.org/" },
+  { text: "Event Finder", url: "https://www.legionevents.app/" },
+  {
+    text: "AMG Legion Docs",
+    url: "https://www.atomicmassgames.com/swlegiondocs/",
+  },
+];
 
 function NavDrawerLink({ selected, icon, avatar, text, handleClick }) {
   return (
@@ -114,15 +129,46 @@ function NavigationDrawer() {
               goToPage("/cards");
             }}
           />
-          <NavDrawerLink
-            text="Resources"
-            selected={pathname === "/resources"}
-            icon={routes["/resources"].icon}
-            handleClick={() => {
-              setIsDrawerOpen(false);
-              goToPage("/resources");
+          <Accordion
+            elevation={0}
+            sx={{
+              backgroundColor: "transparent",
+              "&::before": { display: "none" },
+              "&.Mui-expanded": { margin: 0 },
             }}
-          />
+          >
+            <AccordionSummary
+              expandIcon={<ExpandMore />}
+              sx={{
+                minHeight: 48,
+                "&.Mui-expanded": { minHeight: 48 },
+                "& .MuiAccordionSummary-content.Mui-expanded": {
+                  margin: "12px 0",
+                },
+              }}
+            >
+              <ListItemIcon sx={{ mr: 1 }}>
+                <LaunchIcon />
+              </ListItemIcon>
+              <Typography component="span">Resources</Typography>
+            </AccordionSummary>
+            <AccordionDetails sx={{ p: 0 }}>
+              <List dense sx={{ py: 0 }}>
+                {resources.map(({ text, url }) => (
+                  <ListItemButton
+                    key={text}
+                    component="a"
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsDrawerOpen(false)}
+                  >
+                    <ListItemText primary={text} />
+                  </ListItemButton>
+                ))}
+              </List>
+            </AccordionDetails>
+          </Accordion>
         </List>
         <Divider />
         <List dense={true}>
@@ -155,10 +201,7 @@ function NavigationDrawer() {
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails sx={{ p: 0 }}>
-                  <List
-                    dense={true}
-                    sx={{ py: 0 }}
-                  >
+                  <List dense={true} sx={{ py: 0 }}>
                     <NavDrawerLink
                       text="New List"
                       selected={pathname === `/list/${faction}`}
