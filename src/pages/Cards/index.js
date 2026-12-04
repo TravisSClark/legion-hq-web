@@ -125,6 +125,7 @@ function Cards() {
         id={modalContent}
         isOpen={isModalOpen}
         handleClose={handleCloseModal}
+        handleCardZoom={handleCardZoom}
       />
       <BasicCardChips
         title="Unit Cards"

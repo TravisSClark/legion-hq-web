@@ -1,5 +1,8 @@
 import cards from "constants/cards";
-import { areRequirementsMet } from "./eligibleCardListGetter";
+import {
+  areRequirementsMet,
+  getCommandCardsForUnit,
+} from "./eligibleCardListGetter";
 
 describe("card subtype requirement matching", () => {
   const hitTheDirtRequirements = cards.Ls.requirements;
@@ -40,5 +43,29 @@ describe("card subtype requirement matching", () => {
         keywords: ["Prepared Position"],
       }),
     ).toBe(false);
+  });
+
+  it("returns only the command cards for a unit and its title", () => {
+    const hanId = Object.keys(cards).find(
+      (id) =>
+        cards[id].cardType === "unit" &&
+        cards[id].cardName === "Han Solo" &&
+        cards[id].title === "Unorthodox General",
+    );
+
+    const commandCardIds = getCommandCardsForUnit(hanId);
+
+    expect(commandCardIds).toEqual(
+      expect.arrayContaining(["cf", "cm", "cs"]),
+    );
+    expect(commandCardIds).not.toContain("Gb");
+    expect(commandCardIds.every((id) => cards[id].commander)).toBe(true);
+  });
+
+  it("includes commanderless command cards restricted to the unit title", () => {
+    const commandCardIds = getCommandCardsForUnit("Ff");
+
+    expect(commandCardIds).toContain("Gc");
+    expect(commandCardIds).not.toContain("rw");
   });
 });

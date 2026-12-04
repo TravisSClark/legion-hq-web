@@ -272,26 +272,11 @@ function getEligibleCcs(list) {
 
     if (list.commandCards.includes(id)) return false;
 
-    // For now, leave both in in case there's a card I'm not thinking of (...again, I don't think there is)
-    if (card.commander) {
-      let commanders = Array.isArray(card.commander)
-        ? card.commander
-        : [card.commander];
-      if (commanders[0] === "AND") {
-        for (let i = 1; i < commanders.length; i++) {
-          if (
-            !cardNames.includes(commanders[i]) &&
-            !listCounterparts.includes(commanders[i])
-          )
-            return false;
-        }
-      }
-      if (
-        !cardNames.some((c) => commanders.includes(c)) &&
-        !listCounterparts.some((c) => commanders.includes(c))
-      )
-        return false;
-    }
+    if (
+      card.commander &&
+      !commandCardMatchesUnits(card, cardNames, listCounterparts)
+    )
+      return false;
     if (card.requirements) {
       let requirementsMet = false;
       let i = 0;
@@ -315,6 +300,73 @@ function getEligibleCcs(list) {
   });
 
   return validCcs;
+}
+
+function commandCardMatchesUnits(card, cardNames, counterpartNames) {
+  const commanders = Array.isArray(card.commander)
+    ? card.commander
+    : [card.commander];
+
+  if (commanders[0] === "AND") {
+    for (let i = 1; i < commanders.length; i++) {
+      if (
+        !cardNames.includes(commanders[i]) &&
+        !counterpartNames.includes(commanders[i])
+      ) {
+        return false;
+      }
+    }
+  }
+
+  return (
+    cardNames.some((name) => commanders.includes(name)) ||
+    counterpartNames.some((name) => commanders.includes(name))
+  );
+}
+
+function getCommandCardsForUnit(unitId) {
+  const unitCard = cards[unitId];
+  if (!unitCard || unitCard.cardType !== "unit") return [];
+
+  const unitNames = [unitCard.cardName, unitCard.title].filter(Boolean);
+  const commandCardIds = cardIdsByType.command.filter((id) => {
+    const card = cards[id];
+    const commanderMatches =
+      card.commander && commandCardMatchesUnits(card, unitNames, []);
+    const titleMatches =
+      !card.commander &&
+      hasMatchingTitleRequirement(card.requirements, unitCard.title);
+    if (!commanderMatches && !titleMatches) return false;
+
+    // Don't want the generic command cards
+    if (card.faction && card.faction !== unitCard.faction) return false;
+    if (card.requirements && !areRequirementsMet(card.requirements, unitCard))
+      return false;
+
+    return true;
+  });
+
+  return sortCommandIds(commandCardIds);
+}
+
+function hasMatchingTitleRequirement(requirements, title) {
+  if (!title) return false;
+  if (Array.isArray(requirements)) {
+    if (requirements[0] === "NOT") return false;
+    return requirements.some(
+      (requirement) =>
+        typeof requirement !== "string" &&
+        hasMatchingTitleRequirement(requirement, title),
+    );
+  }
+  if (
+    requirements &&
+    typeof requirements === "object" &&
+    Object.hasOwn(requirements, "title")
+  ) {
+    return requirements.title === title;
+  }
+  return false;
 }
 
 function getEligibleCommandsToAdd(list) {
@@ -567,6 +619,7 @@ export {
   getEligibleBattlesToAdd,
   getEligibleUnitsToAdd,
   getEligibleCommandsToAdd,
+  getCommandCardsForUnit,
   getEligibleUpgrades,
   unitHasUniques,
   getListUniques,

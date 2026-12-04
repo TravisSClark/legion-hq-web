@@ -24,6 +24,7 @@ function ListLayout() {
     isModalOpen,
     modalContent,
     handleCloseModal,
+    handleCardZoom,
   } = useContext(ListContext);
 
   const paneStyles = {
@@ -95,6 +96,7 @@ function ListLayout() {
       id={modalContent}
       isOpen={isModalOpen}
       handleClose={handleCloseModal}
+      handleCardZoom={handleCardZoom}
     />
   );
   return (

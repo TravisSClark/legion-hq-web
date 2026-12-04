@@ -43,7 +43,7 @@ function ImagePanel({
   return (
     <React.Fragment>
       <Accordion
-        defaultExpanded={!extraCardImage}
+        defaultExpanded={!extraCardImage && !originalCardImage}
         sx={{
           backgroundColor: "transparent",
           "&.Mui-expanded": { margin: 0 },

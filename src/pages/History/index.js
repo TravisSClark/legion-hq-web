@@ -78,6 +78,7 @@ function History() {
         id={selectedCardId}
         isOpen={isCardModalOpen}
         handleClose={handleCloseCardModal}
+        handleCardZoom={handleCardZoom}
       />
       {historyByDate.map(({ date, cardTypes }) => (
         <Accordion key={date} disableGutters elevation={0}>
