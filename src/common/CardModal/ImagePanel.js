@@ -7,7 +7,7 @@ import {
   AccordionDetails,
 } from "@mui/material";
 import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
-import urls from "constants/urls";
+import getCardImageSources from "common/cardImageSources";
 import UpgradeBar from "../UpgradeBar";
 import { PointsChip } from "../CardChip";
 
@@ -18,7 +18,7 @@ function ImagePanel({
   first = false,
 }) {
   if (!card) return null;
-  const { cardType, imageName } = card;
+  const { cardType } = card;
   let label = "";
   if (extraCardImage) {
     if (cardType === "battle") {
@@ -31,19 +31,10 @@ function ImagePanel({
   } else {
     label = "Card Image";
   }
-  let startUrl = "";
-  let altSrc = "";
-  if (extraCardImage) startUrl = "extra-";
-  else if (originalCardImage) {
-    startUrl = "original-";
-    altSrc = `${urls.cdn}/${cardType}Cards/${imageName}`;
-  } else if (!originalCardImage && cardType === "upgrade") {
-    altSrc = `${urls.cdn}/${cardType}Cards/original-${imageName}`;
-  }
   return (
     <React.Fragment>
       <Accordion
-        defaultExpanded={!extraCardImage && !originalCardImage}
+        defaultExpanded={!extraCardImage && first}
         sx={{
           backgroundColor: "transparent",
           "&.Mui-expanded": { margin: 0 },
@@ -55,9 +46,10 @@ function ImagePanel({
         <AccordionDetails style={{ padding: "0px 24px 24px" }}>
           <div>
             <Img
-              src={
-                `${urls.cdn}/${cardType}Cards/${startUrl + imageName}` || altSrc
-              }
+              src={getCardImageSources(card, {
+                extraCardImage,
+                originalCardImage,
+              })}
               style={{ width: "100%" }}
             />
             {!extraCardImage && (

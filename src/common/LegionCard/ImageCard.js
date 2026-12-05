@@ -14,8 +14,8 @@ import {
 import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
 import { PointsChip } from "common/CardChip";
 import KeywordChips from "common/KeywordChips";
-import urls from "constants/urls";
 import DataContext from "context/DataContext";
+import getCardImageSources from "common/cardImageSources";
 import UpgradeBar from "../UpgradeBar";
 
 const styles = {
@@ -45,10 +45,18 @@ function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
     cardName,
     displayName,
     keywords,
-    imageName,
     upgradeBar,
   } = card;
   const { userSettings } = useContext(DataContext);
+  const imageSources = getCardImageSources(card, {
+    originalCardImage: cardType === "upgrade" && userSettings.useOriginalImages,
+  });
+  const imageSource = Array.isArray(imageSources)
+    ? imageSources[0]
+    : imageSources;
+  const fallbackImage = Array.isArray(imageSources)
+    ? imageSources[1]
+    : undefined;
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [isIn, setIn] = useState(true);
@@ -60,16 +68,6 @@ function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
     setIn(false);
     setTimeout(() => setIn(true), 200);
   };
-
-  let altSrc = "";
-
-  if (cardType === "upgrade") {
-    if (userSettings.useOriginalImages) {
-      altSrc = `${urls.cdn}/${cardType}Cards/${imageName}`;
-    } else {
-      altSrc = `${urls.cdn}/${cardType}Cards/original-${imageName}`;
-    }
-  }
 
   return (
     <Grow in={isIn}>
@@ -95,14 +93,16 @@ function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
           }}
         >
           <CardMedia
+            component="img"
             title={displayName ? displayName : cardName}
-            image={`${urls.cdn}/${cardType}Cards/${imageName}`}
+            image={imageSource}
             onError={(event) => {
-              if (!altSrc) return;
+              if (!fallbackImage) return;
               event.currentTarget.onerror = null;
-              event.currentTarget.src = altSrc;
+              event.currentTarget.src = fallbackImage;
             }}
             sx={{
+              objectFit: "cover",
               ...(cardType === "unit" || cardType === "counterpart"
                 ? styles.unitImage
                 : {}),
