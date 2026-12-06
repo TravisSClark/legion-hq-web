@@ -24,6 +24,12 @@ describe("card subtype requirement matching", () => {
         stats: { defense: "w" },
       }),
     ).toBe(false);
+    expect(
+      areRequirementsMet(hitTheDirtRequirements, {
+        cardSubtype: "heavy droid trooper",
+        stats: { defense: "w" },
+      }),
+    ).toBe(false);
   });
 
   it("preserves subtype-specific requirements for other upgrades", () => {

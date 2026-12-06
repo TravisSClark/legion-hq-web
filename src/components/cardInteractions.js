@@ -120,7 +120,7 @@ const interactions = {
         stats: { defense: "w" },
       },
       notEligible: {
-        cardSubtype: "droid trooper",
+        cardSubtype: { $contains: "droid trooper" },
       },
       type: "training",
       upgrades: ["Ls"],

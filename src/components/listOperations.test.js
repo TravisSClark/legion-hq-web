@@ -101,17 +101,19 @@ describe("restricted special upgrade slots", () => {
   });
 
   it("does not give droid troopers the Hit the Dirt special slot", () => {
-    const droidTrooper = {
-      cardSubtype: "droid trooper",
-      stats: { defense: "w" },
-      keywords: [],
-    };
+    ["droid trooper", "heavy droid trooper"].forEach((cardSubtype) => {
+      const droidTrooper = {
+        cardSubtype,
+        stats: { defense: "w" },
+        keywords: [],
+      };
 
-    expect(
-      getSpecialSlots(droidTrooper).some((slot) =>
-        slot.upgrades.includes("Ls"),
-      ),
-    ).toBe(false);
+      expect(
+        getSpecialSlots(droidTrooper).some((slot) =>
+          slot.upgrades.includes("Ls"),
+        ),
+      ).toBe(false);
+    });
   });
 
   it("restores special slots after removing an upgrade that adds the same slot type", () => {

@@ -27208,7 +27208,7 @@
       [
         "NOT",
         {
-          "cardSubtype": "droid trooper"
+          "cardSubtype": { "$contains": "droid trooper" }
         }
       ]
     ]
