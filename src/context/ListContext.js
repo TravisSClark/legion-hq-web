@@ -451,8 +451,34 @@ export function ListProvider({ width, children, slug, listHash }) {
   };
 
   const handleMergeList = (listToMerge) => {
-    const newList = mergeLists(currentList, listToMerge);
-    updateThenValidateList({ ...newList });
+    const mergeTemplate = (template) => {
+      const newList = mergeLists(currentList, template);
+      updateThenValidateList({ ...newList });
+    };
+
+    if (!listToMerge.listId) {
+      mergeTemplate(listToMerge);
+      return;
+    }
+
+    setStatus("loading");
+    httpClient
+      .get(`${urls.api}/lists/${listToMerge.listId}`, config)
+      .then((response) => {
+        if (!response.data || !Array.isArray(response.data.units)) {
+          setMessage(`Failed to load template list (id=${listToMerge.listId})`);
+          setError(new Error("Template list data is missing or invalid."));
+          return;
+        }
+
+        mergeTemplate(response.data);
+        setStatus("idle");
+      })
+      .catch((err) => {
+        setMessage(`Failed to load template list (id=${listToMerge.listId})`);
+        setError(err);
+        setStatus("idle");
+      });
   };
   const handleOpenModal = () => {
     setIsModalOpen(true);

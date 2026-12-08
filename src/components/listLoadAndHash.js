@@ -1,5 +1,7 @@
 import legionModes from "constants/legionModes";
 import {
+  addBattle,
+  addCommand,
   addAdditionalUpgradeSlots,
   consolidate,
   sortUpgrades,
@@ -38,6 +40,25 @@ function mergeLists(primaryList, secondaryList) {
     }
   }
   unitsToAdd.forEach((unitToAdd) => primaryList.units.push(unitToAdd));
+  (secondaryList.commandCards || []).forEach((commandId) => {
+    if (
+      primaryList.commandCards.length < 6 &&
+      !primaryList.commandCards.includes(commandId)
+    ) {
+      primaryList = addCommand(primaryList, commandId);
+    }
+  });
+
+  ["primary", "secondary", "advantage"].forEach((type) => {
+    const sourceCards = secondaryList[`${type}Cards`] || [];
+    sourceCards.forEach((cardId) => {
+      const currentCards = primaryList[`${type}Cards`];
+      if (currentCards.length < 3 && !currentCards.includes(cardId)) {
+        primaryList = addBattle(primaryList, type, cardId).list;
+      }
+    });
+  });
+
   return consolidate(primaryList);
 }
 
