@@ -152,7 +152,7 @@ export function ListProvider({ width, children, slug, listHash }) {
       previousRoute.current.listHash !== listHash;
     previousRoute.current = { slug, listHash };
 
-    if (routeChanged || !currentList) return;
+    if (routeChanged || !currentList || currentList.listId) return;
 
     const sharePath = new URL(generateLink(currentList)).pathname;
     if (location.pathname !== sharePath) {

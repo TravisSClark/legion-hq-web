@@ -3,6 +3,8 @@ import {
   Box,
   Button,
   Collapse,
+  FormControl,
+  InputLabel,
   MenuItem,
   Paper,
   Select,
@@ -58,27 +60,38 @@ export default function BattleforceChoicesGroupedToggle({
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "center",
-        gap: 2,
       }}
     >
       {groups.map(([group, groupChoices], index) => {
+        const labelId = `battleforce-choice-${index}-label`;
+
         return (
           <Box
             key={group}
-            sx={{ display: "flex", flexDirection: "column", minWidth: "200px" }}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              minWidth: "160px",
+            }}
           >
-            <Typography variant="subtitle2">{group}</Typography>
-            <Select
-              variant="outlined"
-              value={defaultChoices[index]}
-              onChange={(event) => handleMakeChoice(group, event.target.value)}
-            >
-              {groupChoices.map((choice) => (
-                <MenuItem key={choice.name} value={choice.name}>
-                  {choice.name}
-                </MenuItem>
-              ))}
-            </Select>
+            <FormControl size="small">
+              <InputLabel id={labelId}>{group}</InputLabel>
+              <Select
+                variant="outlined"
+                labelId={labelId}
+                label={group}
+                value={defaultChoices[index]}
+                onChange={(event) =>
+                  handleMakeChoice(group, event.target.value)
+                }
+              >
+                {groupChoices.map((choice) => (
+                  <MenuItem key={choice.name} value={choice.name}>
+                    {choice.name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
           </Box>
         );
       })}
@@ -92,6 +105,7 @@ export default function BattleforceChoicesGroupedToggle({
       >
         <Button
           size="small"
+          sx={{ minHeight: 24 }}
           aria-expanded={isDescriptionsOpen}
           aria-controls="battleforce-choice-descriptions"
           onClick={() => setIsDescriptionsOpen(!isDescriptionsOpen)}
@@ -112,9 +126,9 @@ export default function BattleforceChoicesGroupedToggle({
         >
           <Box sx={{ width: "100%", maxWidth: "900px", margin: "0 auto" }}>
             <Paper variant="outlined" sx={{ backgroundColor: "transparent" }}>
-              <Box sx={{ padding: 2 }}>
+              <Box>
                 {selectedChoices.map((choice) => (
-                  <Box key={choice.name} sx={{ marginBottom: 2 }}>
+                  <Box key={choice.name}>
                     <Typography variant="subtitle2">{choice.name}</Typography>
                     <Typography variant="body2" sx={{ whiteSpace: "pre-line" }}>
                       {choice.description.replace(/\. /g, ".\n")}

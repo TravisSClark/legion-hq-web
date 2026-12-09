@@ -296,7 +296,7 @@ const battleForcesDict = {
         group: "Veteran",
         description:
           "Allied Clone Commandos units gain RETINUE COMMANDER. Add Clone Commandos units to this army’s allowed units",
-        add: ["xj"],
+        add: ["xj", "xp"],
       },
       {
         name: "Reinforced",

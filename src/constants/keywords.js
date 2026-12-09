@@ -32,13 +32,13 @@ const keywords = {
     "Emplacement troopers:  have notched bases, can reverse, can pivot even while engaged, and cannot climb unless a keyword says otherwise.",
 
   "Flying Vehicle":
-    "Flying Vehicles: Cannot be in Melee and cannot be Engaged. Cannot have the INFILTRATE or PREPARED POSITION keywords. \
+    "A unit that is attacked by a Flying Vehicle can benefit from Backup, even if the attacking Flying Vehicle is within 2. \
+Flying Vehicles: Cannot be in Melee and cannot be Engaged. Cannot have the INFILTRATE or PREPARED POSITION keywords. \
 Cannot Contest or hold Objective tokens, and cannot be chosen when resolving the effects of Objective Cards or Secondary Objective Cards. \
 Cannot gain Card or Free Card actions from objective cards unless otherwise specified. Cannot make Standby actions and cannot have Standby tokens. \
 They may make Evade actions: it gains COVER 1 until the start of its next Activation. When making an Attack action, a Flying Vehicle may \
 Dogfight by declaring an opponent’s undeployed Flying Vehicle as a defender. While Dogfighting, treat the defending undeployed Flying Vehicle’s Battlefield \
-Approach as its base when adding weapons with the FIXED: FRONT/SIDES/REAR keyword to the Attack Pool. A unit that is attacked by a Flying Vehicle \
-can benefit from Backup, even if the attacking Flying Vehicle is within 2",
+Approach as its base when adding weapons with the FIXED: FRONT/SIDES/REAR keyword to the Attack Pool.",
 
   "Ground Vehicle":
     "Ground vehicles: have notched bases, can reverse, can pivot even while engaged, \
@@ -56,12 +56,10 @@ Suppressed at the start of the Make Actions step, cannot gain or resolve \
 Poison tokens, have notched bases, can reverse, can pivot even while engaged, \
 cannot climb unless a keyword says otherwise, \
 can attack and withdraw during the same activation, and do not receive cover from barricades.",
-
   "Heavy Trooper":
     "Heavy troopers: have notched bases, can reverse, can pivot even while engaged, \
 cannot climb unless a keyword says otherwise, \
 can attack and withdraw during the same activation, and do not receive cover from barricades.",
-
   "Repulsor Vehicle":
     "Repulsor vehicles: have notched bases, can pivot even while engaged, \
 cannot reverse or climb unless a keyword says otherwise, can end a Move with some part of their \
@@ -74,11 +72,24 @@ and cannot be obscured nor have Cover as a result of being obscured during the A
 
   "Wookiee Trooper":
     "The first time a Wookiee Trooper unit makes a Climb during its Activation, it retains its Speed instead of its Speed becoming 1.",
+
   // General keywords
+
   "Area Terrain":
     "Some terrain features consist of an area of terrain containing multiple terrain elements inside a boundary or footprint, like a forest, craters, ruined buildings, or piles of rubble. The individual elements and their locations inside the area terrain are not relevant, only the boundary. When determining the size of area terrain, imagine a Silhouette beginning at the bottom of the area terrain and extending upwards to the tallest point of the terrain. The volume of this Silhouette is all part of the area terrain, and blocks line of sight. While drawing line of sight to or from a miniature that is overlapping a piece of area terrain, ignore that piece of area terrain. A miniature is always obscured while it is overlapping a piece of area terrain. It is up to the players to determine the height, the boundaries, special rules, and the type of Cover that area terrain provides.",
+  "Asset Tokens": "Assets are valuable Objects that can be carried around.",
+  "Point-of-Interest Tokens":
+    "Also referred to as POIs. POIs represent critical locations, vantage points, or particularly \
+interesting areas that armies attempt to Secure throughout \
+a battle. When determining LOS, treat each POI as a piece of area \
+terrain that provides heavy Cover. The Silhouette for a POI \
+is 1” tall and as wide as the token. Miniatures, Advantage tokens, and other Objective tokens \
+cannot overlap or be overlapped by POIs. POIs can be represented by a miniature on a 2-inch base \
+instead of using a token. A POI represented by a miniature \
+still counts as a token and does not count as a miniature for all rules purposes.",
   "Obstacle Terrain":
     "Obstacle terrain represents large or tall terrain features such as buildings, cliffs, or high walls. When a Trooper miniature wants to Move through or onto an obstacle terrain feature, it may have to make a Climb based on the obstacle terrain’s height.",
+
   // Unit keywords
   "Advanced Targeting":
     "When a unit with the Advanced Targeting X keyword makes an \
@@ -265,16 +276,13 @@ any terrain the defending unit's unit leader is overlapping.",
 gains X Dodge tokens.",
 
   Deflect:
-    "While this unit defends against a Ranged attack, before \
-converting SURGE results, its surge conversion chart gains SURGE:DEFEND, \
-and if there is at least 1 SURGE result in the roll, the attacker suffers \
-1 Wound. When a unit with the Deflect keyword uses the Guardian X \
-keyword, before converting SURGE results, the attacker suffers 1 \
-Wound if at least 1 of the dice rolled with Guardian X rolled \
-a SURGE. While defending or using the Guardian X keyword against an \
-attack made only with weapons that have the High Velocity \
-keyword, the Deflect keyword has no effect. If the Deflect keyword causes the attacking unit to be defeated, \
-the attack continues, and the defender can still suffer Wounds.",
+    "While this unit is defending against a Ranged attack, it has SURGE:BLOCK. \
+After the attack sequence is resolved, if 1 or more SURGE results in this unit’s defense roll were converted to BLOCK results, \
+the attacker suffers 1 Wound. While this unit is resolving the Guardian X keyword it has SURGE:BLOCK. \
+After the attack sequence is resolved, if 1 or more SURGE results in this unit’s Guardian X roll were converted to BLOCK \
+results, the attacker suffers 1 Wound. While defending or using the Guardian X keyword against an \
+attack made only with weapons that have the High Velocity keyword, the Deflect keyword has no effect. \
+If the Deflect keyword causes the attacking unit to be defeated, the attack continues, and the defender can still suffer Wounds.",
 
   Demoralize:
     "After a unit with the Demoralize X keyword Rallies, add up to X \
@@ -404,7 +412,7 @@ have a Commander token, this unit gains a Commander token. \
 If this unit has a Commander token, allied units within 3 that \
 share the same Faction or Affiliation treat this unit as a COMMANDER \
 unit with COURAGE of 2. Additionally, a unit with the Field Commander keyword counts \
-as a COMMANDER unit of that Faction or Affiliation when building a Command Hand.",
+as a COMMANDER unit its Faction or Affiliation when playing Command Cards and when building a Command Hand.",
 
   "Fire Support":
     "After a unit with the Fire Support keyword is issued an Order, it \

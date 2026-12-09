@@ -50,7 +50,6 @@ export default function BattleforceChoicesMultiToggle({
           flexWrap: "wrap",
           justifyContent: "center",
           maxWidth: "100%",
-          gap: "2px",
         }}
       >
         {battleforceChoices.map((choice) => (

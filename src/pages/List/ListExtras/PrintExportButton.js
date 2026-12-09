@@ -1,5 +1,4 @@
 import React from "react";
-//import {QRCodeCanvas as QRCode} from 'qrcode.react';
 import { QRCodeSVG } from "qrcode.react";
 import { useReactToPrint } from "react-to-print";
 import { Chip, Menu, MenuItem } from "@mui/material";
@@ -8,6 +7,14 @@ import { generateTournamentText } from "components/printList";
 import generateLink from "./generateLink";
 import cards from "constants/cards";
 import urls from "constants/urls";
+
+const PRINT_PAGE_STYLE = `
+  html, body {
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+`;
 
 const PrintList = React.forwardRef((props, ref) => {
   const { currentList, showBattles = false, showCommands = false } = props;
@@ -58,7 +65,7 @@ const PrintList = React.forwardRef((props, ref) => {
     <div
       ref={ref}
       style={{
-        height: "100%",
+        minHeight: "100vh",
         display: "flex",
         flexFlow: "row nowrap",
         justifyContent: "space-evenly",
@@ -106,7 +113,8 @@ const PrintListImages = React.forwardRef((props, ref) => {
   const { currentList } = props;
   const units = [];
   const commands = [];
-  const primaries = [];
+  const primaryMaps = [];
+  const primaryCards = [];
   const secondaries = [];
   const advantages = [];
 
@@ -163,11 +171,19 @@ const PrintListImages = React.forwardRef((props, ref) => {
   });
   currentList.primaryCards.forEach((primaryId, i) => {
     const primaryCard = cards[primaryId];
-    const primaryImage = `${urls.cdn}/${primaryCard.cardType}Cards/${primaryCard.imageName}`;
-    primaries.push(
+    const primaryMapImage = `${urls.cdn}/${primaryCard.cardType}Cards/extra-${primaryCard.imageName}`;
+    primaryMaps.push(
       <img
         alt={primaryCard.cardName}
-        src={primaryImage}
+        src={primaryMapImage}
+        style={{ height: "200px", width: "auto" }}
+      />,
+    );
+    const primaryCardImage = `${urls.cdn}/${primaryCard.cardType}Cards/card-${primaryCard.imageName}`;
+    primaryCards.push(
+      <img
+        alt={primaryCard.cardName}
+        src={primaryCardImage}
         style={{ height: "280px", width: "auto" }}
       />,
     );
@@ -200,7 +216,7 @@ const PrintListImages = React.forwardRef((props, ref) => {
     <div
       ref={ref}
       style={{
-        height: "100%",
+        minHeight: "100vh",
         display: "flex",
         flexFlow: "row wrap",
         justifyContent: "space-evenly",
@@ -208,7 +224,8 @@ const PrintListImages = React.forwardRef((props, ref) => {
     >
       <div style={{ pageBreakAfter: "always" }}>{units}</div>
       <div style={{ pageBreakAfter: "always" }}>{commands}</div>
-      <div>{primaries}</div>
+      <div>{primaryMaps}</div>
+      <div>{primaryCards}</div>
       <div>{secondaries}</div>
       <div>{advantages}</div>
     </div>
@@ -226,15 +243,23 @@ function PrintExportButton({ currentList }) {
   const handlePrintMenuClose = () => setAnchorEl(null);
   const handlePrint = useReactToPrint({
     contentRef: componentRef,
+    pageStyle: PRINT_PAGE_STYLE,
+    preserveAfterPrint: true,
   });
   const handlePrintNoBattlesCommands = useReactToPrint({
     contentRef: componentRefNoBattlesCommands,
+    pageStyle: PRINT_PAGE_STYLE,
+    preserveAfterPrint: true,
   });
   const handlePrintBattlesButNoCommands = useReactToPrint({
     contentRef: componentRefBattlesButNoCommands,
+    pageStyle: PRINT_PAGE_STYLE,
+    preserveAfterPrint: true,
   });
   const handlePrintListImages = useReactToPrint({
     contentRef: componentRefImages,
+    pageStyle: PRINT_PAGE_STYLE,
+    preserveAfterPrint: true,
   });
 
   return (
@@ -286,9 +311,15 @@ function PrintExportButton({ currentList }) {
         style={{ marginRight: 4, marginBottom: 4 }}
         onClick={handlePrintMenuOpen}
       />
-      <div style={{ display: "none" }}>
-        {/* TODO - there should be a way to simplify this into 1 element w state-driven props
-            can't figure out the right event/promise sequence to get PrintList(/this component) to re-render before the print hook though... */}
+      <div
+        style={{
+          position: "fixed",
+          left: -100000,
+          top: 0,
+          width: "8.5in",
+          pointerEvents: "none",
+        }}
+      >
         <PrintList
           showBattles={true}
           showCommands={true}
