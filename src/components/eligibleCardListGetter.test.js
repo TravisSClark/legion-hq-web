@@ -1,6 +1,7 @@
 import cards from "constants/cards";
 import {
   areRequirementsMet,
+  getEligibleCommandsToAdd,
   getCommandCardsForUnit,
 } from "./eligibleCardListGetter";
 
@@ -73,5 +74,24 @@ describe("card subtype requirement matching", () => {
 
     expect(commandCardIds).toContain("Gc");
     expect(commandCardIds).not.toContain("rw");
+  });
+
+  it("allows mercenary Field Commander upgrades to unlock Ploy and Aggression", () => {
+    const list = {
+      faction: "mercenary",
+      battleForce: "Shadow Collective",
+      commandCards: [],
+      units: [{ unitId: "sm", upgradesEquipped: [] }],
+    };
+
+    expect(getEligibleCommandsToAdd(list).validIds).not.toEqual(
+      expect.arrayContaining(["rw", "rx"]),
+    );
+
+    list.units[0].upgradesEquipped = ["so"];
+
+    expect(getEligibleCommandsToAdd(list).validIds).toEqual(
+      expect.arrayContaining(["rw", "rx"]),
+    );
   });
 });

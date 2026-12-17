@@ -14180,12 +14180,20 @@
         "rank": "operative"
       },
       {
+        "faction": "mercenary",
+        "hasFieldCommanderUpgrade": true
+      },
+      {
         "faction": "mandalorians",
         "rank": "operative"
       },
       {
         "faction": "mandalorians",
         "rank": "operative"
+      },
+      {
+        "faction": "mandalorians",
+        "hasFieldCommanderUpgrade": true
       }
     ]
   },
@@ -14215,12 +14223,20 @@
         "rank": "operative"
       },
       {
+        "faction": "mercenary",
+        "hasFieldCommanderUpgrade": true
+      },
+      {
         "faction": "mandalorians",
         "rank": "operative"
       },
       {
         "faction": "mandalorians",
         "rank": "operative"
+      },
+      {
+        "faction": "mandalorians",
+        "hasFieldCommanderUpgrade": true
       }
     ]
   },
@@ -14250,12 +14266,20 @@
         "rank": "operative"
       },
       {
+        "faction": "mercenary",
+        "hasFieldCommanderUpgrade": true
+      },
+      {
         "faction": "mandalorians",
         "rank": "operative"
       },
       {
         "faction": "mandalorians",
         "rank": "operative"
+      },
+      {
+        "faction": "mandalorians",
+        "hasFieldCommanderUpgrade": true
       }
     ]
   },
@@ -15538,7 +15562,7 @@
     "cardType": "upgrade",
     "cost": 20,
     "faction": "republic",
-    "imageName": "Boil.webp",
+    "imageName": "Boil1.webp",
     "keywords": [
       {
         "name": "Guardian",

@@ -36,7 +36,13 @@ const styles = {
   doubleUpgrade: { width: 300 },
 };
 
-function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
+function ImageCard({
+  isSelected,
+  card,
+  costDelta = 0,
+  handleClick,
+  handleCardZoom,
+}) {
   const chipSize = "small";
   const {
     cost,
@@ -127,7 +133,7 @@ function ImageCard({ isSelected, card, handleClick, handleCardZoom }) {
             }}
           >
             {(cost || cost === 0) && (
-              <PointsChip value={cost} size={chipSize} />
+              <PointsChip value={cost + costDelta} size={chipSize} />
             )}
             {card.isUnreleased && (
               <Tooltip

@@ -128,5 +128,11 @@ const interactions = {
   ],
 };
 
+function getUpgradePointDelta(list, unit, upgradeId) {
+  const interaction = interactions.upgradePoints[upgradeId];
+  if (!interaction || !interaction.isConditionMet(list, unit)) return undefined;
+  return interaction.pointDelta;
+}
+
 export default interactions;
-export { getSpecialSlots };
+export { getSpecialSlots, getUpgradePointDelta };

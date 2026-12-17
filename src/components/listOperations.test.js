@@ -1,5 +1,8 @@
 import cards from "constants/cards";
-import { getSpecialSlots } from "./cardInteractions";
+import {
+  getSpecialSlots,
+  getUpgradePointDelta,
+} from "./cardInteractions";
 import {
   addUnit,
   equipUpgrade,
@@ -32,6 +35,18 @@ function makeUnit(unitId, additionalUpgradeSlots = []) {
     specialUpgradeSlots: [],
   };
 }
+
+describe("upgrade point interactions", () => {
+  it("applies the Wookiee War Grove discount only to the matching unit", () => {
+    const list = { battleForce: "Wookiee War Grove" };
+
+    expect(getUpgradePointDelta(list, { unitId: "Nn" }, "df")).toBe(-6);
+    expect(getUpgradePointDelta(list, { unitId: "other" }, "df")).toBeUndefined();
+    expect(
+      getUpgradePointDelta({ battleForce: "Other" }, { unitId: "Nn" }, "df"),
+    ).toBeUndefined();
+  });
+});
 
 describe("battleforce choice upgrade slots", () => {
   it("adds the specified slots to matching units and removes them on deselection", () => {

@@ -16,6 +16,7 @@ function SelectorContent({
   invalidIds = [],
   handleClick,
   handleCardZoom,
+  getCostDelta = () => 0,
 }) {
   // const [isExpanded, setIsExpanded] = React.useState(false);
   // const handleExpandClick = () => setIsExpanded(!isExpanded);
@@ -68,6 +69,7 @@ function SelectorContent({
           <LegionCard
             key={id}
             id={id}
+            costDelta={getCostDelta(id)}
             handleClick={() => handleClick(id)}
             handleCardZoom={() => handleCardZoom(id)}
           />

@@ -17,6 +17,7 @@ import {
   getUpgradeBar,
   unitHasUniques,
 } from "components/eligibleCardListGetter";
+import { getUpgradePointDelta } from "components/cardInteractions";
 
 function Title({ title }) {
   return <Typography variant="body2">{title}</Typography>;
@@ -46,6 +47,17 @@ const CardSelector = () => {
 
   const [stackSize, setStackSize] = useState(1);
   const [isApplyToAll, setIsApplyToAll] = useState(false);
+
+  const getUpgradeCostDelta = (upgradeId) => {
+    if (
+      action === "COUNTERPART_UPGRADE" ||
+      cardPaneFilter.unitIndex === undefined
+    )
+      return 0;
+
+    const unit = currentList.units[cardPaneFilter.unitIndex];
+    return unit ? getUpgradePointDelta(currentList, unit, upgradeId) ?? 0 : 0;
+  };
 
   let hasUniques = false;
 
@@ -232,6 +244,7 @@ const CardSelector = () => {
           invalidIds={selectorIds.invalidIds}
           handleClick={clickHandler}
           handleCardZoom={handleCardZoom}
+          getCostDelta={getUpgradeCostDelta}
         />
       </div>
     </Fade>

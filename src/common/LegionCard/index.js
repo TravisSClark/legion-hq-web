@@ -7,6 +7,7 @@ import TextCard from './TextCard';
 function LegionCard({
   id,
   isSelected = false,
+  costDelta = 0,
   handleClick,
   handleCardZoom,
 }) {
@@ -17,6 +18,7 @@ function LegionCard({
       <ImageCard
         isSelected={isSelected}
         card={card}
+        costDelta={costDelta}
         handleClick={isSelected ? undefined : handleClick}
         handleCardZoom={handleCardZoom}
       />

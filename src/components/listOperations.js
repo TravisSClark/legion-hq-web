@@ -1,4 +1,7 @@
-import interactions, { getSpecialSlots } from "components/cardInteractions";
+import {
+  getSpecialSlots,
+  getUpgradePointDelta,
+} from "components/cardInteractions";
 import {
   findUnitIndexInList,
   getEligibleUpgrades,
@@ -23,12 +26,10 @@ function countPoints(list) {
       if (upgradeId) {
         const upgradeCard = cards[upgradeId];
         unit.totalUnitCost += upgradeCard.cost;
-        if (upgradeId in interactions.upgradePoints) {
-          const interaction = interactions.upgradePoints[upgradeId];
-          if (interaction.isConditionMet(list, unit)) {
-            unit.totalUnitCost += interaction.pointDelta;
-            unit.upgradeInteractions[upgradeId] = interaction.pointDelta;
-          }
+        const pointDelta = getUpgradePointDelta(list, unit, upgradeId);
+        if (pointDelta !== undefined) {
+          unit.totalUnitCost += pointDelta;
+          unit.upgradeInteractions[upgradeId] = pointDelta;
         }
       }
     });

@@ -25,6 +25,15 @@ const makeModifiedCard = (unitCardId, upgradesEquipped, faction, battleForce) =>
   upgradesEquipped.forEach((id) => {
     if (id == null) return;
     let upgradeCard = cards[id];
+    if (
+      upgradeCard.keywords?.some(
+        (keyword) =>
+          keyword === "Field Commander" ||
+          keyword?.name === "Field Commander",
+      )
+    ) {
+      unitCardCopy.hasFieldCommanderUpgrade = true;
+    }
     upgradeCard.keywords.forEach((k) => {
       if (k !== null) {
         if (k.isPermanent) {
